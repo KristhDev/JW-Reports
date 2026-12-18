@@ -1,0 +1,112 @@
+import { PersistStorage, StorageValue } from 'zustand/middleware';
+
+import { mmkvStorage } from '@infrastructure/adapters/storage.adapter';
+import { storageKeys } from '@application/constants/utils';
+
+/*
+ * Slices persisted by the previous redux-persist implementation, mapped to
+ * their legacy storage keys. The root key (`jwreports-store`) stored the whole
+ * state minus a blacklist, which in practice was only `auth` nested under it.
+ */
+const LEGACY_SLICE_KEYS: Record<string, string> = {
+    courses: storageKeys.STORE_COURSES,
+    lessons: storageKeys.STORE_LESSONS,
+    permissions: storageKeys.STORE_PERMISSIONS,
+    preaching: storageKeys.STORE_PREACHING,
+    revisits: storageKeys.STORE_REVISITS,
+    ui: storageKeys.STORE_UI,
+}
+
+/*
+ * Slice keys used by nested state shapes (legacy redux-persist root state and
+ * the intermediate nested zustand format). When present as objects they are
+ * flattened into the top-level state.
+ */
+const SLICE_KEYS = [ 'auth', 'courses', 'lessons', 'permissions', 'preaching', 'revisits', 'status', 'ui' ];
+const ARRAY_SLICE_KEYS = [ 'courses', 'lessons', 'preaching', 'revisits' ];
+
+const isPlainObject = (value: any): value is Record<string, any> =>
+    value != null && typeof value === 'object' && !Array.isArray(value);
+
+/*
+ * Converts a nested `{ auth: {...}, courses: {...} }` state into the flat
+ * zustand shape. Already-flat states pass through untouched.
+ */
+const flattenState = (raw: Record<string, any>): Record<string, any> => {
+    const flat: Record<string, any> = { ...raw };
+
+    SLICE_KEYS.forEach(key => {
+        const value = raw[key];
+        if (!isPlainObject(value)) return;
+
+        const isNested = ARRAY_SLICE_KEYS.includes(key)
+            ? true
+            : key === 'permissions'
+                ? ('isPermissionsRequested' in value || 'permissions' in value)
+                : true;
+
+        if (!isNested) return;
+
+        Object.assign(flat, value);
+        delete flat[key];
+    });
+
+    return flat;
+};
+
+const readJson = (key: string): any => {
+    const raw = mmkvStorage.getString(key);
+    if (!raw) return null;
+
+    try {
+        return JSON.parse(raw);
+    }
+    catch {
+        return null;
+    }
+};
+
+/**
+ * Custom persistence storage for the combined zustand store.
+ *
+ * Reads the persisted state written under `name` (`jwreports-store`). When
+ * nested slice data is found (legacy redux-persist root state or the previous
+ * nested zustand format) it is flattened to the current flat shape. Legacy
+ * per-slice redux-persist keys are then overlaid so previously stored data is
+ * preserved.
+ */
+export const storePersistor: PersistStorage<any> = {
+
+    getItem: (name: string): StorageValue<any> | null => {
+        const root = readJson(name);
+        const state: Record<string, any> = {};
+
+        if (isPlainObject(root?.state)) {
+            Object.assign(state, flattenState(root.state));
+
+            /* `status` was never persisted by redux-persist; drop it if a
+             * legacy root state carried it. */
+            if (isPlainObject(root.state.status)) {
+                delete state.code;
+                delete state.message;
+            }
+        }
+
+        Object.values(LEGACY_SLICE_KEYS).forEach(key => {
+            const persistedSlice = readJson(key)?.state;
+            if (isPlainObject(persistedSlice)) {
+                Object.assign(state, flattenState(persistedSlice));
+            }
+        });
+
+        return Object.keys(state).length > 0 ? { state, version: 0 } : null;
+    },
+
+    setItem: (name: string, value: StorageValue<any>): void => {
+        mmkvStorage.set(name, JSON.stringify(value));
+    },
+
+    removeItem: (name: string): void => {
+        mmkvStorage.remove(name);
+    }
+}

@@ -1,41 +1,48 @@
-import { FC, PropsWithChildren } from 'react';
-import { Provider as ReduxProvider } from 'react-redux';
+import { ReactNode, FC, PropsWithChildren, useSyncExternalStore } from 'react'
 import { KeyboardProvider } from 'react-native-keyboard-controller';
-import { UnistylesProvider } from 'react-native-unistyles';
 import { MenuProvider } from 'react-native-popup-menu';
-import { PersistGate } from 'reduxjs-toolkit-persist/lib/integration/react';
 
-/* Features */
-import { store, persistor } from '@application/store';
+/* Stores */
+import { useStore } from '@application/stores';
 
 /* Context */
 import { NetworkProvider, ThemeProvider, ToasterProvider } from '@application/context';
+
+/**
+ * Waits until the persisted zustand store finishes hydrating before
+ * rendering its children, replacing the previous redux PersistGate.
+ */
+const PersistGate: FC<PropsWithChildren> = ({ children }): ReactNode => {
+    const hydrated = useSyncExternalStore(
+        useStore.persist.onFinishHydration,
+        useStore.persist.hasHydrated,
+        () => false
+    );
+
+    return hydrated ? <>{ children }</> : null;
+}
 
 /**
  * A React functional component that wraps its children with various providers.
  *
  * @param {PropsWithChildren} props - The component props.
  * @param {ReactNode} props.children - The children to be wrapped by the providers.
- * @return {JSX.Element} The wrapped children wrapped in the NetworkProvider, MenuProvider, ThemeProvider, ReduxProvider, and PersistGate components.
+ * @return {ReactNode} The wrapped children wrapped in the NetworkProvider, MenuProvider, ThemeProvider, and ToasterProvider components.
  */
-const Provider: FC<PropsWithChildren> = ({ children }): JSX.Element => {
+const Provider: FC<PropsWithChildren> = ({ children }): ReactNode => {
     return (
         <KeyboardProvider>
-            <UnistylesProvider>
-                <NetworkProvider>
-                    <ThemeProvider>
-                        <MenuProvider>
-                            <ReduxProvider store={ store }>
-                                <PersistGate loading={ null } persistor={ persistor }>
-                                    <ToasterProvider>
-                                        { children }
-                                    </ToasterProvider>
-                                </PersistGate>
-                            </ReduxProvider>
-                        </MenuProvider>
-                    </ThemeProvider>
-                </NetworkProvider>
-            </UnistylesProvider>
+            <NetworkProvider>
+                <ThemeProvider>
+                    <MenuProvider>
+                        <PersistGate>
+                            <ToasterProvider>
+                                { children }
+                            </ToasterProvider>
+                        </PersistGate>
+                    </MenuProvider>
+                </ThemeProvider>
+            </NetworkProvider>
         </KeyboardProvider>
     );
 }

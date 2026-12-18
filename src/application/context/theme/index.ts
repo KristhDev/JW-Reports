@@ -1,3 +1,3 @@
-export { default as ThemeContext } from './ThemeContext';
-export { default as ThemeProvider } from './ThemeProvider';
+export { default as ThemeContext } from './theme.context';
+export { default as ThemeProvider } from './theme.provider';
 export * from './types';
