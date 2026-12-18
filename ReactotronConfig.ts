@@ -1,5 +1,4 @@
 import Reactotron, { openInEditor, trackGlobalErrors, ReactotronReactNative } from 'reactotron-react-native';
-import { reactotronRedux } from 'reactotron-redux';
 import mmkvPlugin from 'reactotron-react-native-mmkv';
 
 import { mmkvStorage } from '@infrastructure/adapters';
@@ -10,9 +9,8 @@ const reactotron = Reactotron
     })
     .useReactNative()
     .use(openInEditor())
-    .use(reactotronRedux())
     .use(mmkvPlugin<ReactotronReactNative>({ storage: mmkvStorage }))
-    .use(trackGlobalErrors())
+    .use(trackGlobalErrors() as any)
     .connect();
 
 export default reactotron;

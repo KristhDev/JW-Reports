@@ -1,0 +1,15 @@
+nodeLinker: hoisted
+allowBuilds:
+  '@parcel/watcher': true
+minimumReleaseAgeExclude:
+  - '@expo/ui@58.1.2'
+  - expo-file-system@58.0.18
+  - expo-router@58.1.0
+  - expo-sqlite@58.0.19
+  - '@hookform/resolvers@7.0.21'
+permissions:
+  expo-sqlite:
+    skills: true
+skills:
+  dirs:
+    - .agents/skills
