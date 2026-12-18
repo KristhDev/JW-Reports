@@ -1,4 +1,4 @@
-import { ReactNode, Children, FC, useState } from 'react'
+import { ReactNode, Children, FC, useState } from 'react';
 import { View, Text, Share, TextInput } from 'react-native';
 import { withUnistyles } from 'react-native-unistyles';
 

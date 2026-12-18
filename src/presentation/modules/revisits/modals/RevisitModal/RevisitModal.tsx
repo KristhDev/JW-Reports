@@ -1,4 +1,4 @@
-import { ReactNode, useState, FC } from 'react'
+import { ReactNode, useState, FC } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 import { withUnistyles } from 'react-native-unistyles';
 import { zodResolver } from '@hookform/resolvers/zod';

@@ -1,4 +1,4 @@
-import { ReactNode, useCallback } from 'react'
+import { ReactNode, useCallback } from 'react';
 import { ScrollView, StyleProp, TextStyle, ViewStyle } from 'react-native';
 import { withUnistyles } from 'react-native-unistyles';
 

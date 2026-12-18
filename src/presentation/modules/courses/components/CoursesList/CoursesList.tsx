@@ -1,4 +1,4 @@
-import { ReactNode, useCallback, useEffect } from 'react'
+import { ReactNode, useCallback, useEffect } from 'react';
 import { RefreshControl, View } from 'react-native';
 import { Href, router, useNavigation } from 'expo-router';
 import { FlashList } from '@shopify/flash-list';

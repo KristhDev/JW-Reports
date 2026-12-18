@@ -1,4 +1,4 @@
-import { ReactNode, useState, FC, ComponentProps } from 'react'
+import { ReactNode, useState, FC, ComponentProps } from 'react';
 import { View, Text, TextInput } from 'react-native';
 import { withUnistyles } from 'react-native-unistyles';
 import DateTimePicker, { DateType, CalendarComponents } from 'react-native-ui-datepicker';

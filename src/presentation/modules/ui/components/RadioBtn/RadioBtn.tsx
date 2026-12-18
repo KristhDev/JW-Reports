@@ -1,4 +1,4 @@
-import { ReactNode, FC } from 'react'
+import { ReactNode, FC } from 'react';
 import { Pressable, View, Text } from 'react-native';
 import { withUnistyles } from 'react-native-unistyles';
 

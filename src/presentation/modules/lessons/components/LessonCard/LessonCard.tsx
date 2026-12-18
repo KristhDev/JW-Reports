@@ -1,4 +1,4 @@
-import { ReactNode, FC, memo, useState } from 'react'
+import { ReactNode, FC, memo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { withUnistyles } from 'react-native-unistyles';
 import Ionicons from '@react-native-vector-icons/ionicons';

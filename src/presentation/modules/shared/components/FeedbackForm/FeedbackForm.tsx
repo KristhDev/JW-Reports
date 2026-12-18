@@ -1,4 +1,4 @@
-import { ReactNode } from 'react'
+import { ReactNode } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FieldErrors } from 'react-hook-form';

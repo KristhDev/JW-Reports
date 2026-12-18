@@ -1,4 +1,4 @@
-import { ReactNode } from 'react'
+import { ReactNode } from 'react';
 import { Image, View } from 'react-native';
 import { StatusBar, StatusBarStyle } from 'expo-status-bar';
 

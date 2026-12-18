@@ -1,4 +1,4 @@
-import { ReactNode, useState, FC, useRef, useEffect } from 'react'
+import { ReactNode, useState, FC, useRef, useEffect } from 'react';
 import { View, Text, TextInput, FocusEvent, TextInputInstance } from 'react-native';
 import { withUnistyles } from 'react-native-unistyles';
 

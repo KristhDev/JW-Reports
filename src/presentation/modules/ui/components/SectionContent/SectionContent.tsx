@@ -1,4 +1,4 @@
-import { ReactNode, FC, PropsWithChildren } from 'react'
+import { ReactNode, FC, PropsWithChildren } from 'react';
 import { View } from 'react-native';
 
 /* Components */

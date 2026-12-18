@@ -1,4 +1,4 @@
-import { ReactNode } from 'react'
+import { ReactNode } from 'react';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import { withUnistyles } from 'react-native-unistyles';
 

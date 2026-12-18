@@ -1,4 +1,4 @@
-import { ReactNode, useEffect } from 'react'
+import { ReactNode, useEffect } from 'react';
 import { useUnistyles } from 'react-native-unistyles';
 import { Stack } from 'expo-router';
 

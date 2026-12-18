@@ -1,4 +1,4 @@
-import { ReactNode, FC } from 'react'
+import { ReactNode, FC } from 'react';
 import { Text, TouchableOpacity } from 'react-native';
 
 

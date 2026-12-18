@@ -1,4 +1,4 @@
-import { ReactNode, useState } from 'react'
+import { ReactNode, useState } from 'react';
 import { ActivityIndicator, ScrollView, RefreshControl } from 'react-native';
 import { Href, useRouter } from 'expo-router';
 import { withUnistyles } from 'react-native-unistyles';

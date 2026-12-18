@@ -1,4 +1,4 @@
-import { ReactNode } from 'react'
+import { ReactNode } from 'react';
 import { Linking, ScrollView, Text } from 'react-native';
 import { useRouter } from 'expo-router';
 

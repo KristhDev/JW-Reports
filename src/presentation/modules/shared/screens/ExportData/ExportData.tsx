@@ -1,4 +1,4 @@
-import { ReactNode } from 'react'
+import { ReactNode } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 import { withUnistyles } from 'react-native-unistyles';
 

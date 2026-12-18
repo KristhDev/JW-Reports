@@ -1,4 +1,4 @@
-import { ReactNode, FC } from 'react'
+import { ReactNode, FC } from 'react';
 import { TouchableOpacity } from 'react-native';
 import { withUnistyles } from 'react-native-unistyles';
 import Ionicons from '@react-native-vector-icons/ionicons';

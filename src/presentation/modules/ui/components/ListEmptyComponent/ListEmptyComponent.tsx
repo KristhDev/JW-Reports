@@ -1,4 +1,4 @@
-import { ReactNode, FC } from 'react'
+import { ReactNode, FC } from 'react';
 import { useWindowDimensions } from 'react-native';
 
 /* Components */

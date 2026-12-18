@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react'
+import { FC, ReactNode } from 'react';
 import { Text } from 'react-native';
 
 import { Menu, MenuOption, MenuOptions, MenuTrigger } from 'react-native-popup-menu';

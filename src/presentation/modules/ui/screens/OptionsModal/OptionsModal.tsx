@@ -1,4 +1,4 @@
-import { ReactNode, Children, FC } from 'react'
+import { ReactNode, Children, FC } from 'react';
 import { View } from 'react-native';
 
 /* Screens */

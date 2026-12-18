@@ -1,4 +1,4 @@
-import { ReactNode, forwardRef, ForwardRefRenderFunction, useEffect, useImperativeHandle, useState } from 'react'
+import { ReactNode, forwardRef, ForwardRefRenderFunction, useEffect, useImperativeHandle, useState } from 'react';
 import { Image, Text, useWindowDimensions, View } from 'react-native';
 import { withUnistyles } from 'react-native-unistyles';
 import Ionicons from '@react-native-vector-icons/ionicons';

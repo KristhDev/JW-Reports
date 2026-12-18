@@ -12,7 +12,7 @@ export class ThemeService implements ThemeServiceContract {
 
     public get THEME_OPTIONS() {
         return [
-            { 
+            {
                 label: this.translationAdapter.translate('theme.options.lightMode'),
                 value: themes.LIGHT
             },

@@ -1,4 +1,4 @@
-import { ReactNode } from 'react'
+import { ReactNode } from 'react';
 import { useRouter } from 'expo-router';
 
 import { DeleteModal } from '@ui/screens';

@@ -1,4 +1,4 @@
-import { ReactNode, FC, memo, useCallback, useState } from 'react'
+import { ReactNode, FC, memo, useCallback, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { withUnistyles } from 'react-native-unistyles';

@@ -1,4 +1,4 @@
-import { ReactNode, FC, useState } from 'react'
+import { ReactNode, FC, useState } from 'react';
 import { View } from 'react-native';
 import { withUnistyles } from 'react-native-unistyles';
 import { useRouter } from 'expo-router';
