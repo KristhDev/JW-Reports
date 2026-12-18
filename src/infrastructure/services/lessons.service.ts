@@ -1,5 +1,5 @@
 /* Config */
-import { supabase } from '@config/supabase';
+import { supabase } from '@infrastructure/supabase';
 
 /* Entities */
 import { INIT_COURSE, INIT_LESSON } from '@domain/entities';

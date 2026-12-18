@@ -1,6 +1,6 @@
 /* Config */
 import { env } from '@config/env';
-import { supabase } from '@config/supabase';
+import { supabase } from '@infrastructure/supabase';
 
 /* Contracts */
 import { AuthServiceContract } from '@domain/contracts/services';

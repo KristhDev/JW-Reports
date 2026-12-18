@@ -1,4 +1,4 @@
-import { ReactNode, FC, PropsWithChildren, useSyncExternalStore } from 'react'
+import { ReactNode, FC, PropsWithChildren, useSyncExternalStore } from 'react';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { MenuProvider } from 'react-native-popup-menu';
 
@@ -6,7 +6,7 @@ import { MenuProvider } from 'react-native-popup-menu';
 import { useStore } from '@application/stores';
 
 /* Context */
-import { NetworkProvider, ThemeProvider, ToasterProvider } from '@application/context';
+import { NetworkProvider, ThemeProvider, ToasterProvider } from '@context';
 
 /**
  * Waits until the persisted zustand store finishes hydrating before

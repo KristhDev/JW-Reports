@@ -1,5 +1,5 @@
 /* Config */
-import { supabase } from '@config/supabase';
+import { supabase } from '@infrastructure/supabase';
 
 /* Contracts */
 import { TimeAdapterContract } from '@domain/contracts/adapters';

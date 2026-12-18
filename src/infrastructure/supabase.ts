@@ -5,10 +5,10 @@ import { AppState } from 'react-native';
 import { createClient } from '@supabase/supabase-js';
 
 /* Config */
-import { env } from './env';
+import { env } from '@config/env';
 
 /* Constants */
-import { storageKeys } from '@application/constants/utils/adapters.util';
+import { storageKeys } from '@application/constants';
 
 /* Creating a client that will be used to connect to the database. */
 export const supabase = createClient(

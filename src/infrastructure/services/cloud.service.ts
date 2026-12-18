@@ -1,7 +1,7 @@
 import { decode } from 'base64-arraybuffer';
 
 /* Config */
-import { supabase } from '@config/supabase';
+import { supabase } from '@infrastructure/supabase';
 
 /* Contracts */
 import { CloudServiceContract } from '@domain/contracts/services';

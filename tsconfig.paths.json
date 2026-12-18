@@ -14,7 +14,7 @@
       "@locales/*": [ "./src/presentation/locales/*" ],
       "@package": [ "./package.json" ],
       "@preaching/*": [ "./src/presentation/modules/preaching/*" ],
-      "@providers": [ "./src/presentation/providers" ],
+      "@providers": [ "./src/providers" ],
       "@revisits/*": [ "./src/presentation/modules/revisits/*" ],
       "@services": [ "./src/presentation/services" ],
       "@services/*": [ "./src/presentation/services/*" ],
