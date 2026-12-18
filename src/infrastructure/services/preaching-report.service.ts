@@ -1,5 +1,5 @@
 /* Constants */
-import { precursors } from '@application/constants/utils';
+import { pioners } from '@application/constants/utils';
 import { TimeAdapterContract, TranslationAdapterContract } from '@domain/contracts/adapters';
 
 /* Contracts */
@@ -27,15 +27,15 @@ export class PreachingReportService implements PreachingReportServiceContract {
      * @param {PreachingReportOptions} options - An object with the required properties to generate the report.
      * @return {string} The preaching report string.
      */
-    public generatePrechingReportString({ comment, courses, hours, hoursLDC, month, participated, precursor, username }: PreachingReportOptions): string {
+    public generatePrechingReportString({ comment, courses, hours, hoursLDC, month, participated, pioner, username }: PreachingReportOptions): string {
         let report = `*${ this.translationAdapter.translate('reports.title') }* \n \n`;
         report += `${ this.translationAdapter.translate('reports.name', { name: username }) }\n`;
         report += `${ this.translationAdapter.translate('reports.month', { month: Characters.capitalize(month) }) }\n`;
 
-        if (precursor !== precursors.NINGUNO) report += `${ this.translationAdapter.translate('reports.hours', { hours }) }\n`;
+        if (pioner !== pioners.NINGUNO) report += `${ this.translationAdapter.translate('reports.hours', { hours }) }\n`;
         else report += `${ this.translationAdapter.translate('reports.participated', { participated }) }\n`;
 
-        if (precursor !== precursors.NINGUNO && hoursLDC > 0) report += `${ this.translationAdapter.translate('reports.hoursLDC', { hoursLDC }) }\n`;
+        if (pioner !== pioners.NINGUNO && hoursLDC > 0) report += `${ this.translationAdapter.translate('reports.hoursLDC', { hoursLDC }) }\n`;
 
         report += `${ this.translationAdapter.translate('reports.courses', { courses }) } \n`;
         report += `${ this.translationAdapter.translate('reports.comments') } \n`;

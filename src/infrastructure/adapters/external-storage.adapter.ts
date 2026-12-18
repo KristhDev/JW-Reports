@@ -1,4 +1,4 @@
-import { StorageAccessFramework } from 'expo-file-system';
+import { Directory, EncodingType, File } from 'expo-file-system';
 
 /* Constants */
 import { fileEncodings } from '@application/constants/utils/adapters.util';
@@ -25,28 +25,34 @@ export class ExternalStorageAdapter implements ExternalStorageAdapterContract {
 
     /**
      * Moves a file from InternalStorage to ExternalStorage.
-     * 
+     *
      * @param {MoveFileOptions} options - The options for moving the file.
      * @returns {Promise<void>} A promise that resolves when the file is moved successfully.
      * @throws {ExternalStorageError} If there is an error moving the file.
      */
     public async moveFileOfInternalExtorage({ filePath, mimeType }: MoveFileOptions): Promise<void> {
         try {
-            const permission = await StorageAccessFramework.requestDirectoryPermissionsAsync();
-            if (!permission.granted) throw ExternalStorageError.permissionDenied(this.permissionsMessages.FILE_EXPORT_DENIED)
+            let directory: Directory;
+            try {
+                directory = await Directory.pickDirectoryAsync();
+            }
+            catch (error) {
+                if ((error as Error).message?.includes('cancelled')) {
+                    throw ExternalStorageError.permissionDenied(this.permissionsMessages.FILE_EXPORT_DENIED);
+                }
+                throw error;
+            }
 
             const fileName = filePath.split('/').slice(-1)[0];
             const fileContent = await this.internalStorageAdapter.readFile(filePath, fileEncodings.BASE64);
 
-            const fileInExternalStorageUri = await StorageAccessFramework.createFileAsync(
-                permission.directoryUri,
-                fileName,
-                mimeType
+            const existingFile = directory.list().find(
+                (item): item is File => item instanceof File && item.name === fileName
             );
+            if (existingFile) existingFile.delete();
 
-            await StorageAccessFramework.writeAsStringAsync(fileInExternalStorageUri, fileContent, {
-                encoding: fileEncodings.BASE64
-            });
+            const file = directory.createFile(fileName, mimeType);
+            await file.write(fileContent, { encoding: EncodingType.Base64 });
         }
         catch (error) {
             if (error instanceof ExternalStorageError) throw error;

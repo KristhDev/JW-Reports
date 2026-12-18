@@ -1,12 +1,12 @@
 /* Interfaces */
 import { ProfileData } from '@auth/interfaces';
-import { Precursor } from '@infrastructure/interfaces';
+import { Pioner } from '@infrastructure/interfaces';
 
 export class UpdateProfileDto {
     private constructor(
         public readonly name: string,
         public readonly surname: string,
-        public readonly precursor: Precursor,
+        public readonly pioner: Pioner,
         public readonly hours_requirement: number,
         public readonly hours_ldc: boolean
     ) {}
@@ -21,7 +21,7 @@ export class UpdateProfileDto {
         return new UpdateProfileDto(
             values.name,
             values.surname,
-            values.precursor,
+            values.pioner,
             values.hoursRequirement,
             values.hoursLDC
         );

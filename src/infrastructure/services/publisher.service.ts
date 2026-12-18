@@ -24,23 +24,23 @@ export class PublisherService implements PublisherServiceContract {
         ];
     }
 
-    public get PRECURSORS_OPTIONS(): ItemOption[] {
+    public get PIONERS_OPTIONS(): ItemOption[] {
         return [
-            { 
-                label: Characters.capitalize(this.translationAdapter.translate('pioners.none')), 
-                value: 'ninguno' 
+            {
+                label: Characters.capitalize(this.translationAdapter.translate('pioners.none')),
+                value: 'ninguno'
             },
-            { 
-                label: Characters.capitalize(this.translationAdapter.translate('pioners.auxiliary')), 
-                value: 'auxiliar' 
+            {
+                label: Characters.capitalize(this.translationAdapter.translate('pioners.auxiliary')),
+                value: 'auxiliar'
             },
-            { 
-                label: Characters.capitalize(this.translationAdapter.translate('pioners.regular')), 
-                value: 'regular' 
+            {
+                label: Characters.capitalize(this.translationAdapter.translate('pioners.regular')),
+                value: 'regular'
             },
-            { 
-                label: Characters.capitalize(this.translationAdapter.translate('pioners.special')), 
-                value: 'especial' 
+            {
+                label: Characters.capitalize(this.translationAdapter.translate('pioners.special')),
+                value: 'especial'
             }
         ]
     }

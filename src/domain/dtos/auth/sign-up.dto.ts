@@ -1,9 +1,9 @@
 /* Constants */
-import { precursors } from '@application/constants/utils';
+import { pioners } from '@application/constants/utils';
 
 /* Interfaces */
 import { SignUpData } from '@auth/interfaces';
-import { Precursor } from '@infrastructure/interfaces';
+import { Pioner } from '@infrastructure/interfaces';
 
 export class SignUpDto {
     private constructor(
@@ -11,7 +11,7 @@ export class SignUpDto {
         public readonly surname: string,
         public readonly email: string,
         public readonly password: string,
-        public readonly precursor: Precursor,
+        public readonly pioner: Pioner,
         public readonly hours_requirement: number,
         public readonly hours_ldc: boolean
     ) {}
@@ -28,7 +28,7 @@ export class SignUpDto {
             values.surname,
             values.email,
             values.password,
-            precursors.NINGUNO,
+            pioners.NINGUNO,
             0,
             false
         );

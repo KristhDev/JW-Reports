@@ -2,7 +2,7 @@ import { TranslationAdapterContract } from '@domain/contracts/adapters';
 
 import { MessagesServiceContract, PublisherServiceContract } from '@domain/contracts/services';
 
-import { 
+import {
     AppMessages,
     AuthMessages,
     CoursesMessages,
@@ -12,7 +12,7 @@ import {
     NetworkMessages,
     PermissionsMessages,
     PreachingMessages,
-    PrecursorMessages,
+    PionerMessages,
     RevisitsMessages,
     SupabaseMessages
 } from '@infrastructure/interfaces';
@@ -414,18 +414,18 @@ export class MessagesService implements MessagesServiceContract {
         }
     }
 
-    public get precursorMessages(): PrecursorMessages {
+    public get pionerMessages(): PionerMessages {
         return {
-            PRECURSOR_EMPTY: this.translationAdapter.translate('forms.validations.empty', {
+            PIONER_EMPTY: this.translationAdapter.translate('forms.validations.empty', {
                 article: 'El',
                 attribute: this.translationAdapter.translate('forms.fields.pioner'),
                 empty: 'vacío'
             }),
 
-            PRECURSOR_INVALID: this.translationAdapter.translate('forms.validations.enum', {
+            PIONER_INVALID: this.translationAdapter.translate('forms.validations.enum', {
                 article: 'El',
                 attribute: this.translationAdapter.translate('forms.fields.pioner'),
-                values: this.publisherService.PRECURSORS_OPTIONS.map(({ label }) => label).join(', ')
+                values: this.publisherService.PIONERS_OPTIONS.map(({ label }) => label).join(', ')
             }),
         }
     }

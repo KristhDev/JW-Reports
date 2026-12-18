@@ -4,7 +4,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { permissionsStatus } from '@application/constants/utils';
 
 /* Features */
-import { PermissionStatus } from '@application/features/permissions';
+import { PermissionStatus } from '@application/stores';
 
 /* Contracts */
 import { DeviceImageServiceContract } from '@domain/contracts/services';

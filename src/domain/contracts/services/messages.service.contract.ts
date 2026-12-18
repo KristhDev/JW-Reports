@@ -8,7 +8,7 @@ import {
     NetworkMessages,
     PermissionsMessages,
     PreachingMessages,
-    PrecursorMessages,
+    PionerMessages,
     RevisitsMessages,
     SupabaseMessages
 } from '@infrastructure/interfaces';
@@ -23,7 +23,7 @@ export abstract class MessagesServiceContract {
     public abstract get networkMessages(): NetworkMessages;
     public abstract get permissionsMessages(): PermissionsMessages;
     public abstract get preachingMessages(): PreachingMessages;
-    public abstract get precursorMessages(): PrecursorMessages;
+    public abstract get pionerMessages(): PionerMessages;
     public abstract get revisitsMessages(): RevisitsMessages;
     public abstract get supabaseMessages(): SupabaseMessages;
 }

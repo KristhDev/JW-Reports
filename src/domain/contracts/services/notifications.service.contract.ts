@@ -1,4 +1,4 @@
-import { PermissionStatus } from '@application/features/permissions';
+import { PermissionStatus } from '@application/stores';
 
 export abstract class NotificationsServiceContract {
     public abstract close(): void;

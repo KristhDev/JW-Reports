@@ -1,4 +1,4 @@
-import { PermissionStatus } from '@application/features/permissions';
+import { PermissionStatus } from '@application/stores';
 
 import { VoiceRecorderError } from '@domain/errors';
 

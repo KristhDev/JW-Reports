@@ -80,7 +80,7 @@ export class PreachingService implements PreachingServiceContract {
      * @returns {Promise<PreachingEntity[]>} A promise that resolves with an array of preachings for the specified user and month.
      * @throws {RequestError} If there is an error in fetching the preachings.
      */
-    public async getByUserIdAndMonth(userId: string, month: Date): Promise<PreachingEntity[]> {
+    public async getByUserIdAndMonth(userId: string, month: string | number | Date): Promise<PreachingEntity[]> {
         const init_date = this.timeAdapter.getFirstDateOfMonth(month, 'YYYY-MM-DD');
         const final_date = this.timeAdapter.getLastDateOfMonth(month, 'YYYY-MM-DD');
 

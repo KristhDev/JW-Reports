@@ -1,4 +1,4 @@
-import * as FileSystem from 'expo-file-system';
+import { EncodingType, File } from 'expo-file-system';
 
 /* Contracts */
 import { InternalStorageAdapterContract } from '@domain/contracts/adapters';
@@ -12,14 +12,14 @@ import { EncodingValue, RenameOptions } from '@infrastructure/interfaces';
 export class InternalStorageAdapter implements InternalStorageAdapterContract {
     /**
      * Deletes a file from internal storage.
-     * 
+     *
      * @param {string} path - The path of the file to be deleted.
      * @returns {Promise<void>} A promise that resolves when the file is deleted successfully.
      * @throws {InternalStorageError} If there is an error deleting the file.
      */
     public async deleteFile(path: string): Promise<void> {
         try {
-            await FileSystem.deleteAsync(path);
+            new File(path).delete();
         }
         catch (error) {
             const internalStorageError = new InternalStorageError((error as Error).message);
@@ -30,7 +30,7 @@ export class InternalStorageAdapter implements InternalStorageAdapterContract {
 
     /**
      * Reads a file from internal storage.
-     * 
+     *
      * @param {string} path - The path of the file to be read.
      * @param {EncodingValue} encoding - The encoding to be used to read the file.
      * @returns {Promise<string>} The contents of the file as a string.
@@ -38,8 +38,8 @@ export class InternalStorageAdapter implements InternalStorageAdapterContract {
      */
     public async readFile(path: string, encoding: EncodingValue): Promise<string> {
         try {
-            const file = await FileSystem.readAsStringAsync(path, { encoding });
-            return file;
+            const file = new File(path);
+            return encoding === EncodingType.Base64 ? await file.base64() : await file.text();
         }
         catch (error) {
             const internalStorageError = new InternalStorageError((error as Error).message);
@@ -56,10 +56,7 @@ export class InternalStorageAdapter implements InternalStorageAdapterContract {
      */
     public async rename({ newName, oldName, path }: RenameOptions): Promise<void> {
         try {
-            await FileSystem.moveAsync({
-                from: `${ path }/${ oldName }`,
-                to: `${ path }/${ newName }`
-            });
+            await new File(`${ path }/${ oldName }`).move(new File(`${ path }/${ newName }`));
         }
         catch (error) {
             const internalStorageError = new InternalStorageError((error as Error).message);

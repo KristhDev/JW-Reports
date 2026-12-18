@@ -2,8 +2,8 @@
 import { supabase } from '@config/supabase';
 
 /* Features */
-import { INIT_COURSE } from '@application/features/courses';
-import { INIT_LESSON } from '@application/features/lessons';
+import { INIT_COURSE } from '@application/stores';
+import { INIT_LESSON } from '@application/stores';
 
 /* Contracts */
 import { LessonsServiceContract } from '@domain/contracts/services';

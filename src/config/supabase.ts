@@ -1,20 +1,14 @@
+import 'react-native-url-polyfill/auto';
+import 'expo-sqlite/localStorage/install';
+
 import { AppState } from 'react-native';
-import { createClient, SupportedStorage } from '@supabase/supabase-js';
+import { createClient } from '@supabase/supabase-js';
 
 /* Config */
 import { env } from './env';
-import { storageAdapter } from './di';
 
 /* Constants */
 import { storageKeys } from '@application/constants/utils/adapters.util';
-
-import 'react-native-url-polyfill/auto';
-
-const supabaseAuthStorage: SupportedStorage = {
-    getItem: (key: string) => storageAdapter.getItem(key),
-    setItem: (key: string, value: string) => storageAdapter.setItem(key, value),
-    removeItem: (key: string) => storageAdapter.removeItem(key)
-}
 
 /* Creating a client that will be used to connect to the database. */
 export const supabase = createClient(
@@ -23,8 +17,9 @@ export const supabase = createClient(
     {
         auth: {
             autoRefreshToken: true,
+            detectSessionInUrl: false,
             persistSession: true,
-            storage: supabaseAuthStorage,
+            storage: localStorage,
             storageKey: storageKeys.AUTH
         }
     }

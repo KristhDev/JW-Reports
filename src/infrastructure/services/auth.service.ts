@@ -49,9 +49,9 @@ export class AuthService implements AuthServiceContract {
 
         const newToken = result.data.session!.refresh_token;
 
-        return { 
+        return {
             token: newToken,
-            user: userEntity 
+            user: userEntity
         }
     }
 
@@ -115,7 +115,7 @@ export class AuthService implements AuthServiceContract {
      * @throws {RequestError} If the request fails.
      */
     public async signOut(): Promise<void> {
-        const result = await supabase.auth.signOut();
+        const result = await supabase.auth.signOut({ scope: 'local' });
 
         if (result.error) {
             throw new RequestError(

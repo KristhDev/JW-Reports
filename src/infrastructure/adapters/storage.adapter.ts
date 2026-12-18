@@ -1,14 +1,14 @@
-import { MMKV } from 'react-native-mmkv';
+import { MMKV, createMMKV } from 'react-native-mmkv';
 
 import { StorageAdapterContract } from '@domain/contracts/adapters';
 
-export const mmkvStorage = new MMKV();
+export const mmkvStorage = createMMKV();
 
 export class StorageAdapter implements StorageAdapterContract {
     public readonly storage: MMKV
 
     constructor() {
-        this.storage = new MMKV();
+        this.storage = createMMKV();
     }
 
     /**
@@ -48,6 +48,6 @@ export class StorageAdapter implements StorageAdapterContract {
      * @return {void} This function does not return anything.
      */
     public removeItem(key: string): void {
-        this.storage.delete(key);
+        this.storage.remove(key);
     }
 }

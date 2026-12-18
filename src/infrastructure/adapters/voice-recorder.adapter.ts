@@ -4,7 +4,7 @@ import { ExpoSpeechRecognitionModule } from 'expo-speech-recognition';
 import { permissionsStatus } from '@application/constants/utils/permissions.util';
 
 /* Features */
-import { PermissionStatus } from '@application/features/permissions';
+import { PermissionStatus } from '@application/stores';
 
 /* Contracts */
 import { VoiceRecorderAdapterContract } from '@domain/contracts/adapters';

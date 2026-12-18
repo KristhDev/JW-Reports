@@ -177,7 +177,7 @@ export class CoursesService implements CoursesServiceContract {
 
         coursesPromise.order('created_at', { ascending: false })
             .order('next_lesson', { ascending: false, referencedTable: 'lessons' })
-            .limit(1, { foreignTable: 'lessons' })
+            .limit(1, { referencedTable: 'lessons' })
             .range(options.pagination.from, options.pagination.to);
 
         const result = await coursesPromise;

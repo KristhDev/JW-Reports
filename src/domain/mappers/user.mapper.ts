@@ -1,3 +1,5 @@
+import { pioners } from '@application/constants/utils';
+
 import { UserEntity } from '@domain/entities';
 
 import { UserEndpoint } from '@infrastructure/interfaces';
@@ -9,7 +11,7 @@ export class UserMapper {
             name: userEndpoint.name,
             surname: userEndpoint.surname,
             email: userEndpoint.email,
-            precursor: userEndpoint.precursor,
+            pioner: userEndpoint?.pioner ?? pioners.NINGUNO,
             hoursRequirement: userEndpoint.hours_requirement,
             hoursLDC: userEndpoint.hours_ldc,
             createdAt: userEndpoint.created_at,
