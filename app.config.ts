@@ -85,7 +85,6 @@ const baseConfig: ExpoConfig = {
 }
 
 const config = withSentry(baseConfig, {
-    authToken: process.env.EXPO_PUBLIC_SENTRY_AUTH_TOKEN,
     organization: process.env.EXPO_PUBLIC_SENTRY_ORGANIZATION,
     project: process.env.EXPO_PUBLIC_SENTRY_PROJECT,
     url: 'https://sentry.io/'
