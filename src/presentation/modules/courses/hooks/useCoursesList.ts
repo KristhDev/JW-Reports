@@ -4,11 +4,11 @@ import { coursesService } from '@config/di';
 
 import { coursesFilters } from '@domain/constants';
 
+import type { CourseFilter } from '@domain/types';
+
 import { useCourses } from '@courses/hooks';
 import { useNetwork } from '@shared/hooks';
 import { useTranslation } from '@ui/hooks';
-
-import { CourseFilter } from '@courses/interfaces';
 
 const useCoursesList = () => {
     const coursesFiltersItems = coursesService.coursesFiltersItems;

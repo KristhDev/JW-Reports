@@ -4,11 +4,11 @@ import { revisitsService } from '@config/di';
 
 import { revisitsFilters } from '@domain/constants';
 
+import type { RevisitFilter } from '@domain/types';
+
 import { useRevisits } from '@revisits/hooks';
 import { useNetwork } from '@shared/hooks';
 import { useTranslation } from '@ui/hooks';
-
-import { RevisitFilter } from '@revisits/interfaces';
 
 const useRevisitsList = () => {
     const revisitsFiltersItems = revisitsService.revisitsFiltersItems;

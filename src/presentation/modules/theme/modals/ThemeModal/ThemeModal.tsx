@@ -1,10 +1,10 @@
-import { ReactNode, FC } from 'react'
+import { ReactNode, FC } from 'react';
 
 /* DI */
 import { themeService } from '@config/di';
 
-/* Context */
-import { Theme } from '@context';
+/* Types */
+import type { Theme } from '@domain/types';
 
 /* Screens */
 import { OptionsModal } from '@ui/screens';

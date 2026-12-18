@@ -1,4 +1,4 @@
-import { ReactNode, useEffect } from 'react'
+import { ReactNode, useEffect } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { withUnistyles } from 'react-native-unistyles';
@@ -21,8 +21,8 @@ import { useAppForm, useAsyncAction, useTranslation, useUI } from '@ui/hooks';
 /* Schemas */
 import { generateLessonFormSchema } from './schemas';
 
-/* Interfaces */
-import { LessonFormValues } from '../../interfaces';
+/* Types */
+import type { LessonFormValues } from '@domain/types';
 
 /* Utils */
 import { flattenFormErrors } from '@utils';

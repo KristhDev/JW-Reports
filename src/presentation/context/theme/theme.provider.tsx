@@ -7,13 +7,14 @@ import { NavigationBar } from 'expo-navigation-bar';
 import { storageAdapter } from '@config/di';
 
 /* Constants */
-import { storageKeys, themes } from '@application/constants/utils';
+import { storageKeys } from '@application/constants';
+import { themes } from '@domain/constants';
 
 /* Context */
 import ThemeContext from './theme.context';
 
-/* Interfaces */
-import { Theme } from './types';
+/* Types */
+import type { Theme } from '@domain/types';
 
 /**
  * A function that sets the theme, and then sets the selected theme, and then sets the colors, and

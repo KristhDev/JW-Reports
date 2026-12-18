@@ -1,4 +1,4 @@
-import { ReactNode, useEffect } from 'react'
+import { ReactNode, useEffect } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FieldErrors } from 'react-hook-form';
@@ -18,8 +18,10 @@ import { useCourses } from '../../hooks';
 import { useVoiceRecorder } from '@shared/hooks';
 import { useAppForm, useAsyncAction, useTranslation, useUI } from '@ui/hooks';
 
+/* Types */
+import type { CourseFormValues } from '@domain/types';
+
 /* Interfaces */
-import { CourseFormValues } from '../../interfaces';
 import { UtilFunctions } from '@shared/interfaces';
 
 /* Schemas */

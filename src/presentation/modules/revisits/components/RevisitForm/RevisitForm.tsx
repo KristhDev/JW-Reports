@@ -1,4 +1,4 @@
-import { ReactNode, FC, useEffect, useState } from 'react'
+import { ReactNode, FC, useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { withUnistyles } from 'react-native-unistyles';
@@ -24,8 +24,10 @@ import { useAppForm, useAsyncAction, useTranslation, useUI } from '@ui/hooks';
 /* Schemas */
 import { generateRevisitFormSchema } from './schemas';
 
+/* Types */
+import type { RevisitFormValues } from '@domain/types';
+
 /* Interfaces */
-import { RevisitFormValues } from '../../interfaces';
 import { UtilFunctions } from '@shared/interfaces';
 
 /* Utils */

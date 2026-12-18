@@ -5,6 +5,8 @@
       "@assets/*": [ "./src/presentation/assets/*" ],
       "@auth/*": [ "./src/presentation/modules/auth/*" ],
       "@config/*": [ "./src/config/*" ],
+      "@context": [ "./src/presentation/context/index.ts" ],
+      "@context/*": [ "./src/presentation/context/*" ],
       "@courses/*": [ "./src/presentation/modules/courses/*" ],
       "@domain/*": [ "./src/domain/*" ],
       "@infrastructure/*": [ "./src/infrastructure/*" ],

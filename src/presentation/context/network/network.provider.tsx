@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useState, FC, PropsWithChildren, useMemo } from 'react'
+import { ReactNode, useEffect, useState, FC, PropsWithChildren, useMemo } from 'react';
 import NetInfo, { NetInfoStateType } from '@react-native-community/netinfo';
 
 /* Context */

@@ -1,4 +1,4 @@
-export type Theme = 'dark' | 'light';
+import type { Theme } from '@domain/types';
 
 /**
  * Defining the interface for the ThemeState.

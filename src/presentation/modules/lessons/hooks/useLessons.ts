@@ -10,12 +10,15 @@ import { INIT_LESSON, useStore } from '@application/stores';
 /* DTOs */
 import { CreateLessonDto, FinishOrStartLessonDto, UpdateLessonDto } from '@domain/dtos';
 
+/* Types */
+import type { LessonFormValues } from '@domain/types';
+
 /* Hooks */
 import { useAuth } from '@auth/hooks';
 import { useNetwork } from '@shared/hooks';
 
 /* Interfaces */
-import { LessonFormValues, SaveOrUpdateLessonOptions } from '../interfaces';
+import { SaveOrUpdateLessonOptions } from '../interfaces';
 import { UtilFunctions } from '@shared/interfaces';
 import { LoadResourcesOptions } from '@ui/interfaces';
 

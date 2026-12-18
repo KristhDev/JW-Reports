@@ -16,13 +16,16 @@ import { INIT_PREACHING, useStore } from '@application/stores';
 /* Dtos */
 import { CreatePreachingDto, UpdatePreachingDto } from '@domain/dtos';
 
+/* Types */
+import type { PreachingFormValues } from '@domain/types';
+
 /* Hooks */
 import { useAuth } from '@auth/hooks';
 import { useNetwork } from '@shared/hooks';
 import { useTranslation } from '@ui/hooks';
 
 /* Interfaces */
-import { PreachingFormValues, SaveOrUpdatePreachingOptions } from '../interfaces';
+import { SaveOrUpdatePreachingOptions } from '../interfaces';
 import { UtilFunctions } from '@shared/interfaces';
 
 /**

@@ -1,4 +1,4 @@
-import { FC, ReactNode, PropsWithChildren, useMemo } from 'react'
+import { FC, ReactNode, PropsWithChildren, useMemo } from 'react';
 import { useSegments } from 'expo-router';
 import { useUnistyles } from 'react-native-unistyles';
 import Toast, { ToastConfigParams } from 'react-native-toast-message';

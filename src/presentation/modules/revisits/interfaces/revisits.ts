@@ -6,8 +6,6 @@ import { UtilFunctions } from '@shared/interfaces';
 /* Interfaces */
 import { LoadResourcesOptions } from '@ui/interfaces';
 
-export type { RevisitFilter, RevisitFormValues };
-
 /**
  * Defining the structure of the SaveRevisitOptions object.
  *

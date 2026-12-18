@@ -10,12 +10,15 @@ import { SignUpDto, UpdateEmailDto, UpdatePasswordDto, UpdateProfileDto } from '
 /* Entities */
 import { UserEntity } from '@domain/entities';
 
+/* Types */
+import type { ProfileData, SignUpData } from '@domain/types';
+
 /* Hooks */
 import { useNetwork } from '@shared/hooks';
 import { useTranslation } from '@ui/hooks';
 
 /* Interfaces */
-import { SignInData, ProfileData, SignUpData, EmailData, UpdatePasswordData } from '../interfaces';
+import { SignInData, EmailData, UpdatePasswordData } from '../interfaces';
 
 /**
  * Hook to management authentication of store with state and actions

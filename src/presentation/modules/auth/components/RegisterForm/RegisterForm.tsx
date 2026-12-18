@@ -1,4 +1,4 @@
-import { ReactNode, useState } from 'react'
+import { ReactNode, useState } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FieldErrors } from 'react-hook-form';
@@ -16,8 +16,8 @@ import { Button, EyeBtn, FormField, Link } from '@ui/components';
 import { useAuth } from '../../hooks';
 import { useAppForm, useAsyncAction, useTranslation } from '@ui/hooks';
 
-/* Interfaces */
-import { SignUpData } from '../../interfaces';
+/* Types */
+import type { SignUpData } from '@domain/types';
 
 /* Schemas */
 import { generateRegisterFormSchema } from './schemas';

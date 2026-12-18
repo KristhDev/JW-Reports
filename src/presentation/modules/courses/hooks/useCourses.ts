@@ -18,6 +18,9 @@ import { INIT_COURSE, useStore } from '@application/stores';
 /* DTOs */
 import { ActiveOrSuspendCourseDto, CreateCourseDto, FinishOrStartCourseDto, UpdateCourseDto } from '@domain/dtos';
 
+/* Types */
+import type { CourseFormValues } from '@domain/types';
+
 /* Hooks */
 import { useAuth } from '@auth/hooks';
 import { useLessons } from '@lessons/hooks';
@@ -25,7 +28,7 @@ import { useNetwork } from '@shared/hooks';
 import { useTranslation } from '@ui/hooks';
 
 /* Interfaces */
-import { CourseFormValues, loadCoursesOptions, SaveOrUpdateCourseOptions } from '../interfaces';
+import { loadCoursesOptions, SaveOrUpdateCourseOptions } from '../interfaces';
 import { UtilFunctions } from '@shared/interfaces';
 
 /**

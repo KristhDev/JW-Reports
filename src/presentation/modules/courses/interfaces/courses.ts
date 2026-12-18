@@ -3,8 +3,6 @@ import type { CourseFilter, CourseFormValues } from '@domain/types';
 import { UtilFunctions } from '@shared/interfaces';
 import { LoadResourcesOptions } from '@ui/interfaces';
 
-export type { CourseFilter, CourseFormValues };
-
 export interface SaveOrUpdateCourseOptions {
     values: CourseFormValues;
     utils?: UtilFunctions;

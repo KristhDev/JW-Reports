@@ -1,7 +1,3 @@
-import type { ProfileData, SignUpData } from '@domain/types';
-
-export type { ProfileData, SignUpData };
-
 /**
  * AuthStackParamsList is a type that is an object with three properties, each of which
  * is a screens that takes no arguments and returns undefined.

@@ -19,8 +19,11 @@ import { useAppForm, useAsyncAction, useTranslation, useUI } from '@ui/hooks';
 /* Schemas */
 import { generatePreachingFormSchema } from './schemas';
 
+/* Types */
+import type { PreachingFormValues } from '@domain/types';
+
 /* Interfaces */
-import { PreachingFormValues, SaveOrUpdatePreachingOptions } from '../../interfaces';
+import { SaveOrUpdatePreachingOptions } from '../../interfaces';
 
 /* Utils */
 import { flattenFormErrors } from '@utils';
