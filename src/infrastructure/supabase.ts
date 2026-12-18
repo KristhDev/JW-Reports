@@ -10,6 +10,18 @@ import { env } from '@config/env';
 /* Constants */
 import { storageKeys } from '@application/constants';
 
+/* Fallback for environments without localStorage (e.g. Expo export SSR bundle). */
+const memoryStorage = (() => {
+    const store = new Map<string, string>();
+    return {
+        getItem: (key: string) => store.get(key) ?? null,
+        setItem: (key: string, value: string) => { store.set(key, value); },
+        removeItem: (key: string) => { store.delete(key); }
+    };
+})();
+
+const authStorage = typeof localStorage === 'undefined' ? memoryStorage : localStorage;
+
 /* Creating a client that will be used to connect to the database. */
 export const supabase = createClient(
     env.SUPABASE_URL!,
@@ -19,7 +31,7 @@ export const supabase = createClient(
             autoRefreshToken: true,
             detectSessionInUrl: false,
             persistSession: true,
-            storage: localStorage,
+            storage: authStorage,
             storageKey: storageKeys.AUTH
         }
     }
