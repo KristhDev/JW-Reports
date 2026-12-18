@@ -1,7 +1,7 @@
-import { JSX } from 'react';
+import { ReactNode } from 'react'
 
 import { DeleteCourseModal } from '@courses/modals';
 
-export default function DeleteCourseModalScreen(): JSX.Element {
+export default function DeleteCourseModalScreen(): ReactNode {
     return (<DeleteCourseModal />);
 }

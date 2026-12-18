@@ -1,5 +1,7 @@
+import type { ReactNode } from 'react';
+
 import { Href, Stack, useRouter } from 'expo-router';
-import { useStyles } from 'react-native-unistyles';
+import { useUnistyles } from 'react-native-unistyles';
 
 /* Components */
 import { Header, HeaderButtons } from '@ui/components';
@@ -8,11 +10,12 @@ import { Header, HeaderButtons } from '@ui/components';
 import { useRevisits } from '@revisits/hooks';
 import { useTranslation } from '@ui/hooks';
 
-export default function RevisitsLayout(): JSX.Element {
+export default function RevisitsLayout(): ReactNode {
     const router = useRouter();
-    const { theme: { colors } } = useStyles();
+    
+    const { colors } = useUnistyles().theme;
 
-    const { state: { selectedRevisit } } = useRevisits();
+    const { selectedRevisit } = useRevisits();
     const { translate } = useTranslation();
 
     const addOrEditRevisitTitleNavigation = translate('navigation.titles.revisit', {

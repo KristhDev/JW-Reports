@@ -1,7 +1,7 @@
-import React, { FC, memo, useState } from 'react';
+import { ReactNode, FC, memo, useState } from 'react'
 import { Pressable, Text, View } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* DI */
 import { timeAdapter } from '@config/di';
@@ -20,8 +20,12 @@ import { LessonCardProps } from './interfaces';
 import { Characters } from '@utils';
 
 /* Styles */
-import { themeStylesheet } from '@theme/styles';
-import { stylesheet } from './styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
+
+const UniFab = withUnistyles(Fab);
+const UniIonicons = withUnistyles(Ionicons);
+const UniPressable = withUnistyles(Pressable);
 
 /**
  * This component is responsible for rendering part of the information of a
@@ -32,7 +36,7 @@ import { stylesheet } from './styles';
  * - lesson: This is a lesson object that render in the card
  * - onDelete: This is a function to delete the lesson
  * - onFinish: This is a function to finish the lesson
- * @return {JSX.Element} rendered component to show the lesson
+ * @return {ReactNode} rendered component to show the lesson
  */
 const LessonCardComponent: FC<LessonCardProps> = ({
     lesson,
@@ -41,11 +45,8 @@ const LessonCardComponent: FC<LessonCardProps> = ({
     onClick,
     onDelete,
     onFinish
-}): JSX.Element => {
+}): ReactNode => {
     const [ isOpen, setIsOpen ] = useState<boolean>(false);
-
-    const { styles, theme: { colors, fontSizes } } = useStyles(stylesheet);
-    const { styles: themeStyles, } = useStyles(themeStylesheet);
 
     const { setSelectedLesson } = useLessons();
     const { translate } = useTranslation();
@@ -53,8 +54,8 @@ const LessonCardComponent: FC<LessonCardProps> = ({
     const nextVisit = translate('dates.lessonTo', { date: timeAdapter.format(lesson.nextLesson, timeAdapter.formats.LOCALE_LONG_DATE) });
     const classTaught = translate('cards.lessons.status.taught');
 
-    const reprogramOrFinish = (lesson.done) 
-        ? translate('cards.lessons.actions.reprogram') 
+    const reprogramOrFinish = (lesson.done)
+        ? translate('cards.lessons.actions.reprogram')
         : translate('cards.lessons.actions.finishLesson');
 
     /**
@@ -108,14 +109,16 @@ const LessonCardComponent: FC<LessonCardProps> = ({
     }
 
     return (
-        <Pressable
-            android_ripple={{
-                color: colors.buttonTransparent,
-                foreground: true
-            }}
+        <UniPressable
             onPress={ handleLessonDetail }
             style={ styles.pressable }
             testID="lesson-card-pressable"
+            uniProps={ (theme) => ({
+                android_ripple: {
+                    color: theme.colors.buttonTransparent,
+                    foreground: true
+                }
+            }) }
         >
             <View style={ styles.cardContainer }>
 
@@ -135,29 +138,31 @@ const LessonCardComponent: FC<LessonCardProps> = ({
                     { Characters.truncate(lesson.description, 200) }
                 </Text>
 
-                <Fab
-                    color={ 'transparent' }
+                <UniFab
+                    color="transparent"
                     icon={
-                        <Ionicons
-                            color={ colors.button }
+                        <UniIonicons
                             name="ellipsis-vertical"
-                            size={ (fontSizes.md - 3) }
+                            uniProps={ (theme) => ({
+                                color: theme.colors.button,
+                                size: (theme.fontSizes.md - 3)
+                            }) }
                         />
                     }
                     onPress={ () => setIsOpen(true) }
                     style={ themeStyles.menuButton }
-                    touchColor={ colors.buttonTransparent }
+                    uniProps={ (theme) => ({ touchColor: theme.colors.buttonTransparent }) }
                 />
 
                 {/* Menu context */}
-                <DropdownMenu 
+                <DropdownMenu
                     items={ generateMenuItems() }
                     onClose={ () => setIsOpen(false) }
                     open={ isOpen }
                 />
             </View>
-        </Pressable>
+        </UniPressable>
     );
 }
 
-export const LessonCard = memo(LessonCardComponent); 
+export const LessonCard = memo(LessonCardComponent);

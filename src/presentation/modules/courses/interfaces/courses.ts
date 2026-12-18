@@ -1,3 +1,4 @@
+import { UtilFunctions } from '@shared/interfaces';
 import { LoadResourcesOptions } from '@ui/interfaces';
 
 /**
@@ -13,6 +14,11 @@ export interface CourseFormValues {
     personAbout: string;
     personAddress: string;
     publication: string;
+}
+
+export interface SaveOrUpdateCourseOptions {
+    values: CourseFormValues;
+    utils?: UtilFunctions;
 }
 
 /* Extending the LoadResourcesOptions interface with a new property called filter. */

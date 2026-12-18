@@ -5,18 +5,8 @@ import { useTranslation as useTranslationI18Next } from 'react-i18next';
 /* DI */
 import { localizationAdapter, timeAdapter } from '@config/di';
 
-/* Features */
-import { useAppDispatch, useAppSelector } from '@application/store';
-import {
-    Keyboard as KeyboardType,
-    setActiveFormField as setActiveFormFieldAction,
-    setIsAppReady as setIsAppReadyAction,
-    setIsDataExporting as setIsDataExportingAction,
-    setKeyboard as setIsKeyboardVisibleAction,
-    setLanguage as setLanguageAction,
-    setOldDatetimePicker as setOldDatetimePickerAction,
-    setRecordedAudio as setRecordedAudioAction,
-} from '@application/features/ui';
+/* Stores */
+import { useStore } from '@application/stores';
 
 /* Constants */
 import { languagesCodes, validLanguagesCodes } from '@application/constants/utils';
@@ -25,31 +15,24 @@ import { languagesCodes, validLanguagesCodes } from '@application/constants/util
 import { Languages } from '@infrastructure/interfaces';
 
 const useUI = () => {
-    const dispatch = useAppDispatch();
-    const state = useAppSelector(store => store.ui);
+    const activeFormField = useStore((state) => state.activeFormField);
+    const isAppReady = useStore((state) => state.isAppReady);
+    const isDataExporting = useStore((state) => state.isDataExporting);
+    const keyboard = useStore((state) => state.keyboard);
+    const recordedAudio = useStore((state) => state.recordedAudio);
+    const userInterface = useStore((state) => state.userInterface);
+
+    const setIsAppReady = useStore((state) => state.setIsAppReady);
+    const setActiveFormField = useStore((state) => state.setActiveFormField);
+    const setIsDataExporting = useStore((state) => state.setIsDataExporting);
+    const setKeyboard = useStore((state) => state.setKeyboard);
+    const setLanguage = useStore((state) => state.setLanguage);
+    const setOldDatetimePicker = useStore((state) => state.setOldDatetimePicker);
+    const setRecordedAudio = useStore((state) => state.setRecordedAudio);
 
     const { i18n } = useTranslationI18Next();
 
-    const setIsAppReady = (isAppReady: boolean) => dispatch(setIsAppReadyAction({ isAppReady }));
-    const setActiveFormField = (activeFormField: string) => dispatch(setActiveFormFieldAction({ activeFormField }));
-    const setIsDataExporting = (isExporting: boolean) => dispatch(setIsDataExportingAction({ isExporting }));
-    const setKeyboard = (keyboard: KeyboardType) => dispatch(setIsKeyboardVisibleAction({ keyboard }));
-    const setLanguage = (language: Languages) => dispatch(setLanguageAction({ language }));
-    const setRecordedAudio = (recordedAudio: string) => dispatch(setRecordedAudioAction({ recordedAudio }));
-
-    const hasActiveFormField = useMemo(() => state.activeFormField.trim().length > 0, [ state.activeFormField ]);
-
-    /**
-     * Sets the oldDatetimePicker state to the provided boolean value,
-     * and updates the userInterface object in the local storage.
-     *
-     * @param {boolean} show - A boolean value indicating whether to show the old
-     * datetime picker or not.
-     * @return {void}
-     */
-    const setOldDatetimePicker = (show: boolean): void => {
-        dispatch(setOldDatetimePickerAction({ oldDatetimePicker: show }));
-    }
+    const hasActiveFormField = useMemo(() => activeFormField.trim().length > 0, [ activeFormField ]);
 
     /**
      * Listens for the 'keyboardDidHide' event and sets the 'isKeyboardVisible' state to false.
@@ -93,9 +76,9 @@ const useUI = () => {
         const deviceLangue = localizationAdapter.getCurrentLanguageCode();
 
         let language = languagesCodes.EN;
-        if (state.userInterface?.language) language = state.userInterface.language;
+        if (userInterface?.language) language = userInterface.language;
 
-        if (!state.userInterface.language && validLanguagesCodes.includes(deviceLangue as any)) {
+        if (!userInterface.language && validLanguagesCodes.includes(deviceLangue as any)) {
             language = deviceLangue as Languages;
         }
 
@@ -107,7 +90,14 @@ const useUI = () => {
     }
 
     return {
-        state,
+        // State
+        activeFormField,
+        isAppReady,
+        isDataExporting,
+        keyboard,
+        recordedAudio,
+        userInterface,
+
         hasActiveFormField,
 
         setActiveFormField,

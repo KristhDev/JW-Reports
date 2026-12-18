@@ -1,4 +1,4 @@
-import { Precursor } from '@infrastructure/interfaces';
+import { Pioner } from '@infrastructure/interfaces';
 
 /**
  * AuthStackParamsList is a type that is an object with three properties, each of which
@@ -19,14 +19,14 @@ export type AuthStackParamsList = {
  *
  * @property {string} name - The name of the user
  * @property {string} surname - The surname of the user
- * @property {string} precursor - The precursor of the user
+ * @property {string} pioner - The pioner of the user
  * @property {number} hoursRequirement - The hours requirement of the user
  * @property {boolean} hoursLDC - The hours ldc of the user
  */
 export interface ProfileData {
     name: string;
     surname: string;
-    precursor: Precursor;
+    pioner: Pioner;
     hoursRequirement: number;
     hoursLDC: boolean;
 }

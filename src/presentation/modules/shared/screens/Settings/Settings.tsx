@@ -1,6 +1,5 @@
-import { JSX } from 'react';
+import { ReactNode } from 'react'
 import { Linking, ScrollView, Text } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
 import { useRouter } from 'expo-router';
 
 /* Config */
@@ -18,6 +17,9 @@ import { useStatus } from '../../hooks';
 import { useTheme } from '@theme/hooks';
 import { useTranslation, useUI } from '@ui/hooks';
 
+/* Styles */
+import { styles } from './styles';
+
 /* Package */
 import { version as appVersion } from '@package';
 
@@ -25,32 +27,28 @@ import { version as appVersion } from '@package';
  * This screen is responsible for displaying all the app's settings through
  * sections that direct it to other screens, modals or actions.
  *
- * @return {JSX.Element} return jsx element to render the settings
+ * @return {ReactNode} return jsx element to render the settings
  */
-const Settings = (): JSX.Element => {
+const Settings = (): ReactNode => {
     const THEME_OPTIONS = themeService.THEME_OPTIONS;
 
     const router = useRouter();
-    const { theme: { colors, fontSizes, margins } } = useStyles();
 
     const { setStatus } = useStatus();
     const { state: { selectedTheme } } = useTheme();
-    const { state: { userInterface }, setOldDatetimePicker } = useUI();
+    const { userInterface, setOldDatetimePicker } = useUI();
     const { translate } = useTranslation();
 
     const buildVersion = deviceInfoAdapter.getBuildVersion();
 
     /**
-     * When the user clicks the button, set the status to a new object with a code 
+     * When the user clicks the button, set the status to a new object with a code
      * of 200 and a msg.
      *
      * @return {void} This function returns nothing
      */
     const handleMoreInfo = (): void => {
-        setStatus({
-            code: 200,
-            msg: translate('screens.settings.moreInfo'),
-        });
+        setStatus(200, translate('screens.settings.moreInfo'));
     }
 
     return (
@@ -128,7 +126,7 @@ const Settings = (): JSX.Element => {
 
             {/* About section */}
             <SectionContent
-                containerStyle={{ borderBottomWidth: 0 }}
+                containerStyle={ styles.noBorderBottom }
                 title={ translate('screens.settings.sections.about.title') }
             >
                 <SectionBtn
@@ -152,7 +150,7 @@ const Settings = (): JSX.Element => {
 
             {/* Copyright text */}
             <Text
-                style={{ color: colors.icon, fontSize: (fontSizes.sm - 2), padding: margins.sm }}
+                style={ styles.copyrightText }
                 testID="settings-copyright-text"
             >
                 Copyright © { new Date().getFullYear() }

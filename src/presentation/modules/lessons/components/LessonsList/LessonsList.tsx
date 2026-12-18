@@ -1,7 +1,6 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { ReactNode, useCallback, useEffect, useMemo, useState } from 'react'
 import { RefreshControl, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
-import { useStyles } from 'react-native-unistyles';
 import { Href, useRouter } from 'expo-router';
 
 /* Entities */
@@ -18,28 +17,26 @@ import { useNetwork } from '@shared/hooks';
 import { useTranslation } from '@ui/hooks';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
 
 /**
  * Render a list of lessons.
  *
- * @return {JSX.Element} The JSX element representing the lessons list.
+ * @return {ReactNode} The JSX element representing the lessons list.
  */
-export const LessonsList = (): JSX.Element => {
+export const LessonsList = (): ReactNode => {
     const [ searchTerm, setSearchTerm ] = useState<string>('');
     const [ isRefreshing, setIsRefreshing ] = useState<boolean>(false);
 
     const router = useRouter();
-    const { styles: themeStyles, theme: { fontSizes, margins } } = useStyles(themeStylesheet);
 
-    const { state: { selectedCourse } } = useCourses();
+    const { selectedCourse } = useCourses();
 
     const {
-        state: {
-            hasMoreLessons,
-            isLessonsLoading,
-            lessons
-        },
+        hasMoreLessons,
+        isLessonsLoading,
+        lessons,
         removeLessons,
         setLessonsPagination,
         setSelectedLesson,
@@ -125,11 +122,11 @@ export const LessonsList = (): JSX.Element => {
     }, []);
 
     const renderHeader = useCallback(() => (
-        <View style={{ paddingHorizontal: margins.xs, paddingBottom: margins.md, width: '100%' }}>
+        <View style={ styles.headerContainer }>
             <Title
-                containerStyle={{ marginBottom: margins.sm, marginTop: margins.xs }}
+                containerStyle={ styles.titleContainer }
                 text={ title }
-                textStyle={{ fontSize: fontSizes.md }}
+                textStyle={ themeStyles.screenTitleMd }
             />
 
             <SearchInput
@@ -185,13 +182,12 @@ export const LessonsList = (): JSX.Element => {
             centerContent
             contentContainerStyle={ themeStyles.listContainer }
             data={ lessons }
-            estimatedItemSize={ 256 }
-            ItemSeparatorComponent={ () => <View style={{ height: margins.xs - 4 }} /> }
+            ItemSeparatorComponent={ () => <View style={ styles.separator } /> }
             keyExtractor={ (item) => item.id }
             ListEmptyComponent={ renderListEmpty }
             ListFooterComponent={ renderFooter }
             ListHeaderComponent={ renderHeader }
-            ListHeaderComponentStyle={{ alignSelf: 'flex-start' }}
+            ListHeaderComponentStyle={ styles.listHeader }
             onEndReached={ handleEndReach }
             onEndReachedThreshold={ 0.5 }
             refreshControl={

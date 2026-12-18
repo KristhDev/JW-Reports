@@ -1,11 +1,11 @@
-import React, { JSX } from 'react';
+import { ReactNode } from 'react'
 import { useRouter } from 'expo-router';
 
 import { PassToCourseModal } from '@courses/modals';
 
 import { useRevisits } from '@revisits/hooks';
 
-export default function PassToCourseModalScreen(): JSX.Element {
+export default function PassToCourseModalScreen(): ReactNode {
     const router = useRouter();
 
     const { clearSelectedRevisit } = useRevisits();

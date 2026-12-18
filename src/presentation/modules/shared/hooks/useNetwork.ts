@@ -1,4 +1,4 @@
-import { useContext } from 'react';
+import { use } from 'react';
 
 /* DI */
 import { toasterAdapter } from '@config/di';
@@ -12,7 +12,7 @@ import { NetworkContext, NetworkContextProps } from '@application/context';
  * @return {NetworkContextProps} The network context.
  */
 const useNetwork = (): NetworkContextProps & { hasWifiConnection: (msg?: string) => boolean } => {
-    const context = useContext(NetworkContext);
+    const context = use(NetworkContext);
 
     const hasWifiConnection = (msg?: string): boolean => {
         const value = context.wifi.hasConnection;

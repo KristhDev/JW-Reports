@@ -1,18 +1,19 @@
-import { FC, JSX } from 'react';
+import { FC, ReactNode } from 'react'
 
 import { useRouter } from 'expo-router';
 
 import { DeleteModal } from '@ui/screens';
 
 import { useLessons } from '@lessons/hooks';
-import { useTranslation } from '@ui/hooks';
+import { useAsyncAction, useTranslation } from '@ui/hooks';
 
 import { DeleteLessonModalProps } from './interfaces';
 
-const DeleteLessonModal: FC<DeleteLessonModalProps> = ({ successDismissPath }): JSX.Element => {
+const DeleteLessonModal: FC<DeleteLessonModalProps> = ({ successDismissPath }): ReactNode => {
     const router = useRouter();
 
-    const { state: { isLessonDeleting }, deleteLesson } = useLessons();
+    const { deleteLesson } = useLessons();
+    const { isLoading, executeAsyncAction } = useAsyncAction(deleteLesson);
     const { translate } = useTranslation();
 
     const deleteLessonModalTitle = translate('modals.titles.deleteAsk', {
@@ -21,8 +22,8 @@ const DeleteLessonModal: FC<DeleteLessonModalProps> = ({ successDismissPath }): 
     });
 
     const handleDeleteConfirm = () => {
-        deleteLesson({
-            onFail: router.dismiss,
+        executeAsyncAction({
+            onError: router.dismiss,
             onSuccess: () => router.dismissTo(successDismissPath)
         });
     }
@@ -33,7 +34,7 @@ const DeleteLessonModal: FC<DeleteLessonModalProps> = ({ successDismissPath }): 
 
     return (
         <DeleteModal
-            isLoading={ isLessonDeleting }
+            isLoading={ isLoading }
             isOpen
             onClose={ handleHideModal }
             onConfirm={ handleDeleteConfirm }

@@ -1,6 +1,6 @@
-import React, { JSX } from 'react';
+import { ReactNode } from 'react'
 import { Href, Stack, useRouter } from 'expo-router';
-import { useStyles } from 'react-native-unistyles';
+import { useUnistyles } from 'react-native-unistyles';
 
 import { Header, HeaderButtons } from '@ui/components';
 
@@ -8,12 +8,13 @@ import { useCourses } from '@courses/hooks';
 import { useLessons } from '@lessons/hooks';
 import { useTranslation } from '@ui/hooks';
 
-export default function LessonsStackLayout(): JSX.Element {
+export default function LessonsStackLayout(): ReactNode {
     const router = useRouter();
-    const { theme: { colors } } = useStyles();
+    
+    const { colors } = useUnistyles().theme;
 
-    const { state: { selectedCourse } } = useCourses();
-    const { state: { selectedLesson } } = useLessons();
+    const { selectedCourse } = useCourses();
+    const { selectedLesson } = useLessons();
     const { translate } = useTranslation();
 
     const addOrEditLessonTitleNavigation = translate('navigation.titles.lesson', {

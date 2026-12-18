@@ -1,6 +1,8 @@
+import type { ReactNode } from 'react';
+
 import { useRouter } from 'expo-router';
-import { useStyles } from 'react-native-unistyles';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* Components */
 import { RevisitsList } from '../../components';
@@ -10,18 +12,20 @@ import { Fab } from '@ui/components';
 import { useRevisits } from '../../hooks';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+
+const UniFab = withUnistyles(Fab);
+const UniIonicons = withUnistyles(Ionicons);
 
 /**
  * This screen is responsible for grouping the components to show a list
  * of revisits according to the filter that is sent.
  *
  * @param {RevisitsProps} { route: RouteProp } - This is a params of TopTabNavigation
- * @return {JSX.Element} rendered component to show list of revisits
+ * @return {ReactNode} rendered component to show list of revisits
  */
-const Revisits = (): JSX.Element => {
+const Revisits = (): ReactNode => {
     const router = useRouter();
-    const { styles: themeStyles, theme: { colors, fontSizes } } = useStyles(themeStylesheet);
 
     const { clearSelectedRevisit } = useRevisits();
 
@@ -39,18 +43,22 @@ const Revisits = (): JSX.Element => {
         <>
             <RevisitsList />
 
-            <Fab
-                color={ colors.button }
+            <UniFab
                 icon={
-                    <Ionicons
-                        color={ colors.contentHeader }
+                    <UniIonicons
                         name="add-circle-outline"
-                        size={ fontSizes.xl }
+                        uniProps={ (theme) => ({
+                            color: theme.colors.contentHeader,
+                            size: theme.fontSizes.xl
+                        }) }
                     />
                 }
                 onPress={ handleNavigate }
                 style={ themeStyles.fabBottomRight }
-                touchColor="rgba(0, 0, 0, 0.15)"
+                uniProps={ (theme) => ({
+                    color: theme.colors.button,
+                    touchColor: 'rgba(0, 0, 0, 0.15)'
+                }) }
             />
         </>
     );

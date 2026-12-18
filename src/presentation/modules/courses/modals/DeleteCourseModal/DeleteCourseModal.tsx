@@ -1,16 +1,17 @@
-import React, { JSX } from 'react';
+import { ReactNode } from 'react'
 
 import { useRouter } from 'expo-router';
 
 import { DeleteModal } from '@ui/screens';
 
 import { useCourses } from '@courses/hooks';
-import { useTranslation } from '@ui/hooks';
+import { useAsyncAction, useTranslation } from '@ui/hooks';
 
-const DeleteCourseModal = (): JSX.Element => {
+const DeleteCourseModal = (): ReactNode => {
     const router = useRouter();
 
-    const { state: { isCourseDeleting }, deleteCourse } = useCourses();
+    const { deleteCourse } = useCourses();
+    const { isLoading, executeAsyncAction } = useAsyncAction(deleteCourse);
     const { translate } = useTranslation();
 
     const deleteCourseModalTitle = translate('modals.titles.deleteAsk', {
@@ -18,20 +19,18 @@ const DeleteCourseModal = (): JSX.Element => {
         attribute: translate('forms.fields.course')
     });
 
-    const handleDeleteConfirm = () => {
-        deleteCourse({
-            onFail: router.dismiss,
+    const handleDeleteConfirm = (): void => {
+        executeAsyncAction({
+            onError: router.dismiss,
             onSuccess: () => router.dismissTo('/(app)/(tabs)/courses')
         });
     }
 
-    const handleHideModal = () => {
-        router.dismiss();
-    }
+    const handleHideModal = (): void => router.dismiss();
 
     return (
         <DeleteModal
-            isLoading={ isCourseDeleting }
+            isLoading={ isLoading }
             isOpen
             onClose={ handleHideModal }
             onConfirm={ handleDeleteConfirm }

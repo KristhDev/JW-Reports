@@ -1,15 +1,15 @@
-import { useEffect } from 'react';
-import { useStyles } from 'react-native-unistyles';
+import { ReactNode, useEffect } from 'react'
+import { useUnistyles } from 'react-native-unistyles';
 import { Stack } from 'expo-router';
 
 import { useAuth } from '@auth/hooks';
 import { useCourses } from '@courses/hooks';
 import { useNetwork } from '@shared/hooks';
 
-export default function PreachingLayout(): JSX.Element {
-    const { theme: { colors } } = useStyles();
+export default function PreachingLayout(): ReactNode {
+    const { colors } = useUnistyles().theme;
 
-    const { state: { isAuthenticated } } = useAuth();
+    const { isAuthenticated } = useAuth();
     const { loadCourses } = useCourses();
     const { wifi } = useNetwork();
 
@@ -24,7 +24,7 @@ export default function PreachingLayout(): JSX.Element {
                 headerShown: false,
             }}
         >
-            <Stack.Screen name="precursor" />
+            <Stack.Screen name="pioner" />
             <Stack.Screen name="publisher" />
         </Stack>
     );

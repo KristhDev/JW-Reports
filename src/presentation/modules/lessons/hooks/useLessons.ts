@@ -2,49 +2,22 @@
 import { coursesService, lessonsService, messagesService, toasterAdapter } from '@config/di';
 
 /* Constants */
-import { precursors } from '@application/constants/utils';
+import { pioners } from '@application/constants/utils';
 
-/* Features */
-import { useAppDispatch, useAppSelector } from '@application/store';
-import {
-    addLesson as addLessonAction,
-    addLessons as addLessonsAction,
-    clearLessons as clearLessonsAction,
-    INIT_LESSON,
-    removeLesson as removeLessonAction,
-    removeLessons as removeLessonsAction,
-    setHasMoreLessons as setHasMoreLessonsAction,
-    setIsLastLessonLoading as setIsLastLessonLoadingAction,
-    setIsLessonDeleting as setIsLessonDeletingAction,
-    setIsLessonLoading as setIsLessonLoadingAction,
-    setIsLessonsLoading as setIsLessonsLoadingAction,
-    setLastLesson as setLastLessonAction,
-    setLessons as setLessonsAction,
-    setLessonsPagination as setLessonsPaginationAction,
-    setSelectedLesson as setSelectedLessonAction,
-    updateLesson as updateLessonAction,
-} from '@application/features/lessons';
-
-import {
-    addLastLessonInCourse as addLastLessonInCourseAction,
-    replaceLastLessonInCourse as replaceLastLessonInCourseAction,    
-    updateLastLessonInCourse as updateLastLessonInCourseAction
-} from '@application/features/courses';
+/* Stores */
+import { INIT_LESSON, useStore } from '@application/stores';
 
 /* DTOs */
 import { CreateLessonDto, FinishOrStartLessonDto, UpdateLessonDto } from '@domain/dtos';
-
-/* Entities */
-import { LessonEntity, LessonWithCourseEntity } from '@domain/entities';
 
 /* Hooks */
 import { useAuth } from '@auth/hooks';
 import { useNetwork } from '@shared/hooks';
 
 /* Interfaces */
-import { LessonFormValues } from '../interfaces';
+import { LessonFormValues, SaveOrUpdateLessonOptions } from '../interfaces';
 import { UtilFunctions } from '@shared/interfaces';
-import { LoadResourcesOptions, Pagination } from '@ui/interfaces';
+import { LoadResourcesOptions } from '@ui/interfaces';
 
 /**
  * Hook to management lessons of store with state and actions
@@ -54,33 +27,38 @@ const useLessons = () => {
     const coursesMessages = messagesService.coursesMessages;
     const lessonsMessages = messagesService.lessonsMessages;
 
-    const dispatch = useAppDispatch();
     const { hasWifiConnection } = useNetwork();
 
-    const state = useAppSelector(store => store.lessons);
-    const { user } = useAppSelector(store => store.auth);
-    const { selectedCourse } = useAppSelector(store => store.courses);
+    const hasMoreLessons = useStore((state) => state.hasMoreLessons);
+    const isLastLessonLoading = useStore((state) => state.isLastLessonLoading);
+    const isLessonsLoading = useStore((state) => state.isLessonsLoading);
+    const lastLesson = useStore((state) => state.lastLesson);
+    const lessons = useStore((state) => state.lessons);
+    const lessonsPagination = useStore((state) => state.lessonsPagination);
+    const refreshLessons = useStore((state) => state.refreshLessons);
+    const selectedLesson = useStore((state) => state.selectedLesson);
+    const user = useStore((state) => state.user);
+    const selectedCourse = useStore((state) => state.selectedCourse);
 
-    const { isAuthenticated } = useAuth();
+    const { checkIsAuthenticated: isAuthenticated } = useAuth();
 
-    const addLastLessonInCourse = (courseId: string, lastLesson: LessonEntity) => dispatch(addLastLessonInCourseAction({ courseId, lastLesson }));
-    const addLesson = (lesson: LessonEntity) => dispatch(addLessonAction({ lesson }));
-    const addLessons = (lessons: LessonEntity[]) => dispatch(addLessonsAction({ lessons }));
-    const clearLessons = () => dispatch(clearLessonsAction());
-    const removeLesson = (id: string) => dispatch(removeLessonAction({ id }));
-    const removeLessons = () => dispatch(removeLessonsAction());
-    const replaceLastLessonInCourse = (lessonId: string, lastLesson: LessonEntity) => dispatch(replaceLastLessonInCourseAction({ lastLesson, lessonId }));
-    const setHasMoreLessons = (hasMore: boolean) => dispatch(setHasMoreLessonsAction({ hasMore }));
-    const setIsLastLessonLoading = (isLoading: boolean) => dispatch(setIsLastLessonLoadingAction({ isLoading }));
-    const setIsLessonDeleting = (isDeleting: boolean) => dispatch(setIsLessonDeletingAction({ isDeleting }));
-    const setIsLessonLoading = (isLoading: boolean) => dispatch(setIsLessonLoadingAction({ isLoading }));
-    const setIsLessonsLoading = (isLoading: boolean) => dispatch(setIsLessonsLoadingAction({ isLoading }));
-    const setLastLesson = (lesson: LessonWithCourseEntity) => dispatch(setLastLessonAction({ lesson }));
-    const setLessons = (lessons: LessonEntity[]) => dispatch(setLessonsAction({ lessons }));
-    const setLessonsPagination = (pagination: Pagination) => dispatch(setLessonsPaginationAction({ pagination }));
-    const setSelectedLesson = (lesson: LessonEntity) => dispatch(setSelectedLessonAction({ lesson }));
-    const updateLastLessonInCourse = (lesson: LessonEntity) => dispatch(updateLastLessonInCourseAction({ lesson }));
-    const updateLessonActionState = (lesson: LessonEntity) => dispatch(updateLessonAction({ lesson }));
+    const addLesson = useStore((state) => state.addLesson);
+    const addLessons = useStore((state) => state.addLessons);
+    const setLastLessonInCourse = useStore((state) => state.setLastLessonInCourse);
+    const setLastLessonInSelectedCourse = useStore((state) => state.setLastLessonInSelectedCourse);
+    const clearLessons = useStore((state) => state.clearLessons);
+    const removeLesson = useStore((state) => state.removeLesson);
+    const removeLessons = useStore((state) => state.removeLessons);
+    const replaceLastLessonInCourse = useStore((state) => state.replaceLastLessonInCourse);
+    const setHasMoreLessons = useStore((state) => state.setHasMoreLessons);
+    const setIsLastLessonLoading = useStore((state) => state.setIsLastLessonLoading);
+    const setIsLessonsLoading = useStore((state) => state.setIsLessonsLoading);
+    const setLastLesson = useStore((state) => state.setLastLesson);
+    const setLessons = useStore((state) => state.setLessons);
+    const setLessonsPagination = useStore((state) => state.setLessonsPagination);
+    const setSelectedLesson = useStore((state) => state.setSelectedLesson);
+    const updateLastLessonInCourse = useStore((state) => state.updateLastLessonInCourse);
+    const updateLessonActionState = useStore((state) => state.updateLesson);
 
     /**
      * Checks if the user can alterate a lesson. If the lesson is not selected or
@@ -93,7 +71,7 @@ const useLessons = () => {
      * @return {boolean} True if the user can alterate the lesson, false otherwise
      */
     const canAlterateLesson = (unSelectedMsg: string, onError?: () => void): boolean => {
-        if (state.selectedLesson.id === '') {
+        if (selectedLesson.id === '') {
             onError && onError();
             toasterAdapter.showToast(unSelectedMsg);
 
@@ -161,45 +139,40 @@ const useLessons = () => {
     /**
      * Deletes the selected lesson and updates the state accordingly.
      *
-     * @param {Object} options - Options for the delete operation.
-     * @param {Function} options.onFail - Callback executed when the deletion fails.
-     * @param {Function} options.onFinish - Callback executed when the process is finished (success or failure).
-     * @param {Function} options.onSuccess - Callback executed on successful deletion.
+     * @param {UtilFunctions} utils - Optional callbacks: `onSuccess` on success,
+     * `onError` on failure and `onFinish` when the process finishes.
      * @return {Promise<void>} This function does not return anything.
      */
-    const deleteLesson = async ({ onFail, onFinish, onSuccess }: UtilFunctions): Promise<void> => {
+    const deleteLesson = async (utils: UtilFunctions): Promise<void> => {
         const wifiConnectionAvailable = hasWifiConnection();
         if (!wifiConnectionAvailable) return;
 
-        const isAuth = isAuthenticated(onFail);
+        const isAuth = isAuthenticated(utils?.onError);
         if (!isAuth) return;
 
-        const canAlterate = canAlterateLesson(lessonsMessages.UNSELECTED_DELETE, onFail);
+        const canAlterate = canAlterateLesson(lessonsMessages.UNSELECTED_DELETE, utils?.onError);
         if (!canAlterate) return;
 
-        setIsLessonDeleting(true);
-
         try {
-            await lessonsService.delete(state.selectedLesson.id);
+            await lessonsService.delete(selectedLesson.id);
 
-            if (user.precursor === precursors.NINGUNO && state.selectedLesson.id === state.lastLesson.id) {
+            if (user.pioner === pioners.NINGUNO && selectedLesson.id === lastLesson.id) {
                 await loadLastLesson();
             }
 
-            removeLesson(state.selectedLesson.id);
-            replaceLastLessonInCourse(state.selectedLesson.id, state.lessons[0]);
+            removeLesson(selectedLesson.id);
+            replaceLastLessonInCourse(selectedLesson.id, lessons[0]);
 
             clearSelectedLesson();
             toasterAdapter.showToast(lessonsMessages.DELETED_SUCCESS);
-            onSuccess && onSuccess();
+            utils?.onSuccess?.();
         }
         catch (error) {
             toasterAdapter.showError(error);
-            onFail && onFail();
+            utils?.onError?.();
         }
         finally {
-            setIsLessonDeleting(false);
-            onFinish && onFinish();
+            utils?.onFinish?.();
         }
     }
 
@@ -207,41 +180,43 @@ const useLessons = () => {
      * This function is to finish or start a lesson again.
      *
      * @param {Date} nextLesson - This is date of next lesson
-     * @param {Function} onFinish - This callback executed when the process is finished (success or failure)
+     * @param {UtilFunctions} [utils] - Optional callbacks: `onSuccess` on success,
+     * `onError` on failure and `onFinish` when the process finishes.
      * @return {Promise<void>} This function does not return anything.
      */
-    const finishOrStartLesson = async (nextLesson: Date, onFinish?: () => void): Promise<void> => {
+    const finishOrStartLesson = async (nextLesson: Date, utils?: UtilFunctions): Promise<void> => {
         const wifiConnectionAvailable = hasWifiConnection();
         if (!wifiConnectionAvailable) return;
 
-        const isAuth = isAuthenticated(onFinish);
+        const isAuth = isAuthenticated(utils?.onFinish);
         if (!isAuth) return;
 
-        const canAlterate = canAlterateLesson(lessonsMessages.UNSELECTED, onFinish);
+        const canAlterate = canAlterateLesson(lessonsMessages.UNSELECTED, utils?.onFinish);
         if (!canAlterate) return;
 
-        const courseSelectedSuspendedOrFinished = isSelectedCourseSuspendedOrFinished(onFinish);
+        const courseSelectedSuspendedOrFinished = isSelectedCourseSuspendedOrFinished(utils?.onFinish);
         if (courseSelectedSuspendedOrFinished) return;
 
-        setIsLessonLoading(true);
-
         try {
-            const finishOrStartDto = FinishOrStartLessonDto.create({ done: !state.selectedLesson.done, nextLesson });
-            const lesson = await lessonsService.finishOrStart(state.selectedLesson.id, selectedCourse.id, finishOrStartDto);
+            const finishOrStartDto = FinishOrStartLessonDto.create({ done: !selectedLesson.done, nextLesson });
+            const lesson = await lessonsService.finishOrStart(selectedLesson.id, selectedCourse.id, finishOrStartDto);
 
             updateLessonActionState(lesson);
             updateLastLessonInCourse(lesson);
-            if (user.precursor === precursors.NINGUNO) await loadLastLesson();
 
-            onFinish && onFinish();
-            const msg = (lesson.done) ? lessonsMessages.FINISHED_SUCCESS : lessonsMessages.REPROGRAMMED_SUCCESS;
-            toasterAdapter.showToast(msg);
+            if (selectedCourse.id === lesson.courseId) setLastLessonInSelectedCourse(lesson);
+            if (user.pioner === pioners.NINGUNO) await loadLastLesson();
+
+            const message = (lesson.done) ? lessonsMessages.FINISHED_SUCCESS : lessonsMessages.REPROGRAMMED_SUCCESS;
+            toasterAdapter.showToast(message);
+            utils?.onSuccess?.();
         }
         catch (error) {
-            setIsLessonLoading(false);
-            onFinish && onFinish();
-
             toasterAdapter.showError(error);
+            utils?.onError?.();
+        }
+        finally {
+            utils?.onFinish?.();
         }
     }
 
@@ -299,15 +274,15 @@ const useLessons = () => {
             const lessons = await lessonsService.paginateByCourseId(selectedCourse.id, {
                 search,
                 pagination: {
-                    from: (refresh) ? 0 : state.lessonsPagination.from,
-                    to: (refresh) ? 9 : state.lessonsPagination.to
+                    from: (refresh) ? 0 : lessonsPagination.from,
+                    to: (refresh) ? 9 : lessonsPagination.to
                 }
             });
 
             if (lessons.length >= 10) {
                 setLessonsPagination({
-                    from: (refresh) ? 10 : state.lessonsPagination.from + 10,
-                    to: (refresh) ? 19 : state.lessonsPagination.to + 10
+                    from: (refresh) ? 10 : lessonsPagination.from + 10,
+                    to: (refresh) ? 19 : lessonsPagination.to + 10
                 });
             }
 
@@ -327,34 +302,31 @@ const useLessons = () => {
     /**
      * This function saves a lesson to the database and then navigates to the LessonsScreen.
      *
-     * @param {LessonFormValues} values - This is a values for save lesson
-     * @param {UtilFunctions} utils - This is a utils for save lesson
+     * @param {SaveOrUpdateLessonOptions} options - Options object with `values` (lesson form values)
+     * and `utils` (optional callbacks).
      * @return {Promise<void>} This function does not return anything.
      */
-    const saveLesson = async (values: LessonFormValues, utils?: UtilFunctions): Promise<void> => {
+    const saveLesson = async ({ values, utils }: SaveOrUpdateLessonOptions): Promise<void> => {
         const wifiConnectionAvailable = hasWifiConnection();
         if (!wifiConnectionAvailable) return;
 
         const isAuth = isAuthenticated();
         if (!isAuth) return;
 
-        setIsLessonLoading(true);
-
         try {
             const createDto = CreateLessonDto.create({ ...values, courseId: selectedCourse.id });
             const lesson = await lessonsService.create(createDto);
 
-            addLastLessonInCourse(selectedCourse.id, lesson);
-            if (user.precursor === precursors.NINGUNO) await loadLastLesson();
+            setLastLessonInCourse(selectedCourse.id, lesson);
+            if (user.pioner === pioners.NINGUNO) await loadLastLesson();
+            if (selectedCourse.id === lesson.courseId) setLastLessonInSelectedCourse(lesson);
 
-            if (state.lessons.length > 0) addLesson(lesson);
-            setIsLessonLoading(false);
+            if (lessons.length > 0) addLesson(lesson);
 
             toasterAdapter.showToast(lessonsMessages.ADDED_SUCCESS);
-            utils?.onSuccess?.() 
+            utils?.onSuccess?.()
         }
         catch (error) {
-            setIsLessonLoading(false);
             toasterAdapter.showError(error);
         }
         finally {
@@ -365,11 +337,11 @@ const useLessons = () => {
     /**
      * It updates a lesson in the database and then updates the state with the updated lesson.
      *
-     * @param {LessonFormValues} values - This is a values for update lesson
-     * @param {UtilFunctions} utils
+     * @param {SaveOrUpdateLessonOptions} options - Options object with `values` (lesson form values)
+     * and `utils` (optional callbacks).
      * @return {Promise<void>} This function does not return anything.
      */
-    const updateLesson = async (values: LessonFormValues, utils?: UtilFunctions): Promise<void> => {
+    const updateLesson = async ({ values, utils }: SaveOrUpdateLessonOptions): Promise<void> => {
         const wifiConnectionAvailable = hasWifiConnection();
         if (!wifiConnectionAvailable) return;
 
@@ -379,24 +351,21 @@ const useLessons = () => {
         const canAlterate = canAlterateLesson(lessonsMessages.UNSELECTED_UPDATE);
         if (!canAlterate) return;
 
-        setIsLessonLoading(true);
-
         try {
             const updateDto = UpdateLessonDto.create(values);
-            const lesson = await lessonsService.update(state.selectedLesson.id, selectedCourse.id, updateDto);
+            const lesson = await lessonsService.update(selectedLesson.id, selectedCourse.id, updateDto);
 
             updateLessonActionState(lesson);
-            if (lesson.id === state.selectedLesson.id) setSelectedLesson(lesson);
-            if (lesson.id === state.lastLesson.id) setLastLesson({ ...lesson, course: state.lastLesson.course });
-
             updateLastLessonInCourse(lesson);
-            setIsLessonLoading(false);
+
+            if (lesson.id === selectedLesson.id) setSelectedLesson(lesson);
+            if (lesson.id === lastLesson.id) setLastLesson({ ...lesson, course: lastLesson.course });
+            if (lesson.courseId === selectedCourse.id) setLastLessonInSelectedCourse(lesson);
 
             toasterAdapter.showToast(lessonsMessages.UPDATED_SUCCESS);
             utils?.onSuccess?.();
         }
         catch (error) {
-            setIsLessonLoading(false);
             toasterAdapter.showError(error);
         }
         finally {
@@ -405,7 +374,15 @@ const useLessons = () => {
     }
 
     return {
-        state,
+        // State
+        hasMoreLessons,
+        isLastLessonLoading,
+        isLessonsLoading,
+        lastLesson,
+        lessons,
+        lessonsPagination,
+        refreshLessons,
+        selectedLesson,
 
         // Actions
         clearLessons,

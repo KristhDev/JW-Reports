@@ -1,5 +1,7 @@
+import type { ReactNode } from 'react';
+
 import { PublisherHome } from '@preaching/screens';
 
-export default function PublisherScreen(): JSX.Element {
+export default function PublisherScreen(): ReactNode {
     return (<PublisherHome />);
 }

@@ -1,8 +1,7 @@
-import React, { FC, useEffect, useState } from 'react';
+import { ReactNode, FC, useEffect, useState } from 'react'
 import { View, ActivityIndicator, Text } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
-import { useFormik } from 'formik';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* DI */
 import { messagesService, placeholdersService, toasterAdapter } from '@config/di';
@@ -16,30 +15,32 @@ import { FormField, ModalActions } from '@ui/components';
 /* Hooks */
 import { useCourses } from '../../hooks';
 import { useRevisits } from '@revisits/hooks';
-import { useTranslation } from '@ui/hooks';
+import { useAppForm, useAsyncAction, useTranslation } from '@ui/hooks';
 
 /* Interfaces */
 import { ModalProps } from '@ui/interfaces';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+
+const UniActivityIndicator = withUnistyles(ActivityIndicator);
+const UniIonicons = withUnistyles(Ionicons);
 
 /**
  * This modal is responsible for grouping the components to
  * revisit a course.
  *
  * @param {ModalProps} { isOpen: boolean, onClose: () => void }
- * @return {JSX.Element} rendered component to show modal
+ * @return {ReactNode} rendered component to show modal
  */
-const PassToCourseModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Element => {
+const PassToCourseModal: FC<ModalProps> = ({ isOpen, onClose }): ReactNode => {
     const coursesMessages = messagesService.coursesMessages;
     const coursesPlaceholders = placeholdersService.coursesPlaceholders;
     const [ startCourse, setStartCourse ] = useState<boolean>(false);
 
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
-
-    const { state: { selectedRevisit } } = useRevisits();
-    const { state: { isCourseLoading }, saveCourse } = useCourses();
+    const { selectedRevisit } = useRevisits();
+    const { saveCourse } = useCourses();
+    const { isLoading, executeAsyncAction } = useAsyncAction(saveCourse);
     const { translate } = useTranslation();
 
     const startCourseTitle = translate('modals.courses.titles.startCourse', { person: selectedRevisit.personName });
@@ -72,13 +73,12 @@ const PassToCourseModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Element => 
             publication: values?.publication!
         }
 
-        saveCourse(data, { onFinish: onClose });
+        executeAsyncAction({ values: data, utils: { onFinish: onClose } });
         setStartCourse(false);
     }
 
-    const { handleChange, handleSubmit, setFieldValue, values } = useFormik({
-        initialValues: { publication: '' },
-        onSubmit: handleConfirm
+    const { handleChange, handleSubmit, setFieldValue, values } = useAppForm<{ publication: string }>({
+        defaultValues: { publication: '' }
     });
 
     /**
@@ -94,18 +94,18 @@ const PassToCourseModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Element => 
 
     useEffect(() => {
         setFieldValue('publication', '');
-    }, [ startCourse ]);
+    }, [ startCourse, setFieldValue ]);
 
     return (
         <Modal isOpen={ isOpen }>
-            { (!isCourseLoading) ? (
+            { (!isLoading) ? (
                 <View style={ themeStyles.modalContainer }>
                     { (!startCourse) ? (
                         <>
 
                             {/* Modal title */}
                             <Text
-                                style={{ ...themeStyles.modalText, marginBottom: 0 }}
+                                style={[ themeStyles.modalText, themeStyles.modalTextFlush ]}
                                 testID="modal-text"
                             >
                                 { startCourseTitle }
@@ -125,17 +125,19 @@ const PassToCourseModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Element => 
                         <View>
 
                             {/* Modal title in form */}
-                            <Text style={{ ...themeStyles.modalText, marginBottom: margins.md }}>
+                            <Text style={[ themeStyles.modalText, themeStyles.modalTextSpacingMd ]}>
                                 { coursesMessages.WRITE_STUDY_PUBLICATION }
                             </Text>
 
                             {/* Publication field */}
                             <FormField
                                 leftIcon={
-                                    <Ionicons
-                                        color={ colors.icon }
+                                    <UniIonicons
                                         name="book-outline"
-                                        size={ fontSizes.icon }
+                                        uniProps={ (theme) => ({
+                                            color: theme.colors.icon,
+                                            size: theme.fontSizes.icon
+                                        }) }
                                     />
                                 }
                                 label={ translate('forms.labels.studyPublication') }
@@ -150,7 +152,7 @@ const PassToCourseModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Element => 
                                 cancelButtonText={ translate('forms.actions.cancel').toUpperCase() }
                                 confirmTextButton={ translate('forms.actions.accept').toUpperCase() }
                                 onCancel={ handleClose }
-                                onConfirm={ handleSubmit }
+                                onConfirm={ () => handleSubmit(handleConfirm)() }
                                 showCancelButton
                                 showConfirmButton
                             />
@@ -158,9 +160,11 @@ const PassToCourseModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Element => 
                     ) }
                 </View>
             ) : (
-                <ActivityIndicator
-                    color={ colors.button }
-                    size={ fontSizes.xxl }
+                <UniActivityIndicator
+                    uniProps={ (theme) => ({
+                        color: theme.colors.button,
+                        size: theme.fontSizes.xxl
+                    }) }
                 />
             ) }
         </Modal>

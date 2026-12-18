@@ -1,7 +1,7 @@
-import React, { Children } from 'react';
+import { ReactNode } from 'react';
 import { TouchableHighlight, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useStyles } from 'react-native-unistyles';
+import { withUnistyles } from 'react-native-unistyles';
 
 /* Config */
 import { timeAdapter, publisherService } from '@config/di';
@@ -13,24 +13,26 @@ import { PreachingEntity } from '@domain/entities';
 import { TableCell } from '@ui/components';
 
 /* Hooks */
-import { usePreaching } from '../../hooks';
+import { usePreaching } from '@preaching/hooks';
 
 /* Styles */
-import { stylesheet } from './styles';
+import { styles } from './styles';
+
+const UniTableCell = withUnistyles(TableCell);
+const UniTouchableHighlight = withUnistyles(TouchableHighlight);
 
 /**
  * This component is responsible for displaying a table that contains the data
  * of the preaching days of the selectedDate.
  *
- * @returns {JSX.Element} The table component with the data of the preaching days.
+ * @returns {ReactNode} The table component with the data of the preaching days.
  */
-export const PreachingTable = (): JSX.Element => {
+export const PreachingTable = (): ReactNode => {
     const TABLE_PREACHING_HEADERS = publisherService.TABLE_PREACHING_HEADERS;
 
-    const { styles, theme: { colors } } = useStyles(stylesheet);
     const router = useRouter();
 
-    const { state: { preachings }, setSelectedPreaching } = usePreaching();
+    const { preachings, setSelectedPreaching } = usePreaching();
 
     /**
      * I'm going to navigate to a screen called AddOrEditPreachingScreen, and I'm going to pass it a
@@ -41,7 +43,7 @@ export const PreachingTable = (): JSX.Element => {
      */
     const handleGoToEditPreaching = (preaching: PreachingEntity): void => {
         setSelectedPreaching(preaching);
-        router.navigate('/(app)/(tabs)/preaching/precursor/add-or-edit');
+        router.navigate('/(app)/(tabs)/preaching/pioner/add-or-edit');
     }
 
     return (
@@ -52,55 +54,57 @@ export const PreachingTable = (): JSX.Element => {
 
             {/* Table header */}
             <View style={ styles.tableRow }>
-                { Children.toArray(TABLE_PREACHING_HEADERS.map((head, index) => (
-                    <TableCell
-                        text={ head }
+                { TABLE_PREACHING_HEADERS.map((head, index) => (
+                    <UniTableCell
+                        key={ head }
                         style={{ width: (index <= 1) ? '17.5%' : '32.5%' }}
+                        text={ head }
                     />
-                ))) }
+                )) }
             </View>
 
             {/* Table body */}
-            { Children.toArray(preachings.map((preaching, index) => (
-                <TouchableHighlight
+            { preachings.map((preaching, index) => (
+                <UniTouchableHighlight
+                    key={ preaching.id }
                     onPress={ () => handleGoToEditPreaching(preaching) }
                     testID="preaching-table-row"
-                    underlayColor={ colors.tableHover }
+                    uniProps={ (theme) => ({ underlayColor: theme.colors.tableHover }) }
                 >
                     <View style={ styles.tableRow }>
-                        <TableCell
+                        <UniTableCell
+                            style={ styles.tableCell }
                             text={ (index + 1).toString() }
-                            style={{ backgroundColor: colors.tableRow, width: '17.5%' }}
                         />
 
-                        <TableCell
+                        <UniTableCell
+                            style={ styles.tableCell }
                             text={ timeAdapter.format(preaching.day, timeAdapter.formats.DAY) }
-                            style={{ backgroundColor: colors.tableRow, width: '17.5%' }}
                         />
 
-                        <TableCell
+                        <UniTableCell
+                            style={ styles.tableCellWide }
                             text={ timeAdapter.format(preaching.initHour, timeAdapter.formats.HOURS_MINUTES) }
-                            style={{ backgroundColor: colors.tableRow, width: '32.5%' }}
                         />
 
-                        <TableCell
+                        <UniTableCell
+                            style={ styles.tableCellWide }
                             text={ timeAdapter.format(preaching.finalHour, timeAdapter.formats.HOURS_MINUTES) }
-                            style={{ backgroundColor: colors.tableRow, width: '32.5%' }}
                         />
                     </View>
-                </TouchableHighlight>
-            ))) }
+                </UniTouchableHighlight>
+            )) }
 
             {/* Table footer */}
             <View style={ styles.tableRow }>
-                <TableCell
+                <UniTableCell
+                    style={ styles.tableFooterLabel }
                     text="Total"
-                    style={{ backgroundColor: colors.tableFooter, width: '35%' }}
                 />
 
-                <TableCell
+                <UniTableCell
+                    style={ styles.tableFooterValue }
                     text={ `${ timeAdapter.sumHours(preachings.map(p => ({ init: p.initHour, finish: p.finalHour }))) }H` }
-                    style={{ backgroundColor: colors.tableFooter, width: '65%' }}
                 />
             </View>
         </View>

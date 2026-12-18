@@ -1,6 +1,6 @@
-import React from 'react';
+import { ReactNode } from 'react'
 import { Tabs } from 'expo-router';
-import { useStyles } from 'react-native-unistyles';
+import { useUnistyles } from 'react-native-unistyles';
 
 /* Components */
 import { TabBar } from '@ui/components';
@@ -8,8 +8,8 @@ import { TabBar } from '@ui/components';
 /* Hooks */
 import { useTranslation } from '@ui/hooks';
 
-export default function MianTabsLayout(): JSX.Element {
-    const { theme: { colors } } = useStyles();
+export default function MianTabsLayout(): ReactNode {
+    const { theme: { colors } } = useUnistyles();
 
     const { translate } = useTranslation();
 
@@ -20,8 +20,9 @@ export default function MianTabsLayout(): JSX.Element {
                 sceneStyle: {
                     backgroundColor: colors.background
                 },
+                popToTopOnBlur: true,
                 tabBarActiveTintColor: colors.button,
-                tabBarInactiveTintColor: colors.icon,
+                tabBarInactiveTintColor: colors.icon
             }}
             tabBar={ (props) => <TabBar { ...props } /> }
         >

@@ -1,27 +1,23 @@
-import React from 'react';
+import { ReactNode } from 'react'
 import { View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
-import { useStyles } from 'react-native-unistyles';
 
 import { ReportErrorForm } from '../../components';
 import { Title } from '@ui/components';
 
 import { useTranslation } from '@ui/hooks';
 
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
 
-const ReportErrorScreen = (): JSX.Element => {
-    const { styles: themeStyles, theme: { fontSizes } } = useStyles(themeStylesheet);
+const ReportErrorScreen = (): ReactNode => {
     const { translate } = useTranslation();
 
     return (
-        <KeyboardAwareScrollView
-            contentContainerStyle={{ flexGrow: 1 }}
-        >
+        <KeyboardAwareScrollView contentContainerStyle={{ flexGrow: 1 }}>
             <View style={ themeStyles.screenContainer }>
                 <Title
                     text={ translate('screens.ui.titles.reportAnError') }
-                    textStyle={{ fontSize: fontSizes.md }}
+                    textStyle={ themeStyles.screenTitleMd }
                 />
 
                 <ReportErrorForm />

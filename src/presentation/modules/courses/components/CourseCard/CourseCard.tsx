@@ -1,8 +1,8 @@
-import { FC, memo, useCallback, useState } from 'react';
+import { ReactNode, FC, memo, useCallback, useState } from 'react'
 import { Pressable, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useStyles } from 'react-native-unistyles';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* Components */
 import { DropdownMenu, DropdownMenuItem, Fab } from '@ui/components';
@@ -19,8 +19,12 @@ import { CourseCardProps } from './interfaces';
 import { Characters } from '@utils';
 
 /* Styles */
-import { stylesheet } from './styles';
-import { themeStylesheet } from '@theme/styles';
+import { styles } from './styles';
+import { themeStyles } from '@theme/styles';
+
+const UniFab = withUnistyles(Fab);
+const UniIonicons = withUnistyles(Ionicons);
+const UniPressable = withUnistyles(Pressable);
 
 /**
  * This component is responsible for rendering part of the information of a
@@ -31,24 +35,22 @@ import { themeStylesheet } from '@theme/styles';
  * @param {() => void} props.onActiveOrSuspend The function to active or suspend the course
  * @param {() => void} props.onDelete The function to delete the course
  * @param {() => void} props.onFinishOrStart The function to finish or start again the course
- * @return {JSX.Element} The JSX element representing the course card
+ * @return {ReactNode} The JSX element representing the course card
  */
-const CourseCardComponent: FC<CourseCardProps> = ({ course, onActiveOrSuspend, onDelete, onFinishOrStart }): JSX.Element => {
+const CourseCardComponent: FC<CourseCardProps> = ({ course, onActiveOrSuspend, onDelete, onFinishOrStart }): ReactNode => {
     const [ isOpen, setIsOpen ] = useState<boolean>(false);
 
     const router = useRouter();
-    const { styles: themeStyles } = useStyles(themeStylesheet);
-    const { styles, theme: { colors, fontSizes } } = useStyles(stylesheet);
 
     const { setSelectedCourse } = useCourses();
     const { clearSelectedLesson } = useLessons();
     const { translate } = useTranslation();
 
-    const continueOrSuspendLabel = (course.suspended) 
+    const continueOrSuspendLabel = (course.suspended)
         ?  translate('cards.courses.actions.continue')
         : translate('cards.courses.actions.suspended');
 
-    const startOrFinishLabel = (course.finished) 
+    const startOrFinishLabel = (course.finished)
         ? translate('cards.courses.actions.startAgain')
         : translate('cards.courses.actions.finish')
 
@@ -139,14 +141,16 @@ const CourseCardComponent: FC<CourseCardProps> = ({ course, onActiveOrSuspend, o
     }
 
     return (
-        <Pressable
-            android_ripple={{
-                color: colors.buttonTransparent,
-                foreground: true
-            }}
+        <UniPressable
             onPress={ handleCourseDetail }
             style={ styles.pressable }
             testID="course-card-pressable"
+            uniProps={ (theme) => ({
+                android_ripple: {
+                    color: theme.colors.buttonTransparent,
+                    foreground: true
+                }
+            }) }
         >
             <View style={ styles.cardContainer }>
 
@@ -186,28 +190,30 @@ const CourseCardComponent: FC<CourseCardProps> = ({ course, onActiveOrSuspend, o
                     { Characters.truncate(course.personAbout, 200) }
                 </Text>
 
-                <Fab
+                <UniFab
                     color="transparent"
                     icon={
-                        <Ionicons
-                            color={ colors.button }
+                        <UniIonicons
                             name="ellipsis-vertical"
-                            size={ (fontSizes.md - 3) }
+                            uniProps={ (theme) => ({
+                                color: theme.colors.button,
+                                size: (theme.fontSizes.md - 3)
+                            }) }
                         />
                     }
                     onPress={ () => setIsOpen(true) }
                     style={ themeStyles.menuButton }
-                    touchColor={ colors.buttonTransparent }
+                    uniProps={ (theme) => ({ touchColor: theme.colors.buttonTransparent }) }
                 />
 
                 {/* Context menu */}
-                <DropdownMenu 
+                <DropdownMenu
                     items={ generateMenuItems() }
                     onClose={ () => setIsOpen(false) }
                     open={ isOpen }
                 />
             </View>
-        </Pressable>
+        </UniPressable>
     );
 }
 

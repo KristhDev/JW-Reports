@@ -1,6 +1,6 @@
-import React from 'react';
+import { ReactNode } from 'react'
 import { ActivityIndicator, Text, View } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
+import { withUnistyles } from 'react-native-unistyles';
 
 /* Components */
 import { Button, Title } from '@ui/components';
@@ -10,16 +10,17 @@ import { useExportData } from '../../hooks';
 import { useTranslation } from '@ui/hooks';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
+
+const UniActivityIndicator = withUnistyles(ActivityIndicator);
 
 /**
  * Screen to export app data.
  *
- * @returns {JSX.Element} - An jsx element to render the screen.
+ * @returns {ReactNode} - An jsx element to render the screen.
  */
-const ExportDataScreen = (): JSX.Element => {
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
-
+const ExportDataScreen = (): ReactNode => {
     const {
         exportAllData,
         exportCourses,
@@ -39,20 +40,22 @@ const ExportDataScreen = (): JSX.Element => {
         <View style={ themeStyles.screenContainer }>
             <Title
                 text={ title }
-                textStyle={{ fontSize: fontSizes.md }}
+                textStyle={ themeStyles.screenTitleMd }
             />
 
             <Text style={[ themeStyles.detailText, { width: '100%' } ]}>
                 { translate('screens.ui.descriptions.exportData') }
             </Text>
 
-            <View style={{ gap: margins.md, flex: 1, justifyContent: 'flex-end' }}>
+            <View style={ styles.buttonsContainer }>
                 <Button
                     disabled={ isDataExporting || isCoursesExporting || isPreachingsExporting || isRevisitsExporting }
                     icon={ (isPreachingsExporting && !isDataExporting) && (
-                        <ActivityIndicator
-                            color={ colors.contentHeader }
-                            size={ fontSizes.icon }
+                        <UniActivityIndicator
+                            uniProps={ (theme) => ({
+                                color: theme.colors.contentHeader,
+                                size: theme.fontSizes.icon
+                            }) }
                         />
                     ) }
                     onPress={ exportPreachings }
@@ -62,9 +65,11 @@ const ExportDataScreen = (): JSX.Element => {
                 <Button
                     disabled={ isDataExporting || isCoursesExporting || isPreachingsExporting || isRevisitsExporting }
                     icon={ (isRevisitsExporting && !isDataExporting) && (
-                        <ActivityIndicator
-                            color={ colors.contentHeader }
-                            size={ fontSizes.icon }
+                        <UniActivityIndicator
+                            uniProps={ (theme) => ({
+                                color: theme.colors.contentHeader,
+                                size: theme.fontSizes.icon
+                            }) }
                         />
                     ) }
                     onPress={ exportRevisits }
@@ -74,9 +79,11 @@ const ExportDataScreen = (): JSX.Element => {
                 <Button
                     disabled={ isDataExporting || isCoursesExporting || isPreachingsExporting || isRevisitsExporting }
                     icon={ (isCoursesExporting && !isDataExporting) && (
-                        <ActivityIndicator
-                            color={ colors.contentHeader }
-                            size={ fontSizes.icon }
+                        <UniActivityIndicator
+                            uniProps={ (theme) => ({
+                                color: theme.colors.contentHeader,
+                                size: theme.fontSizes.icon
+                            }) }
                         />
                     ) }
                     onPress={ exportCourses }
@@ -86,9 +93,11 @@ const ExportDataScreen = (): JSX.Element => {
                 <Button
                     disabled={ isDataExporting || isCoursesExporting || isPreachingsExporting || isRevisitsExporting }
                     icon={ (isDataExporting) && (
-                        <ActivityIndicator
-                            color={ colors.contentHeader }
-                            size={ fontSizes.icon }
+                        <UniActivityIndicator
+                            uniProps={ (theme) => ({
+                                color: theme.colors.contentHeader,
+                                size: theme.fontSizes.icon
+                            }) }
                         />
                     ) }
                     onPress={ exportAllData }

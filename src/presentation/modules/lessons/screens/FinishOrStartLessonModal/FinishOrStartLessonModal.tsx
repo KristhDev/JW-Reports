@@ -1,8 +1,7 @@
-import React, { FC, useState } from 'react';
+import { FC, useState } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
-import { useFormik } from 'formik';
-import { useStyles } from 'react-native-unistyles';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* DI */
 import { timeAdapter, placeholdersService } from '@config/di';
@@ -15,30 +14,32 @@ import { ModalActions, FormCalendar, DatetimeField } from '@ui/components';
 
 /* Hooks */
 import { useLessons } from '../../hooks';
-import { useTranslation, useUI } from '@ui/hooks';
+import { useAppForm, useAsyncAction, useTranslation, useUI } from '@ui/hooks';
 
 import { ModalProps } from '@ui/interfaces';
 
 /* Styles */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+
+const UniActivityIndicator = withUnistyles(ActivityIndicator);
+const UniIonicons = withUnistyles(Ionicons);
 
 /**
  * This modal is responsible for grouping the components to finish
  * or start a lesson again.
  *
  * @param {ModalProps} { isOpen: boolean, onClose: () => void }
- * @return {JSX.Element} rendered component to show list of modal
+ * @return {ReactNode} rendered component to show list of modal
  */
 const FinishOrStartLessonModal: FC<ModalProps> = ({ isOpen, onClose }) => {
     const LESSONS_PLACEHOLDERS = placeholdersService.lessonsPlaceholders;
 
     const [ reschedule, setReschedule ] = useState<boolean>(false);
 
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
-
-    const { state: { selectedLesson, isLessonLoading }, finishOrStartLesson } = useLessons();
+    const { selectedLesson, finishOrStartLesson } = useLessons();
+    const { isLoading, executeAsyncAction } = useAsyncAction(finishOrStartLesson);
     const { translate } = useTranslation();
-    const { state: { userInterface } } = useUI();
+    const { userInterface } = useUI();
 
     const reprogramModalTitle = translate('modals.titles.reprogramAsk', {
         article: 'esta',
@@ -55,7 +56,7 @@ const FinishOrStartLessonModal: FC<ModalProps> = ({ isOpen, onClose }) => {
     const confirmTextButton = (reschedule)
         ? translate('forms.actions.accept').toUpperCase()
         : (selectedLesson.done)
-            ? translate('forms.actions.reprogram').toUpperCase() 
+            ? translate('forms.actions.reprogram').toUpperCase()
             : translate('forms.actions.finish').toUpperCase();
 
     /**
@@ -78,24 +79,23 @@ const FinishOrStartLessonModal: FC<ModalProps> = ({ isOpen, onClose }) => {
      */
     const handleConfirm = (values?: { nextLesson: Date }): void => {
         if (!reschedule && !selectedLesson.done) {
-            finishOrStartLesson(new Date(selectedLesson.nextLesson), handleClose);
+            executeAsyncAction(new Date(selectedLesson.nextLesson), { onFinish: handleClose });
         }
         else if (reschedule && selectedLesson.done) {
-            finishOrStartLesson(values?.nextLesson || new Date(), handleClose);
+            executeAsyncAction(values?.nextLesson || new Date(), { onFinish: handleClose });
         }
         else {
             setReschedule(true);
         }
     }
 
-    const { handleSubmit, setFieldValue, values } = useFormik({
-        initialValues: { nextLesson: new Date(selectedLesson.nextLesson) },
-        onSubmit: handleConfirm
+    const { handleSubmit, setFieldValue, values } = useAppForm<{ nextLesson: Date }>({
+        defaultValues: { nextLesson: new Date(selectedLesson.nextLesson) }
     });
 
     return (
         <Modal isOpen={ isOpen }>
-            { (!isLessonLoading) ? (
+            { (!isLoading) ? (
                 <View style={ themeStyles.modalContainer }>
                     { (!reschedule) ? (
                         <>
@@ -122,19 +122,21 @@ const FinishOrStartLessonModal: FC<ModalProps> = ({ isOpen, onClose }) => {
                         <>
 
                             {/* Modal title in form */}
-                            <Text style={{ ...themeStyles.modalText, marginBottom: margins.md }}>
+                            <Text style={[ themeStyles.modalText, themeStyles.modalTextSpacingMd ]}>
                                 { translate('modals.lessons.descriptions.reprogramLesson') }
                             </Text>
 
                             {/* Next lesson field */}
                             { (userInterface.oldDatetimePicker) ? (
                                 <DatetimeField
-                                    disabled={ isLessonLoading }
+                                    disabled={ isLoading }
                                     icon={
-                                        <Ionicons
-                                            color={ colors.contentHeader }
+                                        <UniIonicons
                                             name="calendar-outline"
-                                            size={ fontSizes.icon }
+                                            uniProps={ (theme) => ({
+                                                color: theme.colors.contentHeader,
+                                                size: theme.fontSizes.icon
+                                            }) }
                                         />
                                     }
                                     inputDateFormat="DD/MM/YYYY"
@@ -147,12 +149,14 @@ const FinishOrStartLessonModal: FC<ModalProps> = ({ isOpen, onClose }) => {
                                 />
                             ) : (
                                 <FormCalendar
-                                    editable={ !isLessonLoading }
+                                    editable={ !isLoading }
                                     icon={
-                                        <Ionicons
-                                            color={ colors.contentHeader }
+                                        <UniIonicons
                                             name="calendar-outline"
-                                            size={ fontSizes.icon }
+                                            uniProps={ (theme) => ({
+                                                color: theme.colors.contentHeader,
+                                                size: theme.fontSizes.icon
+                                            }) }
                                         />
                                     }
                                     inputDateFormat="DD/MM/YYYY"
@@ -168,7 +172,7 @@ const FinishOrStartLessonModal: FC<ModalProps> = ({ isOpen, onClose }) => {
                                 cancelButtonText={ translate('forms.actions.cancel').toUpperCase() }
                                 confirmTextButton={ confirmTextButton }
                                 onCancel={ handleClose }
-                                onConfirm={ handleSubmit }
+                                onConfirm={ () => handleSubmit(handleConfirm)() }
                                 showCancelButton
                                 showConfirmButton
                             />
@@ -176,10 +180,12 @@ const FinishOrStartLessonModal: FC<ModalProps> = ({ isOpen, onClose }) => {
                     ) }
                 </View>
             ) : (
-                <ActivityIndicator
-                    color={ colors.button }
-                    size={ fontSizes.xxl }
+                <UniActivityIndicator
                     testID="modal-loading"
+                    uniProps={ (theme) => ({
+                        color: theme.colors.button,
+                        size: theme.fontSizes.xxl
+                    }) }
                 />
             ) }
         </Modal>

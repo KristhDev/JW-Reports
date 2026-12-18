@@ -1,10 +1,5 @@
 export interface UtilFunctions {
-    onFail?: () => void
+    onError?: () => void
     onFinish?: () => void,
     onSuccess?: () => void,
-}
-
-export interface FormActions {
-    setSubmitting?: (isSubmitting: boolean) => void;
-    resetForm?: () => void;
 }

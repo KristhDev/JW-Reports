@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import { ReactNode, useState } from 'react'
 import { ActivityIndicator, ScrollView, RefreshControl } from 'react-native';
 import { Href, useRouter } from 'expo-router';
-import { useStyles } from 'react-native-unistyles';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* Entities */
 import { LessonEntity, RevisitEntity } from '@domain/entities';
@@ -18,25 +18,29 @@ import { useLessons } from '@lessons/hooks';
 import { useRevisits } from '@revisits/hooks';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
 import { useTranslation } from '@ui/hooks';
+import { styles } from './styles';
+
+const UniActivityIndicator = withUnistyles(ActivityIndicator);
+const UniFab = withUnistyles(Fab);
+const UniIonicons = withUnistyles(Ionicons);
 
 /**
  * This screen is in charge of grouping the components to list the preaching days by
  * selectedDate, in addition to being the main screen that is shown to the
  * authenticated user.
  *
- * @return {JSX.Element} rendered component to show list of preaching days
+ * @return {ReactNode} rendered component to show list of preaching days
  */
-const PublisherHome = (): JSX.Element => {
+const PublisherHome = (): ReactNode => {
     const [ isRefreshing, setIsRefreshing ] = useState<boolean>(false);
 
     const router = useRouter();
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
 
     const { setSelectedCourse } = useCourses();
-    const { state: { isLastLessonLoading, lastLesson }, loadLastLesson, setSelectedLesson } = useLessons();
-    const { state: { isLastRevisitLoading, lastRevisit }, setSelectedRevisit, loadLastRevisit } = useRevisits();
+    const { isLastLessonLoading, lastLesson, loadLastLesson, setSelectedLesson } = useLessons();
+    const { isLastRevisitLoading, lastRevisit, setSelectedRevisit, loadLastRevisit } = useRevisits();
 
     const { translate } = useTranslation();
 
@@ -73,7 +77,7 @@ const PublisherHome = (): JSX.Element => {
     return (
         <>
             <ScrollView
-                contentContainerStyle={{ alignItems: 'center', paddingHorizontal: margins.xs, paddingTop: margins.md, paddingBottom: 100 }}
+                contentContainerStyle={ themeStyles.homeScrollContent }
                 refreshControl={
                     <RefreshControl
                         colors={[ '#000' ]}
@@ -84,25 +88,27 @@ const PublisherHome = (): JSX.Element => {
                 style={{ flex: 1 }}
             >
                 <Title
-                    containerStyle={{ ...themeStyles.titleContainer, paddingHorizontal: margins.xs - 4, marginBottom: margins.sm }}
+                    containerStyle={[ themeStyles.titleContainer, styles.lessonTitleContainer ]}
                     text={ lastLessonTitle }
-                    textStyle={{ fontSize: fontSizes.md }}
+                    textStyle={ themeStyles.screenTitleMd }
                 />
 
                 {/* If the last lesson loading, show a loading indicator */}
                 { (isLastLessonLoading) && (
-                    <ActivityIndicator
-                        color={ colors.button }
-                        size={ fontSizes.xxl }
-                        style={{ marginVertical: 63.75 }}
+                    <UniActivityIndicator
+                        style={ styles.centeredPlaceholder }
                         testID="last-lesson-loading"
+                        uniProps={ (theme) => ({
+                            color: theme.colors.button,
+                            size: theme.fontSizes.xxl
+                        }) }
                     />
                 ) }
 
                 {/* If the last lesson not loading and last lesson not found, show a message */}
                 { (!isLastLessonLoading && !lastLesson?.id) && (
                     <InfoText
-                        containerStyle={{ marginVertical: 63.75 }}
+                        containerStyle={ styles.centeredPlaceholder }
                         text={ translate('screens.preaching.messages.emptyLastLesson') }
                     />
                 ) }
@@ -119,25 +125,27 @@ const PublisherHome = (): JSX.Element => {
                 ) }
 
                 <Title
-                    containerStyle={{ ...themeStyles.titleContainer, paddingTop: margins.lg, paddingHorizontal: margins.xs - 4, marginBottom: margins.sm }}
+                    containerStyle={[ themeStyles.titleContainer, styles.revisitTitleContainer ]}
                     text={ lastRevisitTitle }
-                    textStyle={{ fontSize: fontSizes.md }}
+                    textStyle={ themeStyles.screenTitleMd }
                 />
 
                 {/* If the last revisit loading, show a loading indicator */}
                 { (isLastRevisitLoading) && (
-                    <ActivityIndicator
-                        color={ colors.button }
-                        size={ fontSizes.xxl }
-                        style={{ marginVertical: 63.75 }}
+                    <UniActivityIndicator
+                        style={ styles.centeredPlaceholder }
                         testID="last-revisit-loading"
+                        uniProps={ (theme) => ({
+                            color: theme.colors.button,
+                            size: theme.fontSizes.xxl
+                        }) }
                     />
                 ) }
 
                 {/* If the last revisit not loading and last revisit not found, show a message */}
                 { (!isLastRevisitLoading && !lastRevisit?.id) && (
                     <InfoText
-                        containerStyle={{ marginVertical: 63.75 }}
+                        containerStyle={ styles.centeredPlaceholder }
                         text={ translate('screens.preaching.messages.emptyLastRevisit') }
                     />
                 ) }
@@ -154,18 +162,22 @@ const PublisherHome = (): JSX.Element => {
                 ) }
             </ScrollView>
 
-            <Fab
-                color={ colors.button }
+            <UniFab
                 icon={
-                    <Ionicons
-                        color={ colors.contentHeader }
+                    <UniIonicons
                         name="reader-outline"
-                        size={ fontSizes.xl }
+                        uniProps={ (theme) => ({
+                            color: theme.colors.contentHeader,
+                            size: theme.fontSizes.xl
+                        }) }
                     />
                 }
                 onPress={ () => router.navigate('/(app)/(tabs)/preaching/publisher/report-modal') }
                 style={ themeStyles.fabBottomRight }
-                touchColor="rgba(0, 0, 0, 0.15)"
+                uniProps={ (theme) => ({
+                    color: theme.colors.button,
+                    touchColor: 'rgba(0, 0, 0, 0.15)'
+                }) }
             />
         </>
     );

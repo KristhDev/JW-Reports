@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { ReactNode, FC } from 'react'
 
 /* Constants */
 import { LANGUAGE_OPTIONS } from '@application/constants/utils';
@@ -17,11 +17,11 @@ import { Languages } from '@infrastructure/interfaces';
  * This is a modal that allows the user to change the theme.
  *
  * @param {ModalProps} { isOpen, onClose }
- * @return {JSX.Element} Return jsx element to render modal of theme
+ * @return {ReactNode} Return jsx element to render modal of theme
  */
-const LanguageModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Element => {
+const LanguageModal: FC<ModalProps> = ({ isOpen, onClose }): ReactNode => {
     const { changeLanguage, translate } = useTranslation();
-    const { state: { userInterface } } = useUI();
+    const { userInterface } = useUI();
 
     const handleChangeLanguage = (value: Languages): void => {
         changeLanguage(value);

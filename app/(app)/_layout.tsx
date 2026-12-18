@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { ReactNode, useEffect } from 'react'
 import { Redirect, Stack } from 'expo-router';
-import { useStyles } from 'react-native-unistyles';
+import { useUnistyles } from 'react-native-unistyles';
 
 /* Config */
 import { notificationsService } from '@config/di';
@@ -10,11 +10,11 @@ import { useAuth } from '@auth/hooks';
 import { usePermissions } from '@shared/hooks';
 import { useTheme } from '@theme/hooks';
 
-export default function AppLayout(): JSX.Element {
-    const { theme: { colors } } = useStyles();
+export default function AppLayout(): ReactNode {
+    const { colors } = useUnistyles().theme;
 
-    const { state: { isAuthenticated, user } } = useAuth();
-    const { state: { isPermissionsRequested }, checkPermissions, isNotificationsGranted, requestPermissions } = usePermissions();
+    const { isAuthenticated, user } = useAuth();
+    const { isPermissionsRequested, checkPermissions, isNotificationsGranted, requestPermissions } = usePermissions();
     const { state: { theme } } = useTheme();
 
     /**

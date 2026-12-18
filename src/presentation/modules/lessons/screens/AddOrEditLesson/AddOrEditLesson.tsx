@@ -1,7 +1,6 @@
-import React from 'react';
+import { ReactNode } from 'react'
 import { View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
-import { useStyles } from 'react-native-unistyles';
 
 /* Components */
 import { LessonForm } from '../../components';
@@ -12,18 +11,17 @@ import { useLessons } from '../../hooks';
 import { useTranslation } from '@ui/hooks';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
 
 /**
  * This screen is responsible for grouping the components
  * to add or edit a lesson.
  *
- * @return {JSX.Element} rendered component to show form to add or edit a lesson
+ * @return {ReactNode} rendered component to show form to add or edit a lesson
  */
-const AddOrEditLesson = (): JSX.Element => {
-    const { styles: themeStyles, theme: { fontSizes, margins } } = useStyles(themeStylesheet);
-
-    const { state: { selectedLesson } } = useLessons();
+const AddOrEditLesson = (): ReactNode => {
+    const { selectedLesson } = useLessons();
     const { translate } = useTranslation();
 
     const title = (selectedLesson.id === '')
@@ -34,10 +32,10 @@ const AddOrEditLesson = (): JSX.Element => {
         <KeyboardAwareScrollView
             contentContainerStyle={{ flexGrow: 1 }}
         >
-            <View style={[ themeStyles.screenContainer, { paddingBottom: margins.xxl } ]}>
+            <View style={[ themeStyles.screenContainer, styles.screenContainer ]}>
                 <Title
                     containerStyle={ themeStyles.titleContainer }
-                    textStyle={{ fontSize: fontSizes.md }}
+                    textStyle={ themeStyles.screenTitleMd }
                     text={ title }
                 />
 

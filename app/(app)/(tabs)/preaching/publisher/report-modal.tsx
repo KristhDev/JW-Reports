@@ -1,4 +1,4 @@
-import React, { JSX } from 'react';
+import { ReactNode } from 'react'
 import { useRouter } from 'expo-router';
 
 import { timeAdapter } from '@config/di';
@@ -7,10 +7,10 @@ import { ReportModal } from '@preaching/modals';
 
 import { usePreaching } from '@preaching/hooks';
 
-export default function ReportModalScreen(): JSX.Element {
+export default function ReportModalScreen(): ReactNode {
     const router = useRouter();
 
-    const { state: { selectedDate } } = usePreaching();
+    const { selectedDate } = usePreaching();
 
     const month = timeAdapter.format(selectedDate, timeAdapter.formats.MONTH_NAME).toUpperCase();
 

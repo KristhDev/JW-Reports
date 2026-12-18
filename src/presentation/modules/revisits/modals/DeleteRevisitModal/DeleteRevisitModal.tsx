@@ -1,18 +1,19 @@
-import { FC, JSX } from 'react';
+import { FC, ReactNode } from 'react'
 
 import { useRouter } from 'expo-router';
 
 import { DeleteModal } from '@ui/screens';
 
 import { useRevisits } from '@revisits/hooks';
-import { useTranslation } from '@ui/hooks';
+import { useAsyncAction, useTranslation } from '@ui/hooks';
 
 import { DeleteRevisitModalProps } from './interfaces';
 
-const DeleteRevisitModal: FC<DeleteRevisitModalProps> = ({ successDismissPath }): JSX.Element => {
+const DeleteRevisitModal: FC<DeleteRevisitModalProps> = ({ successDismissPath }): ReactNode => {
     const router = useRouter();
 
-    const { state: { isRevisitDeleting }, deleteRevisit } = useRevisits();
+    const { deleteRevisit } = useRevisits();
+    const { isLoading, executeAsyncAction } = useAsyncAction(deleteRevisit);
     const { translate } = useTranslation();
 
     const deleteRevisitModalTitle = translate('modals.titles.deleteAsk', {
@@ -21,8 +22,8 @@ const DeleteRevisitModal: FC<DeleteRevisitModalProps> = ({ successDismissPath })
     });
 
     const handleDeleteConfirm = () => {
-        deleteRevisit({
-            onFail: router.dismiss,
+        executeAsyncAction({
+            onError: router.dismiss,
             onSuccess: () => router.dismissTo(successDismissPath)
         });
     }
@@ -33,7 +34,7 @@ const DeleteRevisitModal: FC<DeleteRevisitModalProps> = ({ successDismissPath })
 
     return (
         <DeleteModal
-            isLoading={ isRevisitDeleting }
+            isLoading={ isLoading }
             isOpen
             onClose={ handleHideModal }
             onConfirm={ handleDeleteConfirm }

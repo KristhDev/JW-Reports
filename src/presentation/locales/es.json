@@ -168,7 +168,7 @@
 
         "auth": {
             "titles": {
-                "selectPioneer": "Seleccione su precursorado"
+                "selectPioneer": "Seleccione su pionerado"
             }
         },
 
@@ -542,7 +542,7 @@
             "personAbout": "Información de la persona:",
             "personName": "Nombre de la persona:",
             "photo": "Foto:",
-            "pioner": "Precursor:",
+            "pioner": "Pioner:",
             "student": "Nombre del estudiante:",
             "studentInfo": "Información del estudiante:",
             "studyPublication": "Publicación de estudio:",
@@ -594,7 +594,7 @@
             "password": "contraseña",
             "personAbout": "información de la persona",
             "personName": "nombre de la persona",
-            "pioner": "precursor",
+            "pioner": "pioner",
             "preachingDay": "día de predicación",
             "profile": "perfil",
             "publication": "publicación",

@@ -1,8 +1,7 @@
-import { useCallback, useEffect } from 'react';
+import { ReactNode, useCallback, useEffect } from 'react'
 import { RefreshControl, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { Href, useRouter } from 'expo-router';
-import { useStyles } from 'react-native-unistyles';
 
 /* Entities */
 import { RevisitEntity } from '@domain/entities';
@@ -15,7 +14,8 @@ import { Filters, ListEmptyComponent, ListFooterComponent, SearchInput } from '@
 import { useRevisits, useRevisitsList } from '@revisits/hooks';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
 
 /**
  * This component is responsible for rendering a list of revisits based
@@ -27,11 +27,10 @@ import { themeStylesheet } from '@theme/styles';
  * - emptyMessage: This string is a message to display if there are no revisits
  * - filter: This string is a filter to load revisits
  * - title: This string is a title of screen
- * @return {JSX.Element} Return a list of revisits
+ * @return {ReactNode} Return a list of revisits
  */
-export const RevisitsList = (): JSX.Element => {
+export const RevisitsList = (): ReactNode => {
     const router = useRouter();
-    const { styles: themeStyles, theme: { margins } } = useStyles(themeStylesheet);
 
     const { setSelectedRevisit } = useRevisits(); 
 
@@ -104,7 +103,7 @@ export const RevisitsList = (): JSX.Element => {
         const handleRevisit = () => handleShowModal(item, '/(app)/(tabs)/revisits/revisit-modal');
 
         return (
-            <View style={{ marginHorizontal: margins.xs }}>
+            <View style={ styles.itemContainer }>
                 <RevisitCard
                     onDelete={ handleDelete }
                     onNavigateDetail={ handleDetail }
@@ -124,10 +123,9 @@ export const RevisitsList = (): JSX.Element => {
     return (
         <FlashList
             centerContent
-            contentContainerStyle={{ paddingBottom: 100 }}
+            contentContainerStyle={ styles.listContent }
             data={ revisits }
-            estimatedItemSize={ 256 }
-            ItemSeparatorComponent={ () => <View style={{ height: margins.xs - 4 }} /> }
+            ItemSeparatorComponent={ () => <View style={ styles.separator } /> }
             ListEmptyComponent={ renderListEmpty }
             ListFooterComponent={ renderFooter }
             ListHeaderComponent={ renderHeader }

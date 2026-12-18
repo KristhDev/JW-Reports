@@ -1,7 +1,6 @@
-import React from 'react';
+import { ReactNode } from 'react'
 import { View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
-import { useStyles } from 'react-native-unistyles';
 
 /* Components */
 import { FeedbackForm } from '../../components';
@@ -11,20 +10,17 @@ import { Title } from '@ui/components';
 import { useTranslation } from '@ui/hooks';
 
 /* Styles */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
 
-const FeedbackScreen = (): JSX.Element => {
-    const { styles: themeStyles, theme: { fontSizes } } = useStyles(themeStylesheet);
+const FeedbackScreen = (): ReactNode => {
     const { translate } = useTranslation();
 
     return (
-        <KeyboardAwareScrollView
-            contentContainerStyle={{ flexGrow: 1 }}
-        >
+        <KeyboardAwareScrollView contentContainerStyle={{ flexGrow: 1 }}>
             <View style={ themeStyles.screenContainer }>
                 <Title
                     text={ translate('screens.ui.titles.feedback') }
-                    textStyle={{ fontSize: fontSizes.md }}
+                    textStyle={ themeStyles.screenTitleMd }
                 />
 
                 <FeedbackForm />

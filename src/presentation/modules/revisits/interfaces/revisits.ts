@@ -25,9 +25,10 @@ export interface RevisitFormValues {
  *
  * @property {RevisitFormValues & { image: ImageModel | null }} revisitValues - This is the revisit values to save.
  */
-export interface SaveRevisitOptions extends UtilFunctions {
-    revisitValues: RevisitFormValues & { image: ImageModel | null };
+export interface SaveRevisitOptions {
+    values: RevisitFormValues & { image: ImageModel | null };
     successMessage: string;
+    utils?: UtilFunctions;
 }
 
 /**
@@ -36,7 +37,10 @@ export interface SaveRevisitOptions extends UtilFunctions {
  * @property {Image | undefined} image - This is the image of the revisit.
  * @property {RevisitFormValues} revisitValues - This is the revisit values to update.
  */
-export type UpdateRevisitOptions = UtilFunctions & Pick<SaveRevisitOptions, 'revisitValues'>;
+export interface UpdateRevisitOptions {
+    values: RevisitFormValues & { image: ImageModel | null };
+    utils?: UtilFunctions;
+}
 
 /* Extending the LoadResourcesOptions interface. */
 export interface loadRevisitsOptions extends LoadResourcesOptions {

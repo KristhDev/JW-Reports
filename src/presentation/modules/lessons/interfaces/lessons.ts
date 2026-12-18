@@ -1,3 +1,5 @@
+import { UtilFunctions } from '@shared/interfaces';
+
 /**
  * Defining the structure of the LessonFormValues object.
  *
@@ -7,4 +9,9 @@
 export interface LessonFormValues {
     description: string;
     nextLesson: Date;
+}
+
+export interface SaveOrUpdateLessonOptions {
+    values: LessonFormValues;
+    utils?: UtilFunctions;
 }

@@ -17,12 +17,10 @@ const useCoursesList = () => {
     const [ isRefreshing, setIsRefreshing ] = useState<boolean>(false);
 
     const {
-        state: {
-            courseFilter,
-            courses,
-            hasMoreCourses,
-            isCoursesLoading,
-        },
+        courseFilter,
+        courses,
+        hasMoreCourses,
+        isCoursesLoading,
         loadCourses,
         removeCourses,
         setCoursesPagination,

@@ -1,15 +1,15 @@
-import React from 'react';
+import { ReactNode } from 'react'
 import { Redirect, Stack } from 'expo-router';
-import { useStyles } from 'react-native-unistyles';
+import { useUnistyles } from 'react-native-unistyles';
 
 /* Modules */
 import { useAuth } from '@auth/hooks';
 import { useTheme } from '@theme/hooks';
 
-export default function AuthLayout(): JSX.Element {
-    const { theme: { colors } } = useStyles();
+export default function AuthLayout(): ReactNode {
+    const { colors } = useUnistyles().theme;
 
-    const { state: { isAuthenticated } } = useAuth();
+    const { isAuthenticated } = useAuth();
     const { state: { theme } } = useTheme();
 
     if (isAuthenticated) return (<Redirect href="/(app)/(tabs)/preaching" />)

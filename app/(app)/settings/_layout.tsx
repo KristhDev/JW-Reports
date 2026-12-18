@@ -1,22 +1,24 @@
+import type { ReactNode } from 'react';
+
 import { Stack } from 'expo-router';
-import { useStyles } from 'react-native-unistyles';
+import { useUnistyles } from 'react-native-unistyles';
 
 import { Header } from '@ui/components';
 
 import { useTranslation } from '@ui/hooks';
 
-export default function SettingsLayout(): JSX.Element {
-    const { theme: { colors } } = useStyles();
+export default function SettingsLayout(): ReactNode {
+    const { theme, rt } = useUnistyles();
     const { translate } = useTranslation();
 
     return (
         <Stack
             screenOptions={{
                 animation: 'ios_from_right',
-                contentStyle: { backgroundColor: colors.background },
+                contentStyle: { backgroundColor: theme.colors.background, marginBottom: rt.insets.bottom },
                 header: ({ options }) => (
                     <Header
-                        backButtonColor={ colors.icon }
+                        backButtonColor={ theme.colors.icon }
                         showBackButton
                         showTitle
                         title={ options.title }
@@ -55,7 +57,7 @@ export default function SettingsLayout(): JSX.Element {
                 options={{ title: translate('navigation.titles.reportAnError') }}
             />
 
-            <Stack.Screen 
+            <Stack.Screen
                 name="theme-modal"
                 options={{
                     animation: 'fade',
@@ -65,7 +67,7 @@ export default function SettingsLayout(): JSX.Element {
                 }}
             />
 
-            <Stack.Screen 
+            <Stack.Screen
                 name="language-modal"
                 options={{
                     animation: 'fade',

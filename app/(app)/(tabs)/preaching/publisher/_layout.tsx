@@ -1,12 +1,12 @@
-import { useEffect } from 'react';
+import { ReactNode, useEffect } from 'react'
 import { Href, Redirect, Stack, useRouter } from 'expo-router';
-import { useStyles } from 'react-native-unistyles';
+import { useUnistyles } from 'react-native-unistyles';
 
 /* DI */
 import { toasterAdapter } from '@config/di';
 
 /* Constants */
-import { precursors } from '@application/constants/utils';
+import { pioners } from '@application/constants/utils';
 
 /* Components */
 import { Header, HeaderButtons } from '@ui/components';
@@ -19,14 +19,15 @@ import { useRevisits } from '@revisits/hooks';
 import { useNetwork } from '@shared/hooks';
 import { useTranslation } from '@ui/hooks';
 
-export default function PublisherLayout(): JSX.Element {
+export default function PublisherLayout(): ReactNode {
     const router = useRouter();
-    const { theme: { colors } } = useStyles();
 
-    const { state: { user } } = useAuth();
-    const { state: { selectedCourse } } = useCourses();
-    const { state: { selectedLesson }, loadLastLesson } = useLessons();
-    const { state: { selectedRevisit }, loadLastRevisit } = useRevisits();
+    const { colors } = useUnistyles().theme;
+
+    const { user } = useAuth();
+    const { selectedCourse } = useCourses();
+    const { selectedLesson, loadLastLesson } = useLessons();
+    const { selectedRevisit, loadLastRevisit } = useRevisits();
     const { wifi } = useNetwork();
     const { translate } = useTranslation();
 
@@ -71,7 +72,7 @@ export default function PublisherLayout(): JSX.Element {
         loadLastRevisit();
     }, []);
 
-    if (user.precursor !== precursors.NINGUNO) return (<Redirect href="/(app)/(tabs)/preaching/precursor" />);
+    if (user.pioner !== pioners.NINGUNO) return (<Redirect href="/(app)/(tabs)/preaching/pioner" />);
 
     return (
         <Stack
@@ -191,7 +192,7 @@ export default function PublisherLayout(): JSX.Element {
                 }}
             />
 
-            <Stack.Screen 
+            <Stack.Screen
                 name="report-modal"
                 options={{
                     animation: 'fade',
@@ -201,7 +202,7 @@ export default function PublisherLayout(): JSX.Element {
                 }}
             />
 
-            <Stack.Screen 
+            <Stack.Screen
                 name="finish-or-start-lesson-modal"
                 options={{
                     animation: 'fade',
@@ -211,7 +212,7 @@ export default function PublisherLayout(): JSX.Element {
                 }}
             />
 
-            <Stack.Screen 
+            <Stack.Screen
                 name="delete-lesson-modal"
                 options={{
                     animation: 'fade',
@@ -221,7 +222,7 @@ export default function PublisherLayout(): JSX.Element {
                 }}
             />
 
-            <Stack.Screen 
+            <Stack.Screen
                 name="revisit-modal"
                 options={{
                     animation: 'fade',
@@ -231,7 +232,7 @@ export default function PublisherLayout(): JSX.Element {
                 }}
             />
 
-            <Stack.Screen 
+            <Stack.Screen
                 name="pass-to-course-modal"
                 options={{
                     animation: 'fade',
@@ -241,7 +242,7 @@ export default function PublisherLayout(): JSX.Element {
                 }}
             />
 
-            <Stack.Screen 
+            <Stack.Screen
                 name="delete-revisit-modal"
                 options={{
                     animation: 'fade',

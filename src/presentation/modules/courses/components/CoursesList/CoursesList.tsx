@@ -1,8 +1,7 @@
-import { useCallback, useEffect } from 'react';
+import { ReactNode, useCallback, useEffect } from 'react'
 import { RefreshControl, View } from 'react-native';
 import { Href, router, useNavigation } from 'expo-router';
 import { FlashList } from '@shopify/flash-list';
-import { useStyles } from 'react-native-unistyles';
 
 /* Entities */
 import { CourseEntity } from '@domain/entities';
@@ -16,7 +15,8 @@ import { useCourses, useCoursesList } from '../../hooks';
 import { useLessons } from '@lessons/hooks';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
 
 /**
  * This component is responsible for rendering a list of courses based
@@ -28,11 +28,10 @@ import { themeStylesheet } from '@theme/styles';
  * - emptyMessage: This string is a message to display if there are no courses
  * - filter: This string is a filter to load courses
  * - title: This string is a title of screen
- * @return {JSX.Element} rendered component to show the list of courses
+ * @return {ReactNode} rendered component to show the list of courses
  */
-export const CoursesList = (): JSX.Element => {
+export const CoursesList = (): ReactNode => {
     const navigation = useNavigation();
-    const { styles: themeStyles, theme: { margins } } = useStyles(themeStylesheet);
 
     const { setSelectedCourse } = useCourses();
     const {
@@ -52,7 +51,7 @@ export const CoursesList = (): JSX.Element => {
         onSearchCourses
     } = useCoursesList();
 
-    const { state: { lessons }, removeLessons, setLessonsPagination } = useLessons();
+    const { lessons, removeLessons, setLessonsPagination } = useLessons();
 
     /**
      * Sets the selected course and shows the modal.
@@ -103,7 +102,7 @@ export const CoursesList = (): JSX.Element => {
         const handleFinishOrStart = () => handleShowModal(item, '/(app)/(tabs)/courses/finish-or-start-course-modal');
 
         return (
-            <View style={{ marginHorizontal: margins.xs }}>
+            <View style={ styles.itemContainer }>
                 <CourseCard
                     course={ item }
                     onActiveOrSuspend={ handleActiveOrSuspend }
@@ -140,15 +139,14 @@ export const CoursesList = (): JSX.Element => {
     return (
         <FlashList
             centerContent
-            contentContainerStyle={{ paddingBottom: 100 }}
+            contentContainerStyle={ styles.listContent }
             data={ courses }
-            estimatedItemSize={ 256 }
-            ItemSeparatorComponent={ () => <View style={{ height: margins.xs - 4 }} /> }
+            ItemSeparatorComponent={ () => <View style={ styles.separator } /> }
             keyExtractor={ (item) => `${ filter }-${ item.id }` }
             ListEmptyComponent={ renderListEmpty }
             ListFooterComponent={ renderFooter }
             ListHeaderComponent={ renderHeader }
-            ListHeaderComponentStyle={{ alignSelf: 'flex-start' }}
+            ListHeaderComponentStyle={ styles.listHeader }
             onEndReached={ onEndReach }
             onEndReachedThreshold={ 0.5 }
             refreshControl={

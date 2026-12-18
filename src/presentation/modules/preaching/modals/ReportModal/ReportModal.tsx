@@ -1,12 +1,12 @@
-import React, { Children, FC, useState } from 'react';
+import { ReactNode, Children, FC, useState } from 'react'
 import { View, Text, Share, TextInput } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
+import { withUnistyles } from 'react-native-unistyles';
 
 /* DI */
 import { timeAdapter, placeholdersService, preachingReportService, publisherService } from '@config/di';
 
 /* Constants */
-import { precursors } from '@application/constants/utils';
+import { pioners } from '@application/constants/utils';
 
 /* Interfaces */
 import { ParticipateInMinistry } from '@infrastructure/interfaces';
@@ -25,17 +25,19 @@ import { useCourses } from '@courses/hooks';
 import { useTranslation } from '@ui/hooks';
 
 /* Styles */
-import { themeStylesheet } from '@theme/styles';
-import { stylesheet } from './styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
+
+const UniTextInput = withUnistyles(TextInput);
 
 /**
  * This modal is responsible for grouping all the components to display and deliver
  * the report of the month.
  *
  * @param {ReportModalProps} { isOpen: boolean, month: string, onClose: () => void }
- * @return {JSX.Element} rendered component to show modal
+ * @return {ReactNode} rendered component to show modal
  */
-const ReportModal: FC<ReportModalProps> = ({ isOpen, month, onClose }): JSX.Element => {
+const ReportModal: FC<ReportModalProps> = ({ isOpen, month, onClose }): ReactNode => {
     const MINISTRY_PARTICIPATIONS = publisherService.MINISTRY_PARTICIPATIONS;
     const preachingPlaceholders = placeholdersService.preachingPlaceholders;
 
@@ -55,12 +57,9 @@ const ReportModal: FC<ReportModalProps> = ({ isOpen, month, onClose }): JSX.Elem
         end: comment.length || 0
     });
 
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
-    const { styles } = useStyles(stylesheet);
-
-    const { state: { user } } = useAuth();
-    const { state: { preachings } } = usePreaching();
-    const { state: { courses } } = useCourses();
+    const { user } = useAuth();
+    const { preachings } = usePreaching();
+    const { courses } = useCourses();
     const { translate } = useTranslation();
 
     const username = `${ user.name } ${ user.surname }`;
@@ -84,7 +83,7 @@ const ReportModal: FC<ReportModalProps> = ({ isOpen, month, onClose }): JSX.Elem
             hoursLDC: Number(hoursLDC),
             month,
             participated,
-            precursor: user.precursor,
+            pioner: user.pioner,
             username
         });
 
@@ -109,18 +108,18 @@ const ReportModal: FC<ReportModalProps> = ({ isOpen, month, onClose }): JSX.Elem
                     { translate('modals.preaching.descriptions.checkReport') }
                 </Text>
 
-                <View style={{ marginTop: margins.xl }}>
+                <View style={ styles.reportSection }>
                     <Text style={ styles.reportTitle }>
                         { translate('modals.preaching.titles.preachingReport') }
                     </Text>
 
                     <View style={{ flexDirection: 'row' }}>
-                        <Text style={ styles.reportText(colors.text) }>
+                        <Text style={ styles.reportText }>
                             { translate('forms.labels.name') + ' ' }
                         </Text>
 
                         <Text
-                            style={ styles.reportText(colors.modalText) }
+                            style={ styles.reportTextValue }
                             testID="report-modal-username-text"
                         >
                             { username }
@@ -128,26 +127,26 @@ const ReportModal: FC<ReportModalProps> = ({ isOpen, month, onClose }): JSX.Elem
                     </View>
 
                     <View style={{ flexDirection: 'row' }}>
-                        <Text style={ styles.reportText(colors.text) }>
+                        <Text style={ styles.reportText }>
                             { translate('forms.labels.month') + ' ' }
                         </Text>
 
                         <Text
-                            style={[ styles.reportText(colors.modalText), { textTransform: 'capitalize' } ]}
+                            style={[ styles.reportTextValue, { textTransform: 'capitalize' } ]}
                             testID="report-modal-month-text"
                         >
                             { month }
                         </Text>
                     </View>
 
-                    { (user.precursor !== precursors.NINGUNO) && (
+                    { (user.pioner !== pioners.NINGUNO) && (
                         <View style={{ flexDirection: 'row' }}>
-                            <Text style={ styles.reportText(colors.text) }>
+                            <Text style={ styles.reportText }>
                                 { translate('forms.labels.hours') + ' ' }
                             </Text>
 
                             <Text
-                                style={ styles.reportText(colors.modalText) }
+                                style={ styles.reportTextValue }
                                 testID="report-modal-hours-text"
                             >
                                 { totalHours }
@@ -156,25 +155,25 @@ const ReportModal: FC<ReportModalProps> = ({ isOpen, month, onClose }): JSX.Elem
                     ) }
 
                     <View style={{ flexDirection: 'row' }}>
-                        <Text style={ styles.reportText(colors.text) }>
+                        <Text style={ styles.reportText }>
                             { translate('forms.labels.courses') + ' ' }
                         </Text>
 
                         <Text
-                            style={ styles.reportText(colors.modalText) }
+                            style={ styles.reportTextValue }
                             testID="report-modal-courses-text"
                         >
                             { totalCourses }
                         </Text>
                     </View>
 
-                    { (user.precursor === precursors.NINGUNO) && (
+                    { (user.pioner === pioners.NINGUNO) && (
                         <View style={{ flexDirection: 'column' }}>
-                            <Text style={ styles.reportText(colors.text) }>
+                            <Text style={ styles.reportText }>
                                 { translate('modals.preaching.subTitles.participeInMinistry') }
                             </Text>
 
-                            <View style={{ flexDirection: 'row', gap: margins.lg, paddingVertical: margins.xs }}>
+                            <View style={ styles.ministryRow }>
                                 { Children.toArray(MINISTRY_PARTICIPATIONS.map(particition => (
                                     <RadioBtn
                                         isSelected={ (participated === particition.value) }
@@ -188,16 +187,15 @@ const ReportModal: FC<ReportModalProps> = ({ isOpen, month, onClose }): JSX.Elem
 
                     {/* Comment section */}
                     <View style={{ flexDirection: 'column' }}>
-                        <Text style={{ ...styles.reportText(colors.text), marginBottom: margins.sm - 4 }}>
+                        <Text style={[ styles.reportText, styles.reportLabelSpacing ]}>
                             { translate('forms.labels.comments') }
                         </Text>
 
                         <View style={[ themeStyles.focusExternalBorder(isFocusedComment) ]}>
                             <View style={ themeStyles.defaultBorder(isFocusedComment) }>
-                                <View style={[ themeStyles.formControl, { paddingVertical: margins.xs + 2 }, themeStyles.focusInternalBorder(isFocusedComment) ]}>
-                                    <TextInput
+                                <View style={[ themeStyles.formControl, styles.controlPadding, themeStyles.focusInternalBorder(isFocusedComment) ]}>
+                                    <UniTextInput
                                         autoCorrect={ false }
-                                        cursorColor={ colors.button }
                                         multiline
                                         numberOfLines={ 4 }
                                         onBlur={ () => setIsFocusedComment(false) }
@@ -205,16 +203,14 @@ const ReportModal: FC<ReportModalProps> = ({ isOpen, month, onClose }): JSX.Elem
                                         onFocus={ () => setIsFocusedComment(true) }
                                         onSelectionChange={ ({ nativeEvent }) => setSelectionComment(nativeEvent.selection) }
                                         placeholder={ translate('forms.placeholders.none') }
-                                        placeholderTextColor={ colors.icon }
                                         selection={ selectionComment }
-                                        selectionColor={ colors.linkText }
-                                        style={{
-                                            ...themeStyles.formInput,
-                                            minHeight: fontSizes.xxl * 2,
-                                            maxHeight: fontSizes.xxl * 3,
-                                            textAlignVertical: 'top',
-                                        }}
+                                        style={[ themeStyles.formInput, styles.commentInput ]}
                                         testID="report-modal-comment-text-input"
+                                        uniProps={ (theme) => ({
+                                            cursorColor: theme.colors.button,
+                                            placeholderTextColor: theme.colors.icon,
+                                            selectionColor: theme.colors.linkText
+                                        }) }
                                         value={ comment }
                                     />
                                 </View>
@@ -222,29 +218,31 @@ const ReportModal: FC<ReportModalProps> = ({ isOpen, month, onClose }): JSX.Elem
                         </View>
                     </View>
 
-                    { (user.hoursLDC && user.precursor !== precursors.NINGUNO) && (
-                        <View style={{ flexDirection: 'column', marginTop: margins.sm - 4 }}>
-                            <Text style={{ ...styles.reportText(colors.text), marginBottom: margins.sm - 4 }}>
+                    { (user.hoursLDC && user.pioner !== pioners.NINGUNO) && (
+                        <View style={ styles.hoursLdcContainer }>
+                            <Text style={[ styles.reportText, styles.reportLabelSpacing ]}>
                                 { translate('forms.labels.hoursLDC') }
                             </Text>
 
                             <View style={[ themeStyles.focusExternalBorder(isFocusedLDC) ]}>
                                 <View style={ themeStyles.defaultBorder(isFocusedLDC) }>
                                     <View style={[ themeStyles.formControl, themeStyles.focusInternalBorder(isFocusedLDC) ]}>
-                                        <TextInput
+                                        <UniTextInput
                                             autoCorrect={ false }
-                                            cursorColor={ colors.button }
                                             keyboardType="decimal-pad"
                                             onBlur={ () => setIsFocusedLDC(false) }
                                             onChangeText={ setHoursLDC }
                                             onFocus={ () => setIsFocusedLDC(true) }
                                             onSelectionChange={ ({ nativeEvent }) => setSelectionLDC(nativeEvent.selection) }
                                             placeholder={ preachingPlaceholders.LDC_HOURS }
-                                            placeholderTextColor={ colors.icon }
                                             selection={ selectionLDC }
-                                            selectionColor={ colors.linkText }
                                             style={ themeStyles.formInput }
                                             testID="report-modal-hours-ldc-text-input"
+                                            uniProps={ (theme) => ({
+                                                cursorColor: theme.colors.button,
+                                                placeholderTextColor: theme.colors.icon,
+                                                selectionColor: theme.colors.linkText
+                                            }) }
                                             value={ hoursLDC }
                                         />
                                     </View>

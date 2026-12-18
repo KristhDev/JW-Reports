@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react'
 import { Image, ScrollView, Text, View, useWindowDimensions } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
 
 /* DI */
 import { timeAdapter } from '@config/di';
@@ -17,24 +16,22 @@ import { useRevisits } from '@revisits/hooks'
 import { useTranslation } from '@ui/hooks';
 
 /* Styles */
-import { themeStylesheet } from '@theme/styles';
-import { stylesheet } from './styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
 
 /**
  * This screen is responsible for grouping the components to show
  * the detail of a revisit.
  *
- * @return {JSX.Element} Return jsx element to render detail of revisit
+ * @return {ReactNode} Return jsx element to render detail of revisit
  */
-const RevisitDetail = (): JSX.Element => {
+const RevisitDetail = (): ReactNode => {
     const [ imageHeight, setImageHeight ] = useState<number>(0);
     const [ showModal, setShowModal ] = useState<boolean>(false);
     const { width: windowWidth } = useWindowDimensions();
 
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
-    const { styles } = useStyles(stylesheet);
 
-    const { state: { selectedRevisit } } = useRevisits();
+    const { selectedRevisit } = useRevisits();
     const { translate } = useTranslation();
 
     const nextVisit = timeAdapter.format(selectedRevisit.nextVisit, timeAdapter.formats.LOCALE_LONG_DATE);
@@ -72,16 +69,16 @@ const RevisitDetail = (): JSX.Element => {
 
                 {/* Title of detail */}
                 <Title
-                    containerStyle={{ ...themeStyles.titleContainer, marginBottom: margins.xs }}
+                    containerStyle={[ themeStyles.titleContainer, themeStyles.titleContainerCompact ]}
                     text={ selectedRevisit.personName.toUpperCase() }
-                    textStyle={{ color: colors.darkSkyBlue, fontSize: fontSizes.md }}
+                    textStyle={ themeStyles.detailScreenTitle }
                 />
 
                 {/* Revisit status */}
                 { (!selectedRevisit.done) ? (
                     <View style={ themeStyles.detailSection }>
                         <View style={{ flexDirection: 'row' }}>
-                            <Text style={{ ...themeStyles.detailSubTitle, marginBottom: 0 }}>
+                            <Text style={[ themeStyles.detailSubTitle, themeStyles.detailSubTitleFlush ]}>
                                 { translate('screens.revisits.labels.nextVisit') }
                             </Text>
 
@@ -102,7 +99,7 @@ const RevisitDetail = (): JSX.Element => {
                     </View>
                 ) : (
                     <View
-                        style={{ ...themeStyles.detailSection, flexDirection: 'row', gap: margins.xs }}
+                        style={[ themeStyles.detailSection, styles.revisitAgainSection ]}
                         testID="revisit-detail-revisit-again-section"
                     >
                         <Text style={ themeStyles.detailText }>

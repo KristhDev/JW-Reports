@@ -1,36 +1,35 @@
-import React, { JSX } from 'react';
+import { ReactNode } from 'react'
 import { useRouter } from 'expo-router';
 
 import { DeleteModal } from '@ui/screens';
 
 import { usePreaching } from '@preaching/hooks';
-import { useTranslation } from '@ui/hooks';
+import { useAsyncAction, useTranslation } from '@ui/hooks';
 
-const DeletePreachingModal = (): JSX.Element => {
+const DeletePreachingModal = (): ReactNode => {
     const router = useRouter();
 
-    const { state: { isPreachingDeleting }, deletePreaching } = usePreaching();
+    const { deletePreaching } = usePreaching();
+    const { isLoading, executeAsyncAction } = useAsyncAction(deletePreaching);
     const { translate } = useTranslation();
 
-    const deletePreachingModalTitle = translate('modals.titles.deleteAsk', { 
+    const deletePreachingModalTitle = translate('modals.titles.deleteAsk', {
         article: 'este',
         attribute: translate('forms.fields.preachingDay'),
     });
 
-    const handleDeleteConfirm = () => {
-        deletePreaching({
-            onFail: router.dismiss,
-            onSuccess: () => router.dismissTo('/(app)/(tabs)/preaching/precursor')
+    const handleDeleteConfirm = (): void => {
+        executeAsyncAction({
+            onError: router.dismiss,
+            onSuccess: () => router.dismissTo('/(app)/(tabs)/preaching/pioner/index')
         });
     }
 
-    const handleHideModal = () => {
-        router.dismiss();
-    }
+    const handleHideModal = (): void => router.dismiss();
 
     return (
         <DeleteModal
-            isLoading={ isPreachingDeleting }
+            isLoading={ isLoading }
             isOpen
             onClose={ handleHideModal }
             onConfirm={ handleDeleteConfirm }

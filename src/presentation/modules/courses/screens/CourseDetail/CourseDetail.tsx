@@ -1,12 +1,13 @@
+import type { ReactNode } from 'react';
+
 import { ScrollView, Text, View } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
 import { useRouter } from 'expo-router';
 
 /* DI */
 import { timeAdapter } from '@config/di';
 
 /* Features */
-import { INIT_LESSON } from '@application/features/lessons';
+import { INIT_LESSON } from '@application/stores';
 
 /* Components */
 import { InfoText, Link, Title } from '@ui/components';
@@ -17,22 +18,19 @@ import { useLessons } from '@lessons/hooks';
 import { useTranslation } from '@ui/hooks';
 
 /* Styles */
-import { themeStylesheet } from '@theme/styles';
-import { stylesheet } from './styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
 
 /**
  * This screen is responsible for grouping the components to
  * show the detail of a course.
  *
- * @return {JSX.Element} rendered component to show course
+ * @return {ReactNode} rendered component to show course
  */
-const CourseDetail = (): JSX.Element => {
+const CourseDetail = (): ReactNode => {
     const router = useRouter();
 
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
-    const { styles } = useStyles(stylesheet);
-
-    const { state: { selectedCourse } } = useCourses();
+    const { selectedCourse } = useCourses();
     const { setSelectedLesson } = useLessons();
     const { translate } = useTranslation();
 
@@ -54,8 +52,8 @@ const CourseDetail = (): JSX.Element => {
         ? translate('screens.courses.questions.continue')
         : translate('screens.courses.questions.suspend');
 
-    const lastLessonTitle = (selectedCourse.lastLesson?.done) 
-        ? translate('screens.courses.lastLessonTitles.lessonTaught') 
+    const lastLessonTitle = (selectedCourse.lastLesson?.done)
+        ? translate('screens.courses.lastLessonTitles.lessonTaught')
         : translate('screens.courses.lastLessonTitles.nextLesson', {
             date: timeAdapter.format(selectedCourse?.lastLesson?.nextLesson || new Date(), timeAdapter.formats.LOCALE_SHORT_DATE)
         });
@@ -92,9 +90,9 @@ const CourseDetail = (): JSX.Element => {
 
             {/* Title of detail */}
             <Title
-                containerStyle={{ ...themeStyles.titleContainer, marginBottom: margins.xs }}
+                containerStyle={[ themeStyles.titleContainer, themeStyles.titleContainerCompact ]}
                 text={ selectedCourse.personName.toUpperCase() }
-                textStyle={{ color: colors.darkSkyBlue, fontSize: fontSizes.md }}
+                textStyle={ themeStyles.detailScreenTitle }
             />
 
             {/* Text publication */}
@@ -107,7 +105,7 @@ const CourseDetail = (): JSX.Element => {
             {/* Course status */}
             <View style={ themeStyles.detailSection }>
                 <Text
-                    style={{ ...themeStyles.detailSubTitle, marginBottom: 0 }}
+                    style={[ themeStyles.detailSubTitle, themeStyles.detailSubTitleFlush ]}
                     testID="course-detail-status"
                 >
                     { courseState }
@@ -172,9 +170,9 @@ const CourseDetail = (): JSX.Element => {
                 {/* Card of last lesson */}
                 { (selectedCourse?.lastLesson) ? (
                     <View style={ styles.cardContainer }>
-                        <View style={{ backgroundColor: colors.header }}>
+                        <View style={ styles.cardHeader }>
                             <Text
-                                style={{ ...styles.cardHeaderText, color: colors.newYorkPink }}
+                                style={[ styles.cardHeaderText, styles.cardHeaderTitle ]}
                                 testID="course-detail-last-lesson-status"
                             >
                                 { lastLessonTitle }
@@ -199,7 +197,7 @@ const CourseDetail = (): JSX.Element => {
 
                 <Link
                     onPress={ handleLessonsList }
-                    style={{ marginTop: margins.md }}
+                    style={ themeStyles.spacingTopMd }
                     testID="course-detail-lessons-touchable"
                     textStyle={ themeStyles.sectionTextSize }
                 >
@@ -208,7 +206,7 @@ const CourseDetail = (): JSX.Element => {
 
                 <Link
                     onPress={ handleAddLesson }
-                    style={{ marginTop: margins.xs }}
+                    style={ themeStyles.spacingTopXs }
                     testID="course-detail-add-lesson-touchable"
                     textStyle={ themeStyles.sectionTextSize }
                 >

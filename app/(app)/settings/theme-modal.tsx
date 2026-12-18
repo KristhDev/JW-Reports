@@ -1,9 +1,9 @@
-import { JSX } from 'react';
+import { ReactNode } from 'react'
 import { useRouter } from 'expo-router';
 
 import { ThemeModal } from '@theme/modals';
 
-export default function ThemeModalScreen(): JSX.Element {
+export default function ThemeModalScreen(): ReactNode {
     const router = useRouter();
 
     const handleHideModal = (): void => {

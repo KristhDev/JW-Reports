@@ -10,27 +10,11 @@ import {
     toasterAdapter
 } from '@config/di';
 
-/* Features */
-import { useAppDispatch, useAppSelector } from '@application/store';
-import {
-    INIT_PREACHING,
-    addPreaching as addPreachingAction,
-    clearPreaching as clearPreachingAction,
-    removePreaching as removePreachingAction,
-    setIsPreachingDeleting as setIsPreachingDeletingAction,
-    setIsPreachingsExporting as setIsPreachingsExportingAction,
-    setIsPreachingsLoading as setIsPreachingsLoadingAction,
-    setPreachings as setPreachingsAction,
-    setSelectedDate as setSelectedDateAction,
-    setSelectedPreaching as setSelectedPreachingAction,
-    updatePreaching as updatePreachingAction
-} from '@application/features/preaching';
+/* Stores */
+import { INIT_PREACHING, useStore } from '@application/stores';
 
 /* Dtos */
 import { CreatePreachingDto, UpdatePreachingDto } from '@domain/dtos';
-
-/* Entities */
-import { PreachingEntity } from '@domain/entities';
 
 /* Hooks */
 import { useAuth } from '@auth/hooks';
@@ -38,7 +22,7 @@ import { useNetwork } from '@shared/hooks';
 import { useTranslation } from '@ui/hooks';
 
 /* Interfaces */
-import { PreachingFormValues } from '../interfaces';
+import { PreachingFormValues, SaveOrUpdatePreachingOptions } from '../interfaces';
 import { UtilFunctions } from '@shared/interfaces';
 
 /**
@@ -48,25 +32,28 @@ const usePreaching = () => {
     const authMessages = messagesService.authMessages;
     const preachingMessages = messagesService.preachingMessages;
 
-    const dispatch = useAppDispatch();
+    const isPreachingsExporting = useStore((state) => state.isPreachingsExporting);
+    const isPreachingsLoading = useStore((state) => state.isPreachingsLoading);
+    const preachings = useStore((state) => state.preachings);
+    const selectedDate = useStore((state) => state.selectedDate);
+    const selectedPreaching = useStore((state) => state.selectedPreaching);
+    const user = useStore((state) => state.user);
 
-    const state = useAppSelector(store => store.preaching);
-    const { user } = useAppSelector(store => store.auth);
-
-    const { isAuthenticated } = useAuth();
+    const { checkIsAuthenticated: isAuthenticated } = useAuth();
     const { hasWifiConnection } = useNetwork();
     const { translate } = useTranslation();
 
-    const addPreaching = (preaching: PreachingEntity) => dispatch(addPreachingAction({ preaching }));
-    const removePreaching = (id: string) => dispatch(removePreachingAction({ id }));
-    const clearPreaching = () => dispatch(clearPreachingAction());
-    const setIsPreachingsLoading = (isLoading: boolean) => dispatch(setIsPreachingsLoadingAction({ isLoading }));
-    const setIsPreachingsExporting = (isExporting: boolean) => dispatch(setIsPreachingsExportingAction({ isExporting }));
-    const setSelectedDate = (date: Date) => dispatch(setSelectedDateAction({ selectedDate: date }));
-    const setPreachings = (preachings: PreachingEntity[]) => dispatch(setPreachingsAction({ preachings }));
-    const setSelectedPreaching = (preaching: PreachingEntity) => dispatch(setSelectedPreachingAction({ preaching }));
-    const setIsPreachingDeleting = (isDeleting: boolean) => dispatch(setIsPreachingDeletingAction({ isDeleting }));
-    const updatePreachingState = (preaching: PreachingEntity) => dispatch(updatePreachingAction({ preaching }));
+    const addPreaching = useStore((state) => state.addPreaching);
+    const removePreaching = useStore((state) => state.removePreaching);
+    const clearPreaching = useStore((state) => state.clearPreaching);
+    const setIsPreachingsExporting = useStore((state) => state.setIsPreachingsExporting);
+    const setIsPreachingsLoading = useStore((state) => state.setIsPreachingsLoading);
+    const setPreachings = useStore((state) => state.setPreachings);
+    const setSelectedDateAction = useStore((state) => state.setSelectedDate);
+    const setSelectedPreaching = useStore((state) => state.setSelectedPreaching);
+    const updatePreachingState = useStore((state) => state.updatePreaching);
+
+    const setSelectedDate = (date: string | number | Date) => setSelectedDateAction(timeAdapter.toISOString(date));
 
     /**
      * Resets the selected preaching to the initial state with the current date
@@ -88,19 +75,19 @@ const usePreaching = () => {
      * If there is no selected preaching or the user does not own the preaching, it returns false.
      *
      * @param {string} unSelectMsg - The message to display if no preaching is selected.
-     * @param {() => void} onFinish - The callback function to execute when the check is finished.
+     * @param {() => void} [onError] - Optional callback executed when the check fails.
      * @returns {boolean} Returns true if the preaching can be altered, otherwise false.
      */
-    const canAlteratePreaching = (unSelectMsg: string, onFinish?: () => void): boolean => {
-        if (state.seletedPreaching.id === '') {
-            onFinish && onFinish();
+    const canAlteratePreaching = (unSelectMsg: string, onError?: () => void): boolean => {
+        if (selectedPreaching.id === '') {
+            onError && onError();
             toasterAdapter.showToast(unSelectMsg);
 
             return false;
         }
 
-        if (state.seletedPreaching.userId !== user.id) {
-            onFinish && onFinish();
+        if (selectedPreaching.userId !== user.id) {
+            onError && onError();
             toasterAdapter.showToast(authMessages.UNAUTHORIZED);
 
             return false;
@@ -112,38 +99,35 @@ const usePreaching = () => {
     /**
      * This function is to delete a preaching day and return to the previous screen.
      *
-     * @param {Function} onFinish - This callback executed when the process is finished (success or failure)
+     * @param {UtilFunctions} utils - Optional callbacks: `onSuccess` on success,
+     * `onError` on failure and `onFinish` when the process finishes.
      * @return {Promise<void>} This function does not return anything.
      */
-    const deletePreaching = async ({ onFail, onFinish, onSuccess }: UtilFunctions): Promise<void> => {
+    const deletePreaching = async (utils: UtilFunctions): Promise<void> => {
         const wifiConnectionAvailable = hasWifiConnection();
         if (!wifiConnectionAvailable) return;
 
-        const isAuth = isAuthenticated(onFail);
+        const isAuth = isAuthenticated(utils?.onError);
         if (!isAuth) return;
 
-        const canAlterate = canAlteratePreaching(preachingMessages.UNSELECTED_DELETE, onFail);
+        const canAlterate = canAlteratePreaching(preachingMessages.UNSELECTED_DELETE, utils?.onError);
         if (!canAlterate) return;
 
-        setIsPreachingDeleting(true);
-
         try {
-            await preachingService.delete(state.seletedPreaching.id, user.id);
-            removePreaching(state.seletedPreaching.id);
+            await preachingService.delete(selectedPreaching.id, user.id);
+            removePreaching(selectedPreaching.id);
 
             resetSelectedPreaching();
-            setIsPreachingDeleting(false);
 
             toasterAdapter.showToast(preachingMessages.DELETED_SUCCESS);
-            onSuccess?.();
+            utils?.onSuccess?.();
         }
         catch (error) {
-            setIsPreachingDeleting(false);
             toasterAdapter.showError(error);
-            onFail?.();
+            utils?.onError?.();
         }
         finally {
-            onFinish?.();
+            utils?.onFinish?.();
         }
     }
 
@@ -190,7 +174,7 @@ const usePreaching = () => {
      * @param {Date} date - Date of preaching (month)
      * @return {Promise<void>} This function does not return anything.
      */
-    const loadPreachings = async (date: Date): Promise<void> => {
+    const loadPreachings = async (date: string | number | Date): Promise<void> => {
         const wifiConnectionAvailable = hasWifiConnection();
         if (!wifiConnectionAvailable) return;
 
@@ -214,11 +198,11 @@ const usePreaching = () => {
     /**
      * This function is to save the preaching day and return to the previous screen.
      *
-     * @param {PreachingFormValues} values - The values for save preaching day
-     * @param {UtilFunctions} utils - The utils functions
+     * @param {SaveOrUpdatePreachingOptions} options - Options object with `values` (preaching form values)
+     * and `utils` (optional callbacks).
      * @return {Promise<void>} This function does not return anything.
      */
-    const savePreaching = async (values: PreachingFormValues, utils?: UtilFunctions): Promise<void> => {
+    const savePreaching = async ({ values, utils }: SaveOrUpdatePreachingOptions): Promise<void> => {
         const wifiConnectionAvailable = hasWifiConnection();
         if (!wifiConnectionAvailable) return;
 
@@ -230,7 +214,7 @@ const usePreaching = () => {
             const result = await preachingService.create(createDto);
 
             const preachingMonth = timeAdapter.format(result.day, timeAdapter.formats.MONTH_NAME);
-            const selectedDateMonth = timeAdapter.format(state.selectedDate, timeAdapter.formats.MONTH_NAME);
+            const selectedDateMonth = timeAdapter.format(selectedDate, timeAdapter.formats.MONTH_NAME);
 
             if (preachingMonth === selectedDateMonth) addPreaching(result);
 
@@ -248,10 +232,11 @@ const usePreaching = () => {
     /**
      * This function is to update the preaching day and return to the previous screen.
      *
-     * @param {PreachingFormValues} values - Values to update preaching day
+     * @param {SaveOrUpdatePreachingOptions} options - Options object with `values` (preaching form values)
+     * and `utils` (optional callbacks).
      * @return {Promise<void>} This function does not return anything.
      */
-    const updatePreaching = async (values: PreachingFormValues, utils?: UtilFunctions): Promise<void> => {
+    const updatePreaching = async ({ values, utils }: SaveOrUpdatePreachingOptions): Promise<void> => {
         const wifi = hasWifiConnection();
         if (!wifi) return;
 
@@ -263,7 +248,7 @@ const usePreaching = () => {
 
         try {
             const updateDto = UpdatePreachingDto.create(values);
-            const preaching = await preachingService.update(state.seletedPreaching.id, user.id, updateDto);
+            const preaching = await preachingService.update(selectedPreaching.id, user.id, updateDto);
 
             updatePreachingState(preaching);
             resetSelectedPreaching();
@@ -280,7 +265,12 @@ const usePreaching = () => {
     }
 
     return {
-        state,
+        // State
+        isPreachingsExporting,
+        isPreachingsLoading,
+        preachings,
+        selectedDate,
+        selectedPreaching,
 
         // Actions
         clearPreaching,

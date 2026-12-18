@@ -1,7 +1,7 @@
-import React, { FC, memo, useCallback, useState } from 'react';
+import { ReactNode, FC, memo, useCallback, useState } from 'react'
 import { Pressable, Text, View } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* DI */
 import { timeAdapter } from '@config/di';
@@ -20,8 +20,12 @@ import { RevisitCardProps } from './interfaces';
 import { Characters } from '@utils';
 
 /* Styles */
-import { stylesheet } from './styles';
-import { themeStylesheet } from '@theme/styles';
+import { styles } from './styles';
+import { themeStyles } from '@theme/styles';
+
+const UniFab = withUnistyles(Fab);
+const UniIonicons = withUnistyles(Ionicons);
+const UniPressable = withUnistyles(Pressable);
 
 const RevisitCardComponent: FC<RevisitCardProps> = ({
     onDelete,
@@ -30,11 +34,8 @@ const RevisitCardComponent: FC<RevisitCardProps> = ({
     onPass,
     onRevisit,
     revisit
-}): JSX.Element => {
+}): ReactNode => {
     const [ isOpen, setIsOpen ] = useState<boolean>(false);
-
-    const { styles: themeStyles } = useStyles(themeStylesheet);
-    const { styles, theme: { colors, fontSizes } } = useStyles(stylesheet);
 
     const { setSelectedRevisit } = useRevisits();
     const { translate } = useTranslation();
@@ -93,11 +94,13 @@ const RevisitCardComponent: FC<RevisitCardProps> = ({
     }
 
     return (
-        <Pressable
-            android_ripple={{
-                color: colors.buttonTransparent,
-                foreground: true
-            }}
+        <UniPressable
+            uniProps={ (theme) => ({
+                android_ripple: {
+                    color: theme.colors.buttonTransparent,
+                    foreground: true
+                }
+            }) }
             onPress={ handleRevisitDetail }
             style={ styles.pressable }
             testID="revisit-card-pressable"
@@ -128,18 +131,22 @@ const RevisitCardComponent: FC<RevisitCardProps> = ({
                     { Characters.truncate(revisit.about, 200) }
                 </Text>
 
-                <Fab
-                    color="transparent"
+                <UniFab
                     icon={
-                        <Ionicons
-                            color={ colors.button }
+                        <UniIonicons
                             name="ellipsis-vertical"
-                            size={ (fontSizes.md - 3) }
+                            uniProps={ (theme) => ({
+                                color: theme.colors.button,
+                                size: theme.fontSizes.md - 3
+                            }) }
                         />
                     }
                     onPress={ () => setIsOpen(true) }
                     style={ themeStyles.menuButton }
-                    touchColor={ colors.buttonTransparent }
+                    uniProps={ (theme) => ({
+                        color: 'transparent',
+                        touchColor: theme.colors.buttonTransparent
+                    }) }
                 />
 
                 {/* Context menu */}
@@ -150,7 +157,7 @@ const RevisitCardComponent: FC<RevisitCardProps> = ({
                 />
                     
             </View>
-        </Pressable>
+        </UniPressable>
     );
 }
 

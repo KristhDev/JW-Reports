@@ -8,7 +8,7 @@ import { cloudService, deviceImageService, messagesService, toasterAdapter } fro
 import { permissionsStatus } from '@application/constants/utils';
 
 /* Features */
-import { PermissionStatus } from '@application/features/permissions';
+import { PermissionStatus } from '@application/stores';
 
 /* Models */
 import { ImageModel } from '@domain/models';

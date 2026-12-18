@@ -3,37 +3,13 @@ import { env } from '@config/env';
 import { externalStorageAdapter, messagesService, pdfAdapter, revisitsService, pdfRevisitsTemplateService, toasterAdapter } from '@config/di';
 
 /* Constants */
-import { precursors } from '@application/constants/utils';
+import { pioners } from '@application/constants/utils';
 
-/* Features */
-import { useAppDispatch, useAppSelector } from '@application/store';
-import {
-    addRevisit as addRevisitAction,
-    addRevisits as addRevisitsAction,
-    clearRevisits as clearRevisitsAction,
-    INIT_REVISIT,
-    removeRevisit as removeRevisitAction,
-    removeRevisits as removeRevisitsAction,
-    setHasMoreRevisits as setHasMoreRevisitsAction,
-    setIsLastRevisitLoading as setIsLastRevisitLoadingAction,
-    setIsRevisitDeleting as setIsRevisitDeletingAction,
-    setIsRevisitLoading as setIsRevisitLoadingAction,
-    setIsRevisitsExporting as setIsRevisitsExportingAction,
-    setIsRevisitsLoading as setIsRevisitsLoadingAction,
-    setLastRevisit as setLastRevisitAction,
-    setRefreshRevisits as setRefreshRevisitsAction,
-    setRevisitFilter as setRevisitFilterAction,
-    setRevisits as setRevisitsAction,
-    setRevisitsPagination as setRevisitsPaginationAction,
-    setSelectedRevisit as setSelectedRevisitAction,
-    updateRevisit as updateRevisitAction
-} from '@application/features/revisits';
+/* Stores */
+import { INIT_REVISIT, useStore } from '@application/stores';
 
 /* Dtos */
 import { CompleteRevisitDto, CreateRevisitDto, UpdateRevisitDto } from '@domain/dtos';
-
-/* Entities */
-import { RevisitEntity } from '@domain/entities';
 
 /* Hooks */
 import { useAuth } from '@auth/hooks';
@@ -41,9 +17,8 @@ import { useImage, useNetwork } from '@shared/hooks';
 import { useTranslation } from '@ui/hooks';
 
 /* Interfaces */
-import { loadRevisitsOptions, RevisitFilter, SaveRevisitOptions, UpdateRevisitOptions } from '../interfaces';
+import { loadRevisitsOptions, SaveRevisitOptions, UpdateRevisitOptions } from '../interfaces';
 import { UtilFunctions } from '@shared/interfaces';
-import { Pagination } from '@ui/interfaces';
 
 /**
  * Hook to management revisits of store with state and actions
@@ -52,34 +27,39 @@ const useRevisits = () => {
     const authMessages = messagesService.authMessages;
     const revisitsMessages = messagesService.revisitsMessages;
 
-    const dispatch = useAppDispatch();
+    const hasMoreRevisits = useStore((state) => state.hasMoreRevisits);
+    const isLastRevisitLoading = useStore((state) => state.isLastRevisitLoading);
+    const isRevisitsExporting = useStore((state) => state.isRevisitsExporting);
+    const isRevisitsLoading = useStore((state) => state.isRevisitsLoading);
+    const lastRevisit = useStore((state) => state.lastRevisit);
+    const refreshRevisits = useStore((state) => state.refreshRevisits);
+    const revisitFilter = useStore((state) => state.revisitFilter);
+    const revisits = useStore((state) => state.revisits);
+    const revisitsPagination = useStore((state) => state.revisitsPagination);
+    const selectedRevisit = useStore((state) => state.selectedRevisit);
+    const user = useStore((state) => state.user);
 
-    const state = useAppSelector(store => store.revisits);
-    const { user } = useAppSelector(store => store.auth);
-
-    const { isAuthenticated } = useAuth();
+    const { checkIsAuthenticated: isAuthenticated } = useAuth();
     const { uploadImage, deleteImage } = useImage();
     const { hasWifiConnection } = useNetwork();
     const { translate } = useTranslation();
 
-    const addRevisit = (revisit: RevisitEntity) => dispatch(addRevisitAction({ revisit }));
-    const addRevisits = (revisits: RevisitEntity[]) => dispatch(addRevisitsAction({ revisits }));
-    const clearRevisits = () => dispatch(clearRevisitsAction());
-    const removeRevisit = (id: string) => dispatch(removeRevisitAction({ id }));
-    const removeRevisits = () => dispatch(removeRevisitsAction());
-    const setHasMoreRevisits = (hasMore: boolean) => dispatch(setHasMoreRevisitsAction({ hasMore }));
-    const setIsLastRevisitLoading = (isLoading: boolean) => dispatch(setIsLastRevisitLoadingAction({ isLoading }));
-    const setIsRevisitDeleting = (isDeleting: boolean) => dispatch(setIsRevisitDeletingAction({ isDeleting }));
-    const setIsRevisitLoading = (isLoading: boolean) => dispatch(setIsRevisitLoadingAction({ isLoading }));
-    const setIsRevisitsExporting = (isExporting: boolean) => dispatch(setIsRevisitsExportingAction({ isExporting }));
-    const setIsRevisitsLoading = (isLoading: boolean) => dispatch(setIsRevisitsLoadingAction({ isLoading }));
-    const setLastRevisit = (revisit: RevisitEntity) => dispatch(setLastRevisitAction({ revisit }));
-    const setRefreshRevisits = (refresh: boolean) => dispatch(setRefreshRevisitsAction({ refresh }));
-    const setRevisitFilter = (filter: RevisitFilter) => dispatch(setRevisitFilterAction({ filter }));
-    const setRevisits = (revisits: RevisitEntity[]) => dispatch(setRevisitsAction({ revisits }));
-    const setRevisitsPagination = (pagination: Pagination) => dispatch(setRevisitsPaginationAction({ pagination }));
-    const setSelectedRevisit = (revisit: RevisitEntity) => dispatch(setSelectedRevisitAction({ revisit }));
-    const updateRevisitActionState = (revisit: RevisitEntity) => dispatch(updateRevisitAction({ revisit }));
+    const addRevisit = useStore((state) => state.addRevisit);
+    const addRevisits = useStore((state) => state.addRevisits);
+    const clearRevisits = useStore((state) => state.clearRevisits);
+    const removeRevisit = useStore((state) => state.removeRevisit);
+    const removeRevisits = useStore((state) => state.removeRevisits);
+    const setHasMoreRevisits = useStore((state) => state.setHasMoreRevisits);
+    const setIsLastRevisitLoading = useStore((state) => state.setIsLastRevisitLoading);
+    const setIsRevisitsExporting = useStore((state) => state.setIsRevisitsExporting);
+    const setIsRevisitsLoading = useStore((state) => state.setIsRevisitsLoading);
+    const setLastRevisit = useStore((state) => state.setLastRevisit);
+    const setRefreshRevisits = useStore((state) => state.setRefreshRevisits);
+    const setRevisitFilter = useStore((state) => state.setRevisitFilter);
+    const setRevisits = useStore((state) => state.setRevisits);
+    const setRevisitsPagination = useStore((state) => state.setRevisitsPagination);
+    const setSelectedRevisit = useStore((state) => state.setSelectedRevisit);
+    const updateRevisitActionState = useStore((state) => state.updateRevisit);
 
     /**
      * This function checks if the user can alterate a revisit.
@@ -89,14 +69,14 @@ const useRevisits = () => {
      * @return {boolean} This function returns `true` if the user can alterate the revisit, `false` otherwise.
      */
     const canAlterateRevisit = (unSelectedMsg: string, onError?: () => void): boolean => {
-        if (state.selectedRevisit.id === '') {
+        if (selectedRevisit.id === '') {
             onError && onError();
             toasterAdapter.showToast(unSelectedMsg);
 
             return false;
         }
 
-        if (state.selectedRevisit.userId !== user.id) {
+        if (selectedRevisit.userId !== user.id) {
             onError && onError();
             toasterAdapter.showToast(authMessages.UNAUTHORIZED);
 
@@ -129,16 +109,14 @@ const useRevisits = () => {
         const canAlterate = canAlterateRevisit(revisitsMessages.UNSELECTED_COMPLETE, onError);
         if (!canAlterate) return '';
 
-        setIsRevisitLoading(true);
-
         try {
             const completeDto = CompleteRevisitDto.create(true);
-            const revisit = await revisitsService.complete(state.selectedRevisit.id, user.id, completeDto);
+            const revisit = await revisitsService.complete(selectedRevisit.id, user.id, completeDto);
 
             updateRevisitActionState(revisit);
             setSelectedRevisit(revisit);
 
-            if (user.precursor === precursors.NINGUNO && state.lastRevisit.id === state.selectedRevisit.id) setLastRevisit(revisit);
+            if (user.pioner === pioners.NINGUNO && lastRevisit.id === selectedRevisit.id) setLastRevisit(revisit);
 
             return revisitsMessages.COMPLETED_SUCCESS;
         }
@@ -147,54 +125,47 @@ const useRevisits = () => {
             toasterAdapter.showError(error);
             return '';
         }
-        finally {
-            setIsRevisitLoading(false);
-        }
     }
 
     /**
      * This function is to delete a revisit.
      *
-     * @param {{ onFinish: Function, onSuccess: Function }} options - This is an options for delete revisit.
-     * - onFinish: This callback executed when the process is finished (success or failure), default is `undefined`
-     * - onSuccess: This callback executed when the process is success, default is `undefined`
+     * @param {UtilFunctions} utils - Optional callbacks: `onSuccess` on success,
+     * `onError` on failure and `onFinish` when the process finishes.
      * @return {Promise<void>} This function does not return anything.
      */
-    const deleteRevisit = async ({ onFail, onFinish, onSuccess }: UtilFunctions): Promise<void> => {
+    const deleteRevisit = async (utils: UtilFunctions): Promise<void> => {
         const wifiConnectionAvailable = hasWifiConnection();
         if (!wifiConnectionAvailable) return;
 
-        const isAuth = isAuthenticated(onFail);
+        const isAuth = isAuthenticated(utils?.onError);
         if (!isAuth) return;
 
-        const canAlterate = canAlterateRevisit(revisitsMessages.UNSELECTED_DELETE, onFail);
+        const canAlterate = canAlterateRevisit(revisitsMessages.UNSELECTED_DELETE, utils?.onError);
         if (!canAlterate) return;
-
-        setIsRevisitDeleting(true);
 
         try {
             /* If revisit has a photo you have to delete it */
-            if (state.selectedRevisit.photo) await deleteImage(state.selectedRevisit.photo, env.SUPABASE_REVISITS_FOLDER!);
-            await revisitsService.delete(state.selectedRevisit.id, user.id);
+            if (selectedRevisit.photo) await deleteImage(selectedRevisit.photo, env.SUPABASE_REVISITS_FOLDER!);
+            await revisitsService.delete(selectedRevisit.id, user.id);
 
-            if (user.precursor === precursors.NINGUNO && state.lastRevisit.id === state.selectedRevisit.id) {
+            if (user.pioner === pioners.NINGUNO && lastRevisit.id === selectedRevisit.id) {
                 await loadLastRevisit();
             }
 
-            removeRevisit(state.selectedRevisit.id);
+            removeRevisit(selectedRevisit.id);
 
             setSelectedRevisit(INIT_REVISIT);
             toasterAdapter.showToast(revisitsMessages.DELETED_SUCCESS);
 
-            onSuccess && onSuccess();
+            utils?.onSuccess?.();
         }
         catch (error) {
             toasterAdapter.showError(error);
-            onFail && onFail();
+            utils?.onError?.();
         }
         finally {
-            setIsRevisitDeleting(false);
-            onFinish && onFinish();
+            utils?.onFinish?.();
         }
     }
 
@@ -291,8 +262,8 @@ const useRevisits = () => {
             filter,
             search,
             pagination: {
-                from: (refresh) ? 0 : state.revisitsPagination.from,
-                to: (refresh) ? 9 : state.revisitsPagination.to
+                from: (refresh) ? 0 : revisitsPagination.from,
+                to: (refresh) ? 9 : revisitsPagination.to
             }
         }
 
@@ -301,8 +272,8 @@ const useRevisits = () => {
 
             if (revisits.length >= 10) {
                 setRevisitsPagination({
-                    from: (refresh) ? 10 : state.revisitsPagination.from + 10,
-                    to: (refresh) ? 19 : state.revisitsPagination.to + 10
+                    from: (refresh) ? 10 : revisitsPagination.from + 10,
+                    to: (refresh) ? 19 : revisitsPagination.to + 10
                 });
             }
 
@@ -314,7 +285,7 @@ const useRevisits = () => {
         catch (error) {
             toasterAdapter.showError(error);
         }
-        finally { 
+        finally {
             setIsRevisitsLoading(false);
         }
     }
@@ -322,53 +293,47 @@ const useRevisits = () => {
     /**
      * This function is to save a revisit according to the options that are sent to you.
      *
-     * @param {SaveRevisitOptions} { revisitValues: RevisitFormValues, onFinish: Function } - This
-     * is a options for save revisit.
-     * - revisitValues: This is a values for save revisits
-     * - onFinish: This callback executed when the process is finished (success or failure), default is `undefined`
-     * - onSuccess: This callback executed when the process is success, default is `undefined`
+     * @param {SaveRevisitOptions} options - Options object with `values` (revisit form values and image),
+     * `successMessage` (message to show on success) and `utils` (optional callbacks).
      * @return {Promise<void>} This function does not return anything.
      */
-    const saveRevisit = async ({ revisitValues, onFinish, onSuccess, successMessage }: SaveRevisitOptions): Promise<void> => {
+    const saveRevisit = async ({ values, successMessage, utils }: SaveRevisitOptions): Promise<void> => {
         const wifiConnectionAvailable = hasWifiConnection();
         if (!wifiConnectionAvailable) return;
 
-        const isAuth = isAuthenticated(onFinish);
+        const isAuth = isAuthenticated(utils?.onFinish);
         if (!isAuth) return;
-
-        setIsRevisitLoading(true);
 
         try {
             let photo = null;
 
             /* If image is other than undefined, an attempt is made to upload */
-            if (!!revisitValues.image) photo = await uploadImage(revisitValues.image, env.SUPABASE_REVISITS_FOLDER!);
-            const createDto = CreateRevisitDto.create({ ...revisitValues, userId: user.id, photo });
+            if (!!values.image) photo = await uploadImage(values.image, env.SUPABASE_REVISITS_FOLDER!);
+            const createDto = CreateRevisitDto.create({ ...values, userId: user.id, photo });
             const revisit = await revisitsService.create(createDto);
 
             addRevisit(revisit);
-
-            setIsRevisitLoading(false);
-            onSuccess && onSuccess();
-            onFinish && onFinish();
             toasterAdapter.showToast(successMessage);
+            utils?.onSuccess?.();
 
-            if (user.precursor === precursors.NINGUNO) await loadLastRevisit();
+            if (user.pioner === pioners.NINGUNO) await loadLastRevisit();
         }
         catch (error) {
-            setIsRevisitLoading(false);
-            onFinish && onFinish();
-
             toasterAdapter.showError(error);
+        }
+        finally {
+            utils?.onFinish?.();
         }
     }
 
     /**
      * Updates a revisit with the given values and image.
      *
+     * @param {UpdateRevisitOptions} options - Options object with `values` (revisit form values and image)
+     * and `utils` (optional callbacks).
      * @return {Promise<void>} This function does not return anything.
      */
-    const updateRevisit = async ({ revisitValues, onSuccess, onFinish }: UpdateRevisitOptions): Promise<void> => {
+    const updateRevisit = async ({ values, utils }: UpdateRevisitOptions): Promise<void> => {
         const wifi = hasWifiConnection();
         if (!wifi) return;
 
@@ -378,12 +343,10 @@ const useRevisits = () => {
         const canAlterate = canAlterateRevisit(revisitsMessages.UNSELECTED_UPDATE);
         if (!canAlterate) return;
 
-        setIsRevisitLoading(true);
-
-        const { image, ...values } = revisitValues
+        const { image, ...restValues } = values;
 
         try {
-            let photo = state.selectedRevisit.photo;
+            let photo = selectedRevisit.photo;
 
             /* If image is other than undefined, an attempt is made to upload */
             if (!!image) {
@@ -393,28 +356,37 @@ const useRevisits = () => {
                 photo = await uploadImage(image, env.SUPABASE_REVISITS_FOLDER!);
             }
 
-            const updateDto = UpdateRevisitDto.create({ ...values, photo });
-            const revisit = await revisitsService.update(state.selectedRevisit.id, user.id, updateDto);
+            const updateDto = UpdateRevisitDto.create({ ...restValues, photo });
+            const revisit = await revisitsService.update(selectedRevisit.id, user.id, updateDto);
 
-            if (user.precursor === precursors.NINGUNO) await loadLastRevisit();
+            if (user.pioner === pioners.NINGUNO) await loadLastRevisit();
 
             updateRevisitActionState(revisit);
-            if (state.selectedRevisit.id === revisit.id) setSelectedRevisit(revisit);
+            if (selectedRevisit.id === revisit.id) setSelectedRevisit(revisit);
 
-            onSuccess && onSuccess();
             toasterAdapter.showToast(revisitsMessages.UPDATED_SUCCESS);
+            utils?.onSuccess?.();
         }
         catch (error) {
             toasterAdapter.showError(error);
         }
         finally {
-            onFinish && onFinish();
-            setIsRevisitLoading(false);
+            utils?.onFinish?.();
         }
     }
 
     return {
-        state,
+        // State
+        hasMoreRevisits,
+        isLastRevisitLoading,
+        isRevisitsExporting,
+        isRevisitsLoading,
+        lastRevisit,
+        refreshRevisits,
+        revisitFilter,
+        revisits,
+        revisitsPagination,
+        selectedRevisit,
 
         // Actions
         clearRevisits,

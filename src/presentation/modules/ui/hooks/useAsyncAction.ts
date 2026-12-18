@@ -1,23 +1,21 @@
-import { useState } from 'react';
+import { useTransition } from 'react';
 
 const useAsyncAction = <Args extends any[]>(action: (...args: Args) => Promise<void>) => {
-    const [ isLoading, setIsLoading ] = useState(false);
+    const [ isLoading, startTransition ] = useTransition();
 
     /**
-     * Execute the async action and manage the loading state
-     * 
-     * @param {Args} args arguments of the action
-     * @return {Promise<void>} A promise that resolves when the action is completed
+     * Executes an async action
+     *
+     * @param {Args} args - The arguments for the action
+     * @returns {void} This function does not return a value
      */
-    const excuteAsyncAction = async (...args: Args): Promise<void> => {
-        setIsLoading(true);
-        await action(...args);
-        setIsLoading(false);
+    const executeAsyncAction = (...args: Args): void => {
+        startTransition(async () => await action(...args));
     }
 
-    return { 
-        isLoading, 
-        excuteAsyncAction 
+    return {
+        isLoading,
+        executeAsyncAction
     }
 }
 

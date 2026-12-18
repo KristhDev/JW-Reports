@@ -6,16 +6,8 @@ import { notificationsService, deviceImageService, voiceRecorderAdapter, message
 /* Constants */
 import { permissionsStatus } from '@application/constants/utils';
 
-/* Features */
-import { useAppDispatch, useAppSelector } from '@application/store';
-import {
-    checkPermissions as checkPermissionsThunk,
-    requestPermissions as requestPermissionsThunk,
-    setPermission,
-    Permissions,
-    RequestPermissionsOptions,
-    PermissionStatus
-} from '@application/features/permissions';
+/* Stores */
+import { Permissions, PermissionStatus, useStore } from '@application/stores';
 
 /**
  * Hook to management permissions of store
@@ -24,52 +16,36 @@ import {
 const usePermissions = () => {
     const permissionsMessages = messagesService.permissionsMessages;
 
-    const dispatch = useAppDispatch();
+    const isPermissionsRequested = useStore((state) => state.isPermissionsRequested);
+    const permissions = useStore((state) => state.permissions);
 
-    const state = useAppSelector(store => store.permissions);
+    const setPermission = useStore((state) => state.setPermission);
+    const checkPermissions = useStore((state) => state.checkPermissions);
+    const requestPermissions = useStore((state) => state.requestPermissions);
 
-    const isCameraBlocked = state.permissions.camera === permissionsStatus.BLOCKED;
-    const isCameraDenied = state.permissions.camera === permissionsStatus.DENIED;
-    const isCameraGranted = state.permissions.camera === permissionsStatus.GRANTED;
-    const isCameraUnavailable = state.permissions.camera === permissionsStatus.UNAVAILABLE;
-    const isCameraUndetermined = state.permissions.camera === permissionsStatus.UNDETERMINED;
+    const isCameraBlocked = permissions.camera === permissionsStatus.BLOCKED;
+    const isCameraDenied = permissions.camera === permissionsStatus.DENIED;
+    const isCameraGranted = permissions.camera === permissionsStatus.GRANTED;
+    const isCameraUnavailable = permissions.camera === permissionsStatus.UNAVAILABLE;
+    const isCameraUndetermined = permissions.camera === permissionsStatus.UNDETERMINED;
 
-    const isMediaLibraryBlocked = state.permissions.mediaLibrary === permissionsStatus.BLOCKED;
-    const isMediaLibraryDenied = state.permissions.mediaLibrary === permissionsStatus.DENIED;
-    const isMediaLibraryGranted = state.permissions.mediaLibrary === permissionsStatus.GRANTED;
-    const isMediaLibraryUndetermined = state.permissions.mediaLibrary === permissionsStatus.UNDETERMINED;
-    const isMediaLibraryUnavailable = state.permissions.mediaLibrary === permissionsStatus.UNAVAILABLE;
+    const isMediaLibraryBlocked = permissions.mediaLibrary === permissionsStatus.BLOCKED;
+    const isMediaLibraryDenied = permissions.mediaLibrary === permissionsStatus.DENIED;
+    const isMediaLibraryGranted = permissions.mediaLibrary === permissionsStatus.GRANTED;
+    const isMediaLibraryUndetermined = permissions.mediaLibrary === permissionsStatus.UNDETERMINED;
+    const isMediaLibraryUnavailable = permissions.mediaLibrary === permissionsStatus.UNAVAILABLE;
 
-    const isNotificationsBlocked = state.permissions.notifications === permissionsStatus.BLOCKED;
-    const isNotificationsDenied = state.permissions.notifications === permissionsStatus.DENIED;
-    const isNotificationsGranted = state.permissions.notifications === permissionsStatus.GRANTED;
-    const isNotificationsUndetermined = state.permissions.notifications === permissionsStatus.UNDETERMINED;
-    const isNotificationsUnavailable = state.permissions.notifications === permissionsStatus.UNAVAILABLE;
+    const isNotificationsBlocked = permissions.notifications === permissionsStatus.BLOCKED;
+    const isNotificationsDenied = permissions.notifications === permissionsStatus.DENIED;
+    const isNotificationsGranted = permissions.notifications === permissionsStatus.GRANTED;
+    const isNotificationsUndetermined = permissions.notifications === permissionsStatus.UNDETERMINED;
+    const isNotificationsUnavailable = permissions.notifications === permissionsStatus.UNAVAILABLE;
 
-    const isRecordAudioBlocked = state.permissions.recordAudio === permissionsStatus.BLOCKED;
-    const isRecordAudioDenied = state.permissions.recordAudio === permissionsStatus.DENIED;
-    const isRecordAudioGranted = state.permissions.recordAudio === permissionsStatus.GRANTED;
-    const isRecordAudioUndetermined = state.permissions.recordAudio === permissionsStatus.UNDETERMINED;
-    const isRecordAudioUnavailable = state.permissions.recordAudio === permissionsStatus.UNAVAILABLE;
-
-    /**
-     * Checks the permissions of the app.
-     *
-     * @return {Promise<void>} This function does not return any value.
-     */
-    const checkPermissions = async (): Promise<void> => {
-        await dispatch(checkPermissionsThunk());
-    }
-
-    /**
-     * Requests the permissions of the app.
-     *
-     * @param {RequestPermissionsOptions} options - RequestPermissionsOptions
-     * @return {Promise<void>} This function does not return any value.
-     */
-    const requestPermissions = async (options: RequestPermissionsOptions): Promise<void> => {
-        await dispatch(requestPermissionsThunk(options));
-    }
+    const isRecordAudioBlocked = permissions.recordAudio === permissionsStatus.BLOCKED;
+    const isRecordAudioDenied = permissions.recordAudio === permissionsStatus.DENIED;
+    const isRecordAudioGranted = permissions.recordAudio === permissionsStatus.GRANTED;
+    const isRecordAudioUndetermined = permissions.recordAudio === permissionsStatus.UNDETERMINED;
+    const isRecordAudioUnavailable = permissions.recordAudio === permissionsStatus.UNAVAILABLE;
 
     /**
      * It asks for a permission and if the permission is not available it sets a status message.
@@ -90,7 +66,7 @@ const usePermissions = () => {
         const isPermissionUnavailable = status === permissionsStatus.UNAVAILABLE;
         if (isPermissionUnavailable) toasterAdapter.showToast(permissionsMessages.UNSUPPORTED);
 
-        dispatch(setPermission({ key: permission, value: status }));
+        setPermission(permission, status);
         return status;
     }
 
@@ -110,7 +86,8 @@ const usePermissions = () => {
 
     return {
         // State
-        state,
+        isPermissionsRequested,
+        permissions,
 
         // Properties
         isCameraBlocked,

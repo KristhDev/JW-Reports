@@ -1,3 +1,5 @@
+import { UtilFunctions } from '@shared/interfaces';
+
 /**
  * Defining the structure of the PreachingFormValues object.
  *
@@ -9,4 +11,9 @@ export interface PreachingFormValues {
     day: Date;
     initHour: Date;
     finalHour: Date;
+}
+
+export interface SaveOrUpdatePreachingOptions {
+    values: PreachingFormValues;
+    utils?: UtilFunctions;
 }

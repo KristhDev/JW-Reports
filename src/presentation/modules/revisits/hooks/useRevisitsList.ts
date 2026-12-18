@@ -17,12 +17,10 @@ const useRevisitsList = () => {
     const [ isRefreshing, setIsRefreshing ] = useState<boolean>(false);
 
     const {
-        state: {
-            hasMoreRevisits,
-            isRevisitsLoading,
-            revisitFilter,
-            revisits
-        },
+        hasMoreRevisits,
+        isRevisitsLoading,
+        revisitFilter,
+        revisits,
         removeRevisits,
         setRevisitsPagination,
         loadRevisits,

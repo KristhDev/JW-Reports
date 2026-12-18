@@ -23,7 +23,7 @@ const useVoiceRecorder = () => {
     const hasRecord = useMemo(() => record.trim().length > 0, [ record ]);
 
     const {
-        state: { permissions },
+        permissions,
         askPermission,
         isRecordAudioBlocked,
         isRecordAudioDenied,
@@ -31,7 +31,7 @@ const useVoiceRecorder = () => {
         isRecordAudioUndetermined
     } = usePermissions();
 
-    const { state: { userInterface }, setActiveFormField } = useUI();
+    const { userInterface, setActiveFormField } = useUI();
 
     /**
      * Starts a speech recognition session in the given language.

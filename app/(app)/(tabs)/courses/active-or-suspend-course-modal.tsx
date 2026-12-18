@@ -1,11 +1,11 @@
-import React, { JSX } from 'react';
+import { ReactNode } from 'react'
 import { useRouter } from 'expo-router';
 
 import { ActiveOrSuspendCourseModal } from '@courses/modals';
 
 import { useCourses } from '@courses/hooks';
 
-export default function ActiveOrSuspendCourseModalScreen(): JSX.Element {
+export default function ActiveOrSuspendCourseModalScreen(): ReactNode {
     const router = useRouter();
 
     const { clearSelectedCourse } = useCourses();

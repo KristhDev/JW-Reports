@@ -10,10 +10,10 @@ import { useUI } from '@ui/hooks';
 const useExportData = () => {
     const appMessages = messagesService.appMessages;
 
-    const { state: { isCoursesExporting }, exportCourses } = useCourses();
-    const { state: { isPreachingsExporting }, exportPreachings } = usePreaching();
-    const { state: { isRevisitsExporting }, exportRevisits } = useRevisits();
-    const { state: { isDataExporting }, setIsDataExporting } = useUI();
+    const { isCoursesExporting, exportCourses } = useCourses();
+    const { isPreachingsExporting, exportPreachings } = usePreaching();
+    const { isRevisitsExporting, exportRevisits } = useRevisits();
+    const { isDataExporting, setIsDataExporting } = useUI();
 
     /**
      * Export all the data of the user to PDF files and save them to the device's downloads folder.

@@ -3,9 +3,8 @@ import { useRouter } from 'expo-router';
 /* Config */
 import { loggerService, messagesService } from '@config/di';
 
-/* Features */
-import { useAppDispatch, useAppSelector } from '@application/store';
-import { clearStatus as clearStatusAction, setStatus as setStatusAction, SetStatusPayload } from '@application/features/status';
+/* Stores */
+import { useStore } from '@application/stores';
 
 /* Errors */
 import {
@@ -30,18 +29,22 @@ const useStatus = () => {
     const networkMessages = messagesService.networkMessages;
     const supabaseMessages = messagesService.supabaseMessages;
 
-    const dispatch = useAppDispatch();
-    const state = useAppSelector(store => store.status);
+    const code = useStore((state) => state.code);
+    const message = useStore((state) => state.message);
+
+    const setStatusAction = useStore((state) => state.setStatus);
+    const clearStatusAction = useStore((state) => state.clearStatus);
 
     const router = useRouter();
     /**
      * Sets the status of the store and navigates to the modal page.
      *
-     * @param {SetStatusPayload} status - The status to set.
+     * @param {number} code - The HTTP status code to set.
+     * @param {string} message - The message to display to the user.
      * @return {void} This function does not return anything
      */
-    const setStatus = (status: SetStatusPayload): void => {
-        dispatch(setStatusAction(status));
+    const setStatus = (code: number, message: string): void => {
+        setStatusAction(code, message);
         router.navigate('/modal');
     }
 
@@ -52,7 +55,7 @@ const useStatus = () => {
      */
     const clearStatus = (): void => {
         router.dismiss();
-        dispatch(clearStatusAction());
+        clearStatusAction();
     }
 
     /**
@@ -101,7 +104,7 @@ const useStatus = () => {
 
         if (msg.trim().length === 0) msg = appMessages.UNEXPECTED_ERROR;
 
-        setStatus({ msg, code: status });
+        setStatus(status, msg);
 
         const errorData = ('toJson' in (error as any) && typeof (error as any).toJson === 'function')
             ? (error as any).toJson()
@@ -112,14 +115,14 @@ const useStatus = () => {
     }
 
     /**
-     * This function is to set errors in formik forms
+     * This function is to set errors in forms
      *
      * @param {T} fromErrors - Object with error of forms
      * @return {void} This function does not return anything
      */
     const setErrorForm = <T extends object>(fromErrors: T): void => {
         const values = Object.values(fromErrors) as string[];
-        setStatus({ msg: values[0], code: 400 });
+        setStatus(400, values[0]);
     }
 
     /**
@@ -131,7 +134,7 @@ const useStatus = () => {
      */
     const setNetworkError = (msg?: string, onDispatch?: () => void): void => {
         onDispatch && onDispatch();
-        setStatus({ code: 500, msg: msg || networkMessages.WIFI_HASNT_CONNEC_EXPLAIN });
+        setStatus(500, msg || networkMessages.WIFI_HASNT_CONNEC_EXPLAIN);
     }
 
     /**
@@ -142,11 +145,13 @@ const useStatus = () => {
      */
     const setUnauthenticatedError = (onDispatch?: () => void): void => {
         onDispatch && onDispatch();
-        setStatus({ code: 401, msg: authMessages.UNAUTHENTICATED });
+        setStatus(401, authMessages.UNAUTHENTICATED);
     }
 
     return {
-        state,
+        // State
+        code,
+        message,
 
         clearStatus,
         setError,

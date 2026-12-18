@@ -1,7 +1,6 @@
-import React from 'react';
+import { ReactNode } from 'react'
 import { View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
-import { useStyles } from 'react-native-unistyles';
 
 /* Components */
 import { ProfileForm } from '../../components';
@@ -11,27 +10,24 @@ import { Title } from '@ui/components';
 import { useTranslation } from '@ui/hooks';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
 
 /**
  * This screen is to display the form that changes the
  * authenticated user's profile information.
  *
- * @return {JSX.Element} The rendered form screen of profile
+ * @return {ReactNode} The rendered form screen of profile
  */
-const Profile = (): JSX.Element => {
-    const { styles: themeStyles, theme: { fontSizes } } = useStyles(themeStylesheet);
+const Profile = (): ReactNode => {
     const { translate } = useTranslation();
 
     return (
-        <KeyboardAwareScrollView
-            contentContainerStyle={{ flexGrow: 1 }}
-        >
+        <KeyboardAwareScrollView contentContainerStyle={{ flexGrow: 1 }}>
             <View style={ themeStyles.screenContainer }>
                 <Title
                     containerStyle={ themeStyles.titleContainer }
                     text={ translate('screens.auth.titles.profile') }
-                    textStyle={{ fontSize: fontSizes.md }}
+                    textStyle={ themeStyles.screenTitleMd }
                 />
 
                 <ProfileForm />

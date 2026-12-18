@@ -7,7 +7,7 @@ import { env } from '@config/env';
 import { permissionsStatus } from '@application/constants/utils';
 
 /* Features */
-import { PermissionStatus } from '@application/features/permissions';
+import { PermissionStatus } from '@application/stores';
 
 /* Contracts */
 import { NotificationsServiceContract } from '@domain/contracts/services';

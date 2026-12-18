@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { ReactNode, useEffect } from 'react'
 import { Stack } from 'expo-router';
-import { useStyles } from 'react-native-unistyles';
+import { useUnistyles } from 'react-native-unistyles';
 
 import '@config/i18n';
 import '@config/unistyles';
@@ -26,10 +26,10 @@ import { useUI } from '@ui/hooks';
 
 if (__DEV__) require('../ReactotronConfig');
 
-const Navigation = (): JSX.Element => {
-  const { theme: { colors } } = useStyles();
+const Navigation = (): ReactNode => {
+  const { colors } = useUnistyles().theme;
 
-  const { state: { isAuthLoading, isAuthenticated }, refreshAuth } = useAuth();
+  const { isAuthLoading, isAuthenticated, refreshAuth } = useAuth();
   const { clearCourses } = useCourses();
   const { clearLessons } = useLessons();
   const { listenCheckPermissions } = usePermissions();
@@ -37,7 +37,7 @@ const Navigation = (): JSX.Element => {
   const { clearRevisits } = useRevisits();
   const { state: { theme } } = useTheme();
   const { wifi } = useNetwork();
-  const { state: { isAppReady }, listenHideKeyboard, listenShowKeyboard, loadSettings } = useUI();
+  const { isAppReady, listenHideKeyboard, listenShowKeyboard, loadSettings } = useUI();
 
   /**
    * Effect to clear store when mount component.
@@ -113,7 +113,7 @@ const Navigation = (): JSX.Element => {
   );
 }
 
-export default function RootLayout(): JSX.Element {
+export default function RootLayout(): ReactNode {
   /**
    * Effect to mount service for notifications.
    */

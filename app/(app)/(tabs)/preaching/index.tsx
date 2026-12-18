@@ -1,20 +1,22 @@
+import type { ReactNode } from 'react';
+
 import { Redirect } from 'expo-router';
 
 /* Constants */
-import { precursors } from '@application/constants/utils';
+import { pioners } from '@application/constants/utils';
 
 /* Auth */
 import { useAuth } from '@auth/hooks';
 
 /**
- * Redirects to either the Precursor or Publisher tab based on the user's
+ * Redirects to either the Pioner or Publisher tab based on the user's
  * assigned role.
  *
- * @returns A redirect to either the Precursor or Publisher tab.
+ * @returns A redirect to either the Pioner or Publisher tab.
  */
-export default function PreachingRootScreen(): JSX.Element {
-    const { state: { user } } = useAuth();
+export default function PreachingRootScreen(): ReactNode {
+    const { user } = useAuth();
 
-    if (user.precursor !== precursors.NINGUNO) return <Redirect href="/(app)/(tabs)/preaching/precursor" />
+    if (user.pioner !== pioners.NINGUNO) return <Redirect href="/(app)/(tabs)/preaching/pioner" />
     else return <Redirect href="/(app)/(tabs)/preaching/publisher" />
 }

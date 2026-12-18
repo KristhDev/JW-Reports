@@ -1,9 +1,9 @@
-import React, { JSX } from 'react';
+import { ReactNode } from 'react'
 import { useRouter } from 'expo-router';
 
 import { FinishOrStartCourseModal } from '@courses/modals';
 
-export default function FinishOrStartCourseModalScreen(): JSX.Element {
+export default function FinishOrStartCourseModalScreen(): ReactNode {
     const router = useRouter();
 
     const handleHideModal = () => {

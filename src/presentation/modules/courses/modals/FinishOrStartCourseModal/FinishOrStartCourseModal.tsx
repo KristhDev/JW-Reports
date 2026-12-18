@@ -1,6 +1,6 @@
-import React, { FC } from 'react';
+import { ReactNode, FC } from 'react'
 import { ActivityIndicator, Text, View } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
+import { withUnistyles } from 'react-native-unistyles';
 
 /* Screens */
 import { Modal } from '@ui/screens';
@@ -10,25 +10,26 @@ import { ModalActions } from '@ui/components';
 
 /* Hooks */
 import { useCourses } from '../../hooks';
-import { useTranslation } from '@ui/hooks';
+import { useAsyncAction, useTranslation } from '@ui/hooks';
 
 /* Interfaces */
 import { ModalProps } from '@ui/interfaces';
 
 /* Styles */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+
+const UniActivityIndicator = withUnistyles(ActivityIndicator);
 
 /**
  * This modal is responsible for grouping the components to finish
  * or start a course again.
  *
  * @param {ModalProps} { isOpen: boolean, onClose: () => void }
- * @return {JSX.Element} rendered component to show modal
+ * @return {ReactNode} rendered component to show modal
  */
-const FinishOrStartCourseModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Element => {
-    const { styles: themeStyles, theme: { colors, fontSizes } } = useStyles(themeStylesheet);
-
-    const { state: { selectedCourse, isCourseLoading }, finishOrStartCourse } = useCourses();
+const FinishOrStartCourseModal: FC<ModalProps> = ({ isOpen, onClose }): ReactNode => {
+    const { selectedCourse, finishOrStartCourse } = useCourses();
+    const { isLoading, executeAsyncAction } = useAsyncAction(finishOrStartCourse);
     const { translate } = useTranslation();
 
     const startAgainCourseQuestion = translate('modals.titles.startAgainAsk', {
@@ -41,7 +42,7 @@ const FinishOrStartCourseModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Elem
         attribute: translate('entities.course')
     });
 
-    const modalMsg = (selectedCourse.finished) ? startAgainCourseQuestion : finishCourseQuestion;
+    const modalMessage = (selectedCourse.finished) ? startAgainCourseQuestion : finishCourseQuestion;
 
     const confirmTextButton = (selectedCourse.finished)
         ? translate('forms.actions.start').toUpperCase()
@@ -54,18 +55,18 @@ const FinishOrStartCourseModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Elem
      * @return {void} This function does not return anything.
      */
     const handleConfirm = (): void => {
-        finishOrStartCourse(onClose);
+        executeAsyncAction({ onFinish: onClose });
     }
 
     return (
         <Modal isOpen={ isOpen }>
-            { (!isCourseLoading) ? (
+            { (!isLoading) ? (
                 <View style={ themeStyles.modalContainer }>
                     <Text
-                        style={{ ...themeStyles.modalText, marginBottom: 0 }}
+                        style={[ themeStyles.modalText, themeStyles.modalTextFlush ]}
                         testID="modal-text"
                     >
-                        { modalMsg }
+                        { modalMessage }
                     </Text>
 
                     <ModalActions
@@ -78,10 +79,12 @@ const FinishOrStartCourseModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Elem
                     />
                 </View>
             ) : (
-                <ActivityIndicator
-                    color={ colors.button }
-                    size={ fontSizes.xxl }
+                <UniActivityIndicator
                     testID="modal-loading"
+                    uniProps={ (theme) => ({
+                        color: theme.colors.button,
+                        size: theme.fontSizes.xxl
+                    }) }
                 />
             ) }
         </Modal>

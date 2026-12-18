@@ -15,14 +15,15 @@ import { ReportErrorOptions, UtilFunctions } from '../interfaces';
 const useEmail = () => {
     const emailMessages = messagesService.emailMessages;
 
-    const { state: { user } } = useAuth();
+    const { user } = useAuth();
     const { uploadImage } = useImage();
 
     /**
      * Sends an email to the administrator with the message provided by the user.
      *
      * @param {string} message The message to send in the email.
-     * @param {{ onFinish: () => void, onSuccess: () => void }} options The options to call when the email is sent.
+     * @param {UtilFunctions} utils Optional callbacks: `onSuccess` on success,
+     * `onError` on failure and `onFinish` when the process finishes.
      * @return {Promise<void>} This function does not return any value.
      */
     const sendFeedbackEmail = async (message: string, { onFinish, onSuccess }: UtilFunctions): Promise<void> => {
@@ -33,12 +34,12 @@ const useEmail = () => {
                 templateId: env.EMAILJS_FEEDBACK_TEMPLATE_ID!
             });
 
-            toasterAdapter.showToast(emailMessages.FEEDBACK_SUCCESS, { bottomOffset: 8 });
+            toasterAdapter.showToast(emailMessages.FEEDBACK_SUCCESS);
             onSuccess && onSuccess();
         }
         catch (error) {
             console.error(error);
-            toasterAdapter.showToast(emailMessages.FEEDBACK_FAILED, { bottomOffset: 8 });
+            toasterAdapter.showToast(emailMessages.FEEDBACK_FAILED);
         }
         finally {
             onFinish && onFinish();
@@ -49,7 +50,8 @@ const useEmail = () => {
      * Sends an email with the error message and image to the administrator.
      *
      * @param {ReportErrorOptions} options The options to send the email.
-     * @param {Function} [onSuccess] A callback function that will be called if the email is sent successfully.
+     * @param {UtilFunctions} utils Optional callbacks: `onSuccess` on success,
+     * `onError` on failure and `onFinish` when the process finishes.
      * @return {Promise<void>} The promise that will be resolved when the email is sent, or rejected if there is an error.
      */
     const sendReportErrorEmail = async ({ message, image }: ReportErrorOptions, { onFinish, onSuccess }: UtilFunctions): Promise<void> => {
@@ -64,16 +66,16 @@ const useEmail = () => {
                 imageUrl
             });
 
-            toasterAdapter.showToast(emailMessages.REPORT_ERROR_SUCCESS, { bottomOffset: 8 });
+            toasterAdapter.showToast(emailMessages.REPORT_ERROR_SUCCESS);
             onSuccess && onSuccess();
         }
         catch (error) {
             if (error instanceof EmailError) {
-                toasterAdapter.showToast(emailMessages.REPORT_ERROR_FAILED, { bottomOffset: 8 });
+                toasterAdapter.showToast(emailMessages.REPORT_ERROR_FAILED);
                 return;
             }
 
-            toasterAdapter.showError(error, { bottomOffset: 8 });
+            toasterAdapter.showError(error);
         }
         finally {
             onFinish && onFinish();

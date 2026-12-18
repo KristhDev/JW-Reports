@@ -1,6 +1,6 @@
-import React from 'react';
+import { ReactNode } from 'react'
 import { Linking, Text, View } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
+
 
 /* Screens */
 import { Modal } from '@ui/screens';
@@ -13,23 +13,21 @@ import { useStatus } from '../../hooks';
 import { useTranslation } from '@ui/hooks';
 
 /* Styles */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
 
 /**
  * This modal is responsible for displaying the success and error
  * states of the app.
  *
- * @return {JSX.Element} return jsx element to render status modal
+ * @return {ReactNode} return jsx element to render status modal
  */
-const StatusModal = (): JSX.Element => {
-    const { styles: themeStyles } = useStyles(themeStylesheet);
-
-    const { state: { msg }, clearStatus } = useStatus();
+const StatusModal = (): ReactNode => {
+    const { message, clearStatus } = useStatus();
     const { translate } = useTranslation();
 
     const configMsg = translate('messages.permissions.request');
 
-    const btnText = (msg === configMsg)
+    const btnText = (message === configMsg)
         ? translate('forms.actions.settings').toUpperCase()
         : translate('forms.actions.ok').toUpperCase();
 
@@ -40,17 +38,17 @@ const StatusModal = (): JSX.Element => {
      */
     const handleClose = (): void => {
         clearStatus();
-        if (msg === configMsg) Linking.openSettings();
+        if (message === configMsg) Linking.openSettings();
     }
 
     return (
-        <Modal isOpen={ !!msg }>
-            <View style={{ ...themeStyles.modalContainer, minHeight: 120 }}>
+        <Modal isOpen={ !!message }>
+            <View style={[ themeStyles.modalContainer, { minHeight: 120 } ]}>
 
                 {/* Modal text */}
                 <View>
-                    <Text style={{ ...themeStyles.modalText, marginBottom: 0 }}>
-                        { msg }
+                    <Text style={[ themeStyles.modalText, { marginBottom: 0 } ]}>
+                        { message }
                     </Text>
                 </View>
 
@@ -60,7 +58,7 @@ const StatusModal = (): JSX.Element => {
                     confirmTextButton={ btnText }
                     onCancel={ clearStatus }
                     onConfirm={ handleClose }
-                    showCancelButton={ (msg === configMsg) }
+                    showCancelButton={ (message === configMsg) }
                     showConfirmButton
                 />
             </View>

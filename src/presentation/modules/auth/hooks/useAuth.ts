@@ -1,19 +1,8 @@
 /* Config */
 import { authService, notificationsService, messagesService, toasterAdapter } from '@config/di';
 
-/* Features */
-import { useAppDispatch, useAppSelector } from '@application/store';
-import {
-    clearAuth as clearAuthAction,
-    setIsAuthLoading as setIsAuthLoadingAction,
-    setUser as setUserAction,
-    updateUser as updateUserAction,
-} from '@application/features/auth';
-
-import { clearCourses as clearCoursesAction } from '@application/features/courses';
-import { clearLessons as clearLessonsAction } from '@application/features/lessons';
-import { clearPreaching as clearPreachingAction } from '@application/features/preaching';
-import { clearRevisits as clearRevisitsAction } from '@application/features/revisits';
+/* Stores */
+import { useStore } from '@application/stores';
 
 /* DTOs */
 import { SignUpDto, UpdateEmailDto, UpdatePasswordDto, UpdateProfileDto } from '@domain/dtos';
@@ -35,21 +24,28 @@ const useAuth = () => {
     const authMessages = messagesService.authMessages;
     const networkMessages = messagesService.networkMessages;
 
-    const dispatch = useAppDispatch();
-
     const { hasWifiConnection, wifi } = useNetwork();
     const { translate } = useTranslation();
 
-    const state = useAppSelector(store => store.auth);
+    const user = useStore((state) => state.user);
+    const token = useStore((state) => state.token);
+    const isAuthLoading = useStore((state) => state.isAuthLoading);
+    const isAuthenticated = useStore((state) => state.isAuthenticated);
 
-    const clearAuth = () => dispatch(clearAuthAction());
-    const setUser = (token: string, user: UserEntity) => dispatch(setUserAction({ token, user }));
-    const setIsAuthLoading = (isLoading: boolean) => dispatch(setIsAuthLoadingAction({ isLoading }));
-    const updateUser = (user: UserEntity) => dispatch(updateUserAction({ user }));
-    const clearCourses = () => dispatch(clearCoursesAction());
-    const clearLessons = () => dispatch(clearLessonsAction());
-    const clearPreaching = () => dispatch(clearPreachingAction());
-    const clearRevisits = () => dispatch(clearRevisitsAction());
+    const clearAuth = useStore((state) => state.clearAuth);
+    const setIsAuthLoading = useStore((state) => state.setIsAuthLoading);
+    const updateUser = useStore((state) => state.updateUser);
+    const clearCourses = useStore((state) => state.clearCourses);
+    const clearLessons = useStore((state) => state.clearLessons);
+    const clearPreaching = useStore((state) => state.clearPreaching);
+    const clearRevisits = useStore((state) => state.clearRevisits);
+
+    const setToken = useStore((state) => state.setToken);
+    const setUserAction = useStore((state) => state.setUser);
+    const setUser = (token: string, user: UserEntity) => {
+        setToken(token);
+        setUserAction(user);
+    };
 
     /**
      * Function to handle authentication failure by clearing courses, lessons, preaching, revisits,
@@ -72,11 +68,10 @@ const useAuth = () => {
      * @param {(() => void) | undefined} onError Optional callback to call when user is not authenticated.
      * @return {boolean} The user authentication state.
      */
-    const isAuthenticated = (onError?: () => void): boolean => {
-        const value = state.isAuthenticated;
-        if (!value) toasterAdapter.showUnauthenticatedError(onError);
+    const checkIsAuthenticated = (onError?: () => void): boolean => {
+        if (!isAuthenticated) toasterAdapter.showUnauthenticatedError(onError);
 
-        return value;
+        return isAuthenticated;
     }
 
     /**
@@ -87,7 +82,7 @@ const useAuth = () => {
     const refreshAuth = async (): Promise<void> => {
         setIsAuthLoading(true);
 
-        if (state.token.trim().length === 0) {
+        if (token.trim().length === 0) {
             setIsAuthLoading(false);
             return;
         }
@@ -99,8 +94,8 @@ const useAuth = () => {
         }
 
         try {
-            const { token, user } = await authService.refreshSession(state.token);
-            setUser(token, user);
+            const { token: newToken, user } = await authService.refreshSession(token);
+            setUser(newToken, user);
         }
         catch (error) {
             handleClearStore();
@@ -155,12 +150,12 @@ const useAuth = () => {
 
     /**
      * Signs out the user if they are authenticated and connected to WiFi. If not connected to WiFi,
-     * the user is still signed out. Clears the redux store of all user data.
+     * the user is still signed out. Clears the store of all user data.
      *
      * @return {Promise<void>} This function does not return anything.
      */
     const signOut = async (): Promise<void> => {
-        if (!state.isAuthenticated) return;
+        if (!isAuthenticated) return;
 
         try {
             if (wifi.hasConnection) await authService.signOut();
@@ -220,14 +215,14 @@ const useAuth = () => {
         if (!wifiConnectionAvailable) return;
 
         try {
-            const updateEmailDto = UpdateEmailDto.create(email, state.user.email);
+            const updateEmailDto = UpdateEmailDto.create(email, user.email);
             await authService.updateEmail(updateEmailDto);
 
-            const message = translate('messages.auth.updateEmail', { oldEmail: state.user.email, newEmail: email });
-            toasterAdapter.showToast(message, { bottomOffset: 8 });
+            const message = translate('messages.auth.updateEmail', { oldEmail: user.email, newEmail: email });
+            toasterAdapter.showToast(message);
         }
         catch (error) {
-            toasterAdapter.showError(error, { bottomOffset: 8 });
+            toasterAdapter.showError(error);
         }
     }
 
@@ -245,10 +240,10 @@ const useAuth = () => {
             const updatePasswordDto = UpdatePasswordDto.create(password);
             await authService.updatePassword(updatePasswordDto);
 
-            toasterAdapter.showToast(authMessages.PASSWORD_UPDATED, { bottomOffset: 8 });
+            toasterAdapter.showToast(authMessages.PASSWORD_UPDATED);
         }
         catch (error) {
-            toasterAdapter.showError(error, { bottomOffset: 8 });
+            toasterAdapter.showError(error);
         }
     }
 
@@ -262,30 +257,34 @@ const useAuth = () => {
         const wifiConnectionAvailable = hasWifiConnection();
         if (!wifiConnectionAvailable) return;
 
-        const isAuth = isAuthenticated();
+        const isAuth = checkIsAuthenticated();
         if (!isAuth) return;
 
         try {
             const updateDto = UpdateProfileDto.create(values);
-            const user = await authService.updateProfile(updateDto);
+            const updatedUser = await authService.updateProfile(updateDto);
 
-            updateUser({ ...state.user, ...user });
-            toasterAdapter.showToast(authMessages.PROFILE_UPDATED, { bottomOffset: 8 });
+            updateUser({ ...user, ...updatedUser });
+            toasterAdapter.showToast(authMessages.PROFILE_UPDATED);
         }
         catch (error) {
-            toasterAdapter.showError(error, { bottomOffset: 8 });
+            toasterAdapter.showError(error);
         }
     }
 
     return {
-        state,
+        // State
+        user,
+        token,
+        isAuthLoading,
+        isAuthenticated,
 
         // Actions
         clearAuth,
 
         // Functions
         refreshAuth,
-        isAuthenticated,
+        checkIsAuthenticated,
         resetPassword,
         signIn,
         signOut,

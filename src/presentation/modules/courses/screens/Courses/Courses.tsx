@@ -1,6 +1,8 @@
-import { useStyles } from 'react-native-unistyles';
+import type { ReactNode } from 'react';
+
+import { withUnistyles } from 'react-native-unistyles';
 import { useRouter } from 'expo-router';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* Components */
 import { CoursesList } from '../../components';
@@ -10,18 +12,20 @@ import { Fab } from '@ui/components';
 import { useCourses } from '../../hooks';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+
+const UniFab = withUnistyles(Fab);
+const UniIonicons = withUnistyles(Ionicons);
 
 /**
  * This screen is responsible for grouping the components to show
  * a list of courses according to a filter.
  *
  * @param {CoursesProps} { route: RouteProp } - This is a params of TopTabNavigation
- * @return {JSX.Element} rendered component to show list of courses
+ * @return {ReactNode} rendered component to show list of courses
  */
-const Courses = (): JSX.Element => {
+const Courses = (): ReactNode => {
     const router = useRouter();
-    const { styles: themeStyles, theme: { colors, fontSizes } } = useStyles(themeStylesheet);
 
     const { clearSelectedCourse } = useCourses();
 
@@ -40,18 +44,22 @@ const Courses = (): JSX.Element => {
         <>
             <CoursesList />
 
-            <Fab
-                color={ colors.button }
+            <UniFab
                 icon={
-                    <Ionicons
-                        color={ colors.contentHeader }
+                    <UniIonicons
                         name="add-circle-outline"
-                        size={ fontSizes.xl }
+                        uniProps={ (theme) => ({
+                            color: theme.colors.contentHeader,
+                            size: theme.fontSizes.xl
+                        }) }
                     />
                 }
                 onPress={ handleNavigate }
                 style={ themeStyles.fabBottomRight }
-                touchColor="rgba(0, 0, 0, 0.15)"
+                uniProps={ (theme) => ({
+                    color: theme.colors.button,
+                    touchColor: 'rgba(0, 0, 0, 0.15)'
+                }) }
             />
         </>
     );

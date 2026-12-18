@@ -1,6 +1,7 @@
+import type { ReactNode } from 'react';
+
 import { ScrollView, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useStyles } from 'react-native-unistyles';
 
 /* DI */
 import { timeAdapter } from '@config/di';
@@ -14,20 +15,19 @@ import { useLessons } from '../../hooks';
 import { useTranslation } from '@ui/hooks';
 
 /* Styles */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
 
 /**
  * This screen is responsible for grouping the components to
  * show the detail of a lesson.
  *
- * @return {JSX.Element} rendered component to show detail of a lesson
+ * @return {ReactNode} rendered component to show detail of a lesson
  */
-const LessonDetail = (): JSX.Element => {
+const LessonDetail = (): ReactNode => {
     const router = useRouter();
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
 
-    const { state: { selectedCourse } } = useCourses();
-    const { state: { selectedLesson } } = useLessons();
+    const { selectedCourse } = useCourses();
+    const { selectedLesson } = useLessons();
     const { translate } = useTranslation();
 
     const title = translate('screens.lessons.titles.courseLessonWith', {
@@ -60,9 +60,9 @@ const LessonDetail = (): JSX.Element => {
 
             {/* Title of detail */}
             <Title
-                containerStyle={{ ...themeStyles.titleContainer, marginBottom: margins.xs }}
+                containerStyle={[ themeStyles.titleContainer, themeStyles.titleContainerCompact ]}
                 text={ title }
-                textStyle={{ color: colors.darkSkyBlue, fontSize: fontSizes.md }}
+                textStyle={ themeStyles.detailScreenTitle }
             />
 
             {/* Text publication */}
@@ -75,7 +75,7 @@ const LessonDetail = (): JSX.Element => {
             {/* Lesson status */}
             <View style={ themeStyles.detailSection }>
                 <Text
-                    style={{ ...themeStyles.detailSubTitle, marginBottom: 0 }}
+                    style={[ themeStyles.detailSubTitle, themeStyles.detailSubTitleFlush ]}
                     testID="lesson-detail-status-text"
                 >
                     { lessonStatusText }
