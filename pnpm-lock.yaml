@@ -36,7 +36,7 @@ importers:
         specifier: 14.0.0
         version: 14.0.0(expo-font@58.0.12)(expo@58.1.2)(react-native@0.88.2(@babel/core@7.29.17(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
       '@shopify/flash-list':
-        specifier: ~2.3.3
+        specifier: 2.3.3
         version: 2.3.3(@babel/runtime@7.29.17)(react-native@0.88.2(@babel/core@7.29.17(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
       '@supabase/supabase-js':
         specifier: 2.120.1
@@ -57,7 +57,7 @@ importers:
         specifier: 58.0.6
         version: 58.0.6(expo@58.1.2)(react-native@0.88.2(@babel/core@7.29.17(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
       expo-build-properties:
-        specifier: ~58.0.12
+        specifier: 58.0.12
         version: 58.0.12(expo@58.1.2)
       expo-constants:
         specifier: 58.0.16
@@ -111,7 +111,7 @@ importers:
         specifier: 27.2.13
         version: 27.2.13(typescript@6.0.3)
       immer:
-        specifier: ^11.2.14
+        specifier: 11.2.14
         version: 11.2.14
       onesignal-expo-plugin:
         specifier: ^2.9.0
@@ -208,7 +208,7 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
       reactotron-react-native:
-        specifier: ^5.3.1
+        specifier: 5.3.1
         version: 5.3.1(react-native@0.88.2(@babel/core@7.29.17(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))
       reactotron-react-native-mmkv:
         specifier: 0.2.9
