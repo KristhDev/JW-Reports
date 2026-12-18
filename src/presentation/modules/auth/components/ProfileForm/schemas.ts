@@ -1,4 +1,4 @@
-import { object, string } from 'yup';
+import { z } from 'zod';
 
 /* Config */
 import { messagesService, publisherService } from '@config/di';
@@ -6,20 +6,27 @@ import { messagesService, publisherService } from '@config/di';
 /* Validation schema for profile values */
 export const generateProfileFormSchema = () => {
     const authMessages = messagesService.authMessages;
-    const precursorMessages = messagesService.precursorMessages;
-    const PRECURSORS_OPTIONS = publisherService.PRECURSORS_OPTIONS;
+    const pionerMessages = messagesService.pionerMessages;
+    const PIONERS_OPTIONS = publisherService.PIONERS_OPTIONS;
 
-    return object().shape({
-        name: string()
-            .min(2, authMessages.NAME_MIN_LENGTH)
-            .required(authMessages.NAME_EMPTY),
+    return z.object({
+        name: z.string({ error: authMessages.NAME_EMPTY })
+            .min(1, authMessages.NAME_EMPTY)
+            .min(2, authMessages.NAME_MIN_LENGTH),
 
-        surname: string()
-            .min(2, authMessages.SURNAME_MIN_LENGTH)
-            .required(authMessages.SURNAME_EMPTY),
+        surname: z.string({ error: authMessages.SURNAME_EMPTY })
+            .min(1, authMessages.SURNAME_EMPTY)
+            .min(2, authMessages.SURNAME_MIN_LENGTH),
 
-        precursor: string()
-            .oneOf(PRECURSORS_OPTIONS.map(op => op.value), precursorMessages.PRECURSOR_INVALID)
-            .required(precursorMessages.PRECURSOR_EMPTY),
+        pioner: z.string({ error: pionerMessages.PIONER_EMPTY })
+            .min(1, pionerMessages.PIONER_EMPTY)
+            .refine(
+                value => PIONERS_OPTIONS.some(option => option.value === value),
+                pionerMessages.PIONER_INVALID
+            ),
+
+        hoursRequirement: z.any(),
+
+        hoursLDC: z.any(),
     });
 }

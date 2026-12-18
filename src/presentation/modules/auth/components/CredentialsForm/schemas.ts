@@ -1,4 +1,4 @@
-import { object, ref, string } from 'yup';
+import { z } from 'zod';
 
 import { messagesService } from '@config/di';
 
@@ -6,11 +6,11 @@ import { messagesService } from '@config/di';
 export const generateEmailFormSchema = (email: string) => {
     const authMessages = messagesService.authMessages;
 
-    return object().shape({
-        email: string()
+    return z.object({
+        email: z.string({ error: authMessages.EMAIL_EMPTY })
+            .min(1, authMessages.EMAIL_EMPTY)
             .email(authMessages.EMAIL_INVALID)
-            .notOneOf([ email ], authMessages.EMAIL_UPDATE_UNCHANGED)
-            .required(authMessages.EMAIL_EMPTY)
+            .refine(value => value !== email, authMessages.EMAIL_UPDATE_UNCHANGED)
     });
 }
 
@@ -18,13 +18,20 @@ export const generateEmailFormSchema = (email: string) => {
 export const generatePasswordFormSchema = () => {
     const authMessages = messagesService.authMessages;
 
-    return object().shape({
-        password: string()
-            .min(6, authMessages.PASSWORD_MIN_LENGTH)
-            .required(authMessages.PASSWORD_EMPTY),
+    return z.object({
+        password: z.string({ error: authMessages.PASSWORD_EMPTY })
+            .min(1, authMessages.PASSWORD_EMPTY)
+            .min(6, authMessages.PASSWORD_MIN_LENGTH),
 
-        confirmPassword: string()
-            .oneOf([ ref('password'), undefined ], authMessages.PASSWORD_NOT_MATCH)
-            .required(authMessages.CONFIRM_PASSWORD_EMPTY),
+        confirmPassword: z.string({ error: authMessages.CONFIRM_PASSWORD_EMPTY })
+            .min(1, authMessages.CONFIRM_PASSWORD_EMPTY),
+    }).superRefine((values, ctx) => {
+        if (values.confirmPassword !== values.password) {
+            ctx.addIssue({
+                code: 'custom',
+                message: authMessages.PASSWORD_NOT_MATCH,
+                path: [ 'confirmPassword' ]
+            });
+        }
     });
 }

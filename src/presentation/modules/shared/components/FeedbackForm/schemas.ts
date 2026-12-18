@@ -1,4 +1,4 @@
-import { object, string } from 'yup';
+import { z } from 'zod';
 
 /* Config */
 import { messagesService } from '@config/di';
@@ -7,8 +7,8 @@ import { messagesService } from '@config/di';
 export const generateFeedbackFormSchema = () => {
     const emailMessages = messagesService.emailMessages;
 
-    return object().shape({
-        message: string()
-        .min(10, emailMessages.MESSAGE_MIN_LENGTH)
+    return z.object({
+        message: z.string({ error: emailMessages.MESSAGE_MIN_LENGTH })
+            .min(10, emailMessages.MESSAGE_MIN_LENGTH)
     });
 }

@@ -1,9 +1,10 @@
-import React, { useEffect } from 'react';
+import { ReactNode, useEffect } from 'react'
 import { ActivityIndicator, View } from 'react-native';
-import { useFormik } from 'formik';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { FieldErrors } from 'react-hook-form';
 import { useRouter } from 'expo-router';
-import { useStyles } from 'react-native-unistyles';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* Config */
 import { placeholdersService, toasterAdapter } from '@config/di';
@@ -15,35 +16,42 @@ import { Button, FormField } from '@ui/components';
 /* Hooks */
 import { useCourses } from '../../hooks';
 import { useVoiceRecorder } from '@shared/hooks';
-import { useTranslation, useUI } from '@ui/hooks';
+import { useAppForm, useAsyncAction, useTranslation, useUI } from '@ui/hooks';
+
+/* Interfaces */
+import { CourseFormValues } from '../../interfaces';
+import { UtilFunctions } from '@shared/interfaces';
 
 /* Schemas */
 import { generateCourseFormSchema } from './schemas';
 
-/* Interfaces */
-import { CourseFormValues } from '../../interfaces';
+/* Utils */
+import { flattenFormErrors } from '@utils';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
+
+const UniActivityIndicator = withUnistyles(ActivityIndicator);
+const UniIonicons = withUnistyles(Ionicons);
 
 /**
  * This component is responsible for rendering the fields to create
  * or edit a course.
  *
- * @return {JSX.Element} The course form component.
+ * @return {ReactNode} The course form component.
  */
-export const CourseForm = (): JSX.Element => {
+export const CourseForm = (): ReactNode => {
     const coursesPlaceholders = placeholdersService.coursesPlaceholders;
 
     const router = useRouter();
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
 
-    const { state: { isCourseLoading, selectedCourse }, saveCourse, updateCourse } = useCourses();
+    const { selectedCourse, saveCourse, updateCourse } = useCourses();
     const { hasRecord, isRecording, record, recordFormField } = useVoiceRecorder();
     const { translate } = useTranslation();
-    const { state: { activeFormField }, hasActiveFormField } = useUI();
+    const { activeFormField, hasActiveFormField } = useUI();
 
-    const buttonText = (selectedCourse.id === '') 
+    const buttonText = (selectedCourse.id === '')
         ? translate('forms.actions.save')
         : translate('forms.actions.update');
 
@@ -51,60 +59,75 @@ export const CourseForm = (): JSX.Element => {
      * If the selectedCourse.id is an empty string, then save the formValues, otherwise update the
      * formValues.
      *
-     * @param {CourseFormValues} formValues - CourseFormValues
+     * @param {CourseFormValues} values - CourseFormValues
      * @return {void} This function does not return any value.
      */
-    const handleSaveOrUpdate = (formValues: CourseFormValues): void => {
-        if (selectedCourse.id === '') saveCourse(formValues, { onSuccess: router.back });
-        else updateCourse(formValues, { onSuccess: router.back });
+    const handleSaveOrUpdate = async (values: CourseFormValues): Promise<void> => {
+        const utils: UtilFunctions = { onSuccess: router.back }
+
+        const action = (selectedCourse.id === '')
+            ? saveCourse({ values, utils })
+            : updateCourse({ values, utils });
+
+        await Promise.resolve(action)
     }
 
-    const { errors, handleChange, handleSubmit, isValid, setFieldValue, values } = useFormik({
-        initialValues: {
+    const { isLoading, executeAsyncAction } = useAsyncAction(handleSaveOrUpdate);
+
+    const { handleChange, handleSubmit, setFieldValue, values } = useAppForm<CourseFormValues>({
+        defaultValues: {
             personName: selectedCourse.personName,
             personAbout: selectedCourse.personAbout,
             personAddress: selectedCourse.personAddress,
             publication: selectedCourse.publication
         },
-        onSubmit: handleSaveOrUpdate,
-        validateOnMount: true,
-        validationSchema: generateCourseFormSchema()
+        resolver: zodResolver(generateCourseFormSchema())
     });
 
     /**
-     * Handles the press event by submitting the form if it is valid,
-     * otherwise sets the form errors.
+     * Handles the invalid form submission by showing the first form error.
+     *
+     * @param {FieldErrors<CourseFormValues>} errors - The errors of the form.
+     * @return {void} This function does not return anything.
+     */
+    const handleInvalid = (errors: FieldErrors<CourseFormValues>): void => {
+        toasterAdapter.showFormError(flattenFormErrors(errors));
+    }
+
+    /**
+     * Handles the press event by submitting the form.
      *
      * @return {void} This function does not return anything.
      */
     const handlePress = (): void => {
-        if (isValid) handleSubmit();
-        else toasterAdapter.showFormError(errors);
+        handleSubmit(executeAsyncAction, handleInvalid)();
     }
 
     useEffect(() => {
         if (!hasRecord || !hasActiveFormField) return;
-        setFieldValue(activeFormField, record, true);
+        setFieldValue(activeFormField as keyof CourseFormValues, record);
     }, [ activeFormField, hasActiveFormField, hasRecord, record, setFieldValue ]);
 
     return (
-        <View style={{ ...themeStyles.formContainer, paddingBottom: margins.xl }}>
+        <View style={[ themeStyles.formContainer, styles.containerSpacing ]}>
 
             {/* Person name field */}
             <FormField
                 label={ translate('forms.labels.student') }
                 leftIcon={
-                    <Ionicons
-                        color={ colors.icon }
+                    <UniIonicons
                         name="person-outline"
-                        size={ fontSizes.icon }
+                        uniProps={ (theme) => ({
+                            color: theme.colors.icon,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 }
                 onChangeText={ handleChange('personName') }
                 placeholder={ coursesPlaceholders.PERSON_NAME }
                 rightIcon={
-                    <MicrophoneBtn 
-                        disabled={ isCourseLoading || isRecording }
+                    <MicrophoneBtn
+                        disabled={ isLoading || isRecording }
                         isRecording={ isRecording && activeFormField === 'personName' }
                         onPress={ () => recordFormField('personName') }
                     />
@@ -114,16 +137,16 @@ export const CourseForm = (): JSX.Element => {
 
             {/* Person about field */}
             <FormField
-                controlStyle={{ alignItems: 'flex-end', paddingVertical: margins.xs + 2 }}
-                inputStyle={{ minHeight: margins.sm * 10  }}
+                controlStyle={ styles.multilineControl }
+                inputStyle={ styles.aboutInput }
                 label={ translate('forms.labels.studentInfo') }
                 multiline
                 numberOfLines={ 10 }
                 onChangeText={ handleChange('personAbout') }
                 placeholder={ coursesPlaceholders.PERSON_ABOUT }
                 rightIcon={
-                    <MicrophoneBtn 
-                        disabled={ isCourseLoading || isRecording }
+                    <MicrophoneBtn
+                        disabled={ isLoading || isRecording }
                         isRecording={ isRecording && activeFormField === 'personAbout' }
                         onPress={ () => recordFormField('personAbout') }
                     />
@@ -133,16 +156,16 @@ export const CourseForm = (): JSX.Element => {
 
             {/* Person address field */}
             <FormField
-                controlStyle={{ alignItems: 'flex-end', paddingVertical: margins.xs + 2 }}
-                inputStyle={{ minHeight: margins.sm * 5  }}
+                controlStyle={ styles.multilineControl }
+                inputStyle={ styles.addressInput }
                 label={ translate('forms.labels.address') }
                 multiline
                 numberOfLines={ 4 }
                 onChangeText={ handleChange('personAddress') }
                 placeholder={ coursesPlaceholders.PERSON_ADDRESS }
                 rightIcon={
-                    <MicrophoneBtn 
-                        disabled={ isCourseLoading || isRecording }
+                    <MicrophoneBtn
+                        disabled={ isLoading || isRecording }
                         isRecording={ isRecording && activeFormField === 'personAddress' }
                         onPress={ () => recordFormField('personAddress') }
                     />
@@ -153,19 +176,21 @@ export const CourseForm = (): JSX.Element => {
             {/* Publication field */}
             <FormField
                 leftIcon={
-                    <Ionicons
-                        color={ colors.icon }
+                    <UniIonicons
                         name="book-outline"
-                        size={ fontSizes.icon }
+                        uniProps={ (theme) => ({
+                            color: theme.colors.icon,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 }
                 label={ translate('forms.labels.studyPublication') }
                 onChangeText={ handleChange('publication') }
                 placeholder={ coursesPlaceholders.PUBLICATION }
-                style={{ marginBottom: margins.xl }}
+                style={ themeStyles.formSpacing }
                 rightIcon={
-                    <MicrophoneBtn 
-                        disabled={ isCourseLoading || isRecording }
+                    <MicrophoneBtn
+                        disabled={ isLoading || isRecording }
                         isRecording={ isRecording && activeFormField === 'publication' }
                         onPress={ () => recordFormField('publication') }
                     />
@@ -175,11 +200,13 @@ export const CourseForm = (): JSX.Element => {
 
             {/* Submit button */}
             <Button
-                disabled={ isCourseLoading }
-                icon={ (isCourseLoading) && (
-                    <ActivityIndicator
-                        color={ colors.contentHeader }
-                        size={ fontSizes.icon }
+                disabled={ isLoading }
+                icon={ (isLoading) && (
+                    <UniActivityIndicator
+                        uniProps={ (theme) => ({
+                            color: theme.colors.contentHeader,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 ) }
                 onPress={ handlePress }

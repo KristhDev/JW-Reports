@@ -1,9 +1,10 @@
-import React, { useEffect } from 'react';
+import { ReactNode, useEffect } from 'react'
 import { ActivityIndicator, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useStyles } from 'react-native-unistyles';
-import { useFormik } from 'formik';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { FieldErrors } from 'react-hook-form';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* DI */
 import { timeAdapter, placeholdersService, toasterAdapter } from '@config/di';
@@ -15,7 +16,7 @@ import { Button, DatetimeField, FormCalendar, FormField } from '@ui/components';
 /* Hooks */
 import { useLessons } from '@lessons/hooks';
 import { useVoiceRecorder } from '@shared/hooks';
-import { useTranslation, useUI } from '@ui/hooks';
+import { useAppForm, useAsyncAction, useTranslation, useUI } from '@ui/hooks';
 
 /* Schemas */
 import { generateLessonFormSchema } from './schemas';
@@ -23,81 +24,97 @@ import { generateLessonFormSchema } from './schemas';
 /* Interfaces */
 import { LessonFormValues } from '../../interfaces';
 
+/* Utils */
+import { flattenFormErrors } from '@utils';
+
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
+
+const UniActivityIndicator = withUnistyles(ActivityIndicator);
+const UniIonicons = withUnistyles(Ionicons);
 
 /**
  * This component is responsible for rendering the fields to create
  * or edit a lesson.
  *
- * @returns {JSX.Element} The lesson form component.
+ * @returns {ReactNode} The lesson form component.
  */
-export const LessonForm = (): JSX.Element => {
+export const LessonForm = (): ReactNode => {
     const lessonPlaceholders = placeholdersService.lessonsPlaceholders;
 
     const router = useRouter();
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
 
-    const { state: { isLessonLoading, selectedLesson }, saveLesson, updateLesson } = useLessons();
+    const { selectedLesson, saveLesson, updateLesson } = useLessons();
     const { hasRecord, isRecording, record, recordFormField } = useVoiceRecorder();
     const { translate } = useTranslation();
-    const { state: { activeFormField, userInterface }, hasActiveFormField, setActiveFormField } = useUI();
+    const { activeFormField, userInterface, hasActiveFormField, setActiveFormField } = useUI();
 
-    const buttonText = (selectedLesson.id === '') 
-        ? translate('forms.actions.save') 
+    const buttonText = (selectedLesson.id === '')
+        ? translate('forms.actions.save')
         : translate('forms.actions.update');
 
     /**
      * If the selectedLesson.id is an empty string, then saveLesson, otherwise updateLesson.
      *
      * @param {LessonFormValues} formValues - LessonFormValues
-     * @param {() => void} resetForm - Function to reset the form
      * @return {void} This function does not return any value.
      */
-    const handleSaveOrUpdate = (formValues: LessonFormValues, resetForm: () => void): void => {
+    const handleSaveOrUpdate = async (values: LessonFormValues): Promise<void> => {
         const handleSuccess = (): void => {
-            resetForm();
+            reset();
             router.back();
         }
 
-        if (selectedLesson.id === '') saveLesson(formValues, { onSuccess: handleSuccess });
-        else updateLesson(formValues, { onSuccess: router.back });
+        const action = (selectedLesson.id === '')
+            ? saveLesson({ values, utils: { onSuccess: handleSuccess } })
+            : updateLesson({ values, utils: { onSuccess: router.back } });
+
+        await Promise.resolve(action)
     }
 
-    const { errors, handleChange, handleSubmit, setFieldValue, isValid, values } = useFormik({
-        initialValues: {
+    const { isLoading, executeAsyncAction } = useAsyncAction(handleSaveOrUpdate);
+
+    const { handleChange, handleSubmit, reset, setFieldValue, values } = useAppForm<LessonFormValues>({
+        defaultValues: {
             description: selectedLesson.description,
             nextLesson: new Date(selectedLesson.nextLesson)
         },
-        onSubmit: (values, { resetForm }) => handleSaveOrUpdate(values, resetForm),
-        validateOnMount: true,
-        validationSchema: generateLessonFormSchema()
+        resolver: zodResolver(generateLessonFormSchema())
     });
 
     /**
-     * Handles the press event of the save button by submitting the form
-     * if it is valid or showing the errors if it is not.
+     * Handles the invalid form submission by showing the first form error.
+     *
+     * @param {FieldErrors<LessonFormValues>} errors - The errors of the form.
+     * @return {void} This function does not return anything.
+     */
+    const handleInvalid = (errors: FieldErrors<LessonFormValues>): void => {
+        toasterAdapter.showFormError(flattenFormErrors(errors));
+    }
+
+    /**
+     * Handles the press event of the save button by submitting the form.
      *
      * @return {void} This function does not return anything.
      */
     const handlePress = (): void => {
-        if (isValid) handleSubmit();
-        else toasterAdapter.showFormError(errors);
+        handleSubmit(executeAsyncAction, handleInvalid)();
     }
 
     useEffect(() => {
         if (!hasRecord || !hasActiveFormField) return;
-        setFieldValue(activeFormField, record, true);
+        setFieldValue(activeFormField as keyof LessonFormValues, record);
     }, [ activeFormField, hasActiveFormField, hasRecord, record, setFieldValue ]);
 
     return (
-        <View style={{ ...themeStyles.formContainer, paddingBottom: margins.xl }}>
+        <View style={[ themeStyles.formContainer, styles.containerSpacing ]}>
 
             {/* Description field */}
             <FormField
-                controlStyle={{ alignItems: 'flex-end', paddingVertical: margins.xs + 2 }}
-                editable={ !isLessonLoading }
-                inputStyle={{ minHeight: margins.sm * 9  }}
+                controlStyle={ styles.multilineControl }
+                editable={ !isLoading }
+                inputStyle={ styles.descriptionInput }
                 label={ translate('forms.labels.lessons.description') }
                 multiline
                 numberOfLines={ 9 }
@@ -105,8 +122,8 @@ export const LessonForm = (): JSX.Element => {
                 onFocus={ () => setActiveFormField('description') }
                 placeholder={ lessonPlaceholders.DESCRIPTION }
                 rightIcon={
-                    <MicrophoneBtn 
-                        disabled={ isLessonLoading || isRecording }
+                    <MicrophoneBtn
+                        disabled={ isLoading || isRecording }
                         isRecording={ isRecording && activeFormField === 'description' }
                         onPress={ () => recordFormField('description') }
                     />
@@ -117,12 +134,14 @@ export const LessonForm = (): JSX.Element => {
             {/* Next lesson field */}
             { (userInterface.oldDatetimePicker) ? (
                 <DatetimeField
-                    disabled={ isLessonLoading }
+                    disabled={ isLoading }
                     icon={
-                        <Ionicons
-                            color={ colors.contentHeader }
+                        <UniIonicons
                             name="calendar-outline"
-                            size={ fontSizes.icon }
+                            uniProps={ (theme) => ({
+                                color: theme.colors.contentHeader,
+                                size: theme.fontSizes.icon
+                            }) }
                         />
                     }
                     inputDateFormat="DD/MM/YYYY"
@@ -130,35 +149,39 @@ export const LessonForm = (): JSX.Element => {
                     mode="date"
                     onChangeDate={ (date) => setFieldValue('nextLesson', timeAdapter.toDate(date)) }
                     placeholder={ lessonPlaceholders.SELECT_DAY }
-                    style={{ marginBottom: margins.xl }}
+                    style={ themeStyles.formSpacing }
                     value={ values.nextLesson.toISOString() }
                 />
             ) : (
                 <FormCalendar
-                    editable={ !isLessonLoading }
+                    editable={ !isLoading }
                     icon={
-                        <Ionicons
-                            color={ colors.contentHeader }
+                        <UniIonicons
                             name="calendar-outline"
-                            size={ fontSizes.icon }
+                            uniProps={ (theme) => ({
+                                color: theme.colors.contentHeader,
+                                size: theme.fontSizes.icon
+                            }) }
                         />
                     }
                     inputDateFormat="DD/MM/YYYY"
                     label={ translate('forms.labels.lessons.nextLesson') }
                     onChangeDate={ (date) => setFieldValue('nextLesson', timeAdapter.toDate(date)) }
-                    style={{ marginBottom: margins.xl }}
+                    style={ themeStyles.formSpacing }
                     value={ values.nextLesson.toISOString() }
                 />
             ) }
 
             {/* Submit button */}
             <Button
-                disabled={ isLessonLoading }
+                disabled={ isLoading }
                 icon={
-                    (isLessonLoading) && (
-                        <ActivityIndicator
-                            color={ colors.contentHeader }
-                            size={ fontSizes.icon }
+                    (isLoading) && (
+                        <UniActivityIndicator
+                            uniProps={ (theme) => ({
+                                color: theme.colors.contentHeader,
+                                size: theme.fontSizes.icon
+                            }) }
                         />
                     )
                 }

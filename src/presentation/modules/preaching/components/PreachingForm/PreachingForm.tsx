@@ -1,9 +1,10 @@
-import React from 'react';
+import { ReactNode } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useFormik } from 'formik';
-import { useStyles } from 'react-native-unistyles';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { FieldErrors } from 'react-hook-form';
+import { withUnistyles } from 'react-native-unistyles';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* Config */
 import { timeAdapter, placeholdersService, toasterAdapter } from '@config/di';
@@ -13,32 +14,38 @@ import { Button, DatetimeField, FormCalendar, FormTime } from '@ui/components';
 
 /* Hooks */
 import { usePreaching } from '../../hooks';
-import { useAsyncAction, useTranslation, useUI } from '@ui/hooks';
+import { useAppForm, useAsyncAction, useTranslation, useUI } from '@ui/hooks';
 
 /* Schemas */
 import { generatePreachingFormSchema } from './schemas';
 
 /* Interfaces */
-import { PreachingFormValues } from '../../interfaces';
+import { PreachingFormValues, SaveOrUpdatePreachingOptions } from '../../interfaces';
+
+/* Utils */
+import { flattenFormErrors } from '@utils';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
+
+const UniActivityIndicator = withUnistyles(ActivityIndicator);
+const UniIonicons = withUnistyles(Ionicons);
 
 /**
  * This component is responsible for rendering the fields to create
  * or edit a preaching.
  *
- * @returns {JSX.Element} The preaching form component.
+ * @returns {ReactNode} The preaching form component.
  */
-export const PreachingForm = (): JSX.Element => {
+export const PreachingForm = (): ReactNode => {
     const preachingPlaceholders = placeholdersService.preachingPlaceholders;
 
     const router = useRouter();
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
 
-    const { state: { seletedPreaching }, savePreaching, updatePreaching } = usePreaching();
+    const { selectedPreaching, savePreaching, updatePreaching } = usePreaching();
     const { translate } = useTranslation();
-    const { state: { userInterface } } = useUI();
+    const { userInterface } = useUI();
 
     /**
      * If the selected preaching has an id, then update the preaching, otherwise save the preaching.
@@ -46,54 +53,64 @@ export const PreachingForm = (): JSX.Element => {
      * @param {PreachingFormValues} formValues - PreachingFormValues
      * @return {void} This function does not return anything.
      */
-    const handleSaveOrUpdate = async (formValues: PreachingFormValues): Promise<void> => {
-        const action = (seletedPreaching.id === '') 
-            ? savePreaching(formValues, { onSuccess: router.back }) 
-            : updatePreaching(formValues, { onSuccess: router.back });
+    const handleSaveOrUpdate = async (values: PreachingFormValues): Promise<void> => {
+        const options: SaveOrUpdatePreachingOptions = { values, utils: { onSuccess: router.back } }
+
+        const action = (selectedPreaching.id === '')
+            ? savePreaching(options)
+            : updatePreaching(options);
 
         await Promise.resolve(action)
     }
 
-    const { isLoading: isPreachingLoading, excuteAsyncAction } = useAsyncAction(handleSaveOrUpdate);
+    const { isLoading: isPreachingLoading, executeAsyncAction } = useAsyncAction(handleSaveOrUpdate);
 
-    const buttonText = (seletedPreaching.id !== '') 
-        ? translate('forms.actions.update') 
+    const buttonText = (selectedPreaching.id !== '')
+        ? translate('forms.actions.update')
         : translate('forms.actions.save');
 
-    const { errors, handleSubmit, isValid, setFieldValue, values } = useFormik({
-        initialValues: {
-            day: new Date(seletedPreaching.day),
-            initHour: new Date(seletedPreaching.initHour),
-            finalHour: new Date(seletedPreaching.finalHour)
+    const { handleSubmit, setFieldValue, values } = useAppForm<PreachingFormValues>({
+        defaultValues: {
+            day: new Date(selectedPreaching.day),
+            initHour: new Date(selectedPreaching.initHour),
+            finalHour: new Date(selectedPreaching.finalHour)
         },
-        onSubmit: excuteAsyncAction,
-        validateOnMount: true,
-        validationSchema: generatePreachingFormSchema()
+        resolver: zodResolver(generatePreachingFormSchema())
     });
 
     /**
-     * Handles the press event of the save button by submitting the form
-     * if it is valid or showing the errors if it is not.
+     * Handles the invalid form submission by showing the first form error.
+     *
+     * @param {FieldErrors<PreachingFormValues>} errors - The errors of the form.
+     * @return {void} This function does not return anything.
+     */
+    const handleInvalid = (errors: FieldErrors<PreachingFormValues>): void => {
+        toasterAdapter.showFormError(flattenFormErrors(errors));
+    }
+
+    /**
+     * Handles the press event of the save button by submitting the form.
      *
      * @return {void} This function does not return anything.
      */
     const handlePress = (): void => {
-        if (isValid) handleSubmit();
-        else toasterAdapter.showFormError(errors)
+        handleSubmit(executeAsyncAction, handleInvalid)();
     }
 
     return (
-        <View style={{ ...themeStyles.formContainer, justifyContent: 'flex-start', paddingBottom: margins.xl }}>
+        <View style={[ themeStyles.formContainer, styles.container ]}>
 
             {/* Day field */}
             { userInterface.oldDatetimePicker ? (
                 <DatetimeField
                     disabled={ isPreachingLoading }
                     icon={
-                        <Ionicons
-                            color={ colors.contentHeader }
+                        <UniIonicons
                             name="calendar-outline"
-                            size={ fontSizes.icon }
+                            uniProps={ (theme) => ({
+                                color: theme.colors.contentHeader,
+                                size: theme.fontSizes.icon
+                            }) }
                         />
                     }
                     inputDateFormat="DD"
@@ -107,10 +124,12 @@ export const PreachingForm = (): JSX.Element => {
                 <FormCalendar
                     editable={ !isPreachingLoading }
                     icon={
-                        <Ionicons
-                            color={ colors.contentHeader }
+                        <UniIonicons
                             name="calendar-outline"
-                            size={ fontSizes.icon }
+                            uniProps={ (theme) => ({
+                                color: theme.colors.contentHeader,
+                                size: theme.fontSizes.icon
+                            }) }
                         />
                     }
                     inputDateFormat="DD"
@@ -125,10 +144,12 @@ export const PreachingForm = (): JSX.Element => {
                 <DatetimeField
                     disabled={ isPreachingLoading }
                     icon={
-                        <Ionicons
-                            color={ colors.contentHeader }
+                        <UniIonicons
                             name="time-outline"
-                            size={ fontSizes.icon }
+                            uniProps={ (theme) => ({
+                                color: theme.colors.contentHeader,
+                                size: theme.fontSizes.icon
+                            }) }
                         />
                     }
                     inputDateFormat="HH:mm"
@@ -142,10 +163,12 @@ export const PreachingForm = (): JSX.Element => {
                 <FormTime
                     editable={ !isPreachingLoading }
                     icon={
-                        <Ionicons
-                            color={ colors.contentHeader }
+                        <UniIonicons
                             name="time-outline"
-                            size={ fontSizes.icon }
+                            uniProps={ (theme) => ({
+                                color: theme.colors.contentHeader,
+                                size: theme.fontSizes.icon
+                            }) }
                         />
                     }
                     inputDateFormat="HH:mm"
@@ -160,10 +183,12 @@ export const PreachingForm = (): JSX.Element => {
                 <DatetimeField
                     disabled={ isPreachingLoading }
                     icon={
-                        <Ionicons
-                            color={ colors.contentHeader }
+                        <UniIonicons
                             name="time-outline"
-                            size={ fontSizes.icon }
+                            uniProps={ (theme) => ({
+                                color: theme.colors.contentHeader,
+                                size: theme.fontSizes.icon
+                            }) }
                         />
                     }
                     inputDateFormat="HH:mm"
@@ -171,23 +196,25 @@ export const PreachingForm = (): JSX.Element => {
                     mode="time"
                     onChangeDate={ (date) => setFieldValue('finalHour', timeAdapter.toDate(date)) }
                     placeholder={ preachingPlaceholders.HOUR }
-                    style={{ marginBottom: margins.xl }}
+                    style={ themeStyles.formSpacing }
                     value={ values.finalHour.toString() }
                 />
             ) : (
                 <FormTime
                     editable={ !isPreachingLoading }
                     icon={
-                        <Ionicons
-                            color={ colors.contentHeader }
+                        <UniIonicons
                             name="time-outline"
-                            size={ fontSizes.icon }
+                            uniProps={ (theme) => ({
+                                color: theme.colors.contentHeader,
+                                size: theme.fontSizes.icon
+                            }) }
                         />
                     }
                     inputDateFormat="HH:mm"
                     label={ translate('forms.labels.preaching.finalHour') }
                     onChangeTime={ (date) => setFieldValue('finalHour', timeAdapter.toDate(date)) }
-                    style={{ marginBottom: margins.xl }}
+                    style={ themeStyles.formSpacing }
                     value={ values.finalHour.toString() }
                 />
             ) }
@@ -196,9 +223,11 @@ export const PreachingForm = (): JSX.Element => {
             <Button
                 disabled={ isPreachingLoading }
                 icon={ (isPreachingLoading) && (
-                    <ActivityIndicator
-                        color={ colors.contentHeader }
-                        size={ fontSizes.icon }
+                    <UniActivityIndicator
+                        uniProps={ (theme) => ({
+                            color: theme.colors.contentHeader,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 ) }
                 onPress={ handlePress }

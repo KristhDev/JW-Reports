@@ -1,4 +1,4 @@
-import { object, string } from 'yup';
+import { z } from 'zod';
 
 /* Config */
 import { messagesService } from '@config/di';
@@ -7,9 +7,9 @@ import { messagesService } from '@config/di';
 export const generateReportErrorFormSchema = () => {
     const emailMessages = messagesService.emailMessages;
 
-    return object().shape({
-        message: string()
+    return z.object({
+        message: z.string({ error: emailMessages.MESSAGE_REQUIRED })
+            .min(1, emailMessages.MESSAGE_REQUIRED)
             .min(10, emailMessages.MESSAGE_MIN_LENGTH)
-            .required(emailMessages.MESSAGE_REQUIRED)
     });
 }

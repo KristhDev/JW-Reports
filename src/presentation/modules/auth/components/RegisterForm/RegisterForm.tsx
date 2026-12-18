@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import { ReactNode, useState } from 'react'
 import { ActivityIndicator, Text, View } from 'react-native';
-import { useFormik } from 'formik';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { FieldErrors } from 'react-hook-form';
 import { useRouter } from 'expo-router';
-import { useStyles } from 'react-native-unistyles';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* Config */
 import { placeholdersService, toasterAdapter } from '@config/di';
@@ -13,45 +14,74 @@ import { Button, EyeBtn, FormField, Link } from '@ui/components';
 
 /* Hooks */
 import { useAuth } from '../../hooks';
-import { useAsyncAction, useTranslation } from '@ui/hooks';
+import { useAppForm, useAsyncAction, useTranslation } from '@ui/hooks';
+
+/* Interfaces */
+import { SignUpData } from '../../interfaces';
 
 /* Schemas */
 import { generateRegisterFormSchema } from './schemas';
 
+/* Utils */
+import { flattenFormErrors } from '@utils';
+
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+
+const UniActivityIndicator = withUnistyles(ActivityIndicator);
+const UniIonicons = withUnistyles(Ionicons);
+
+type RegisterFormValues = SignUpData & { confirmPassword: string };
 
 /**
  * This component is responsible for rendering the fields so that a user
  * can register in the app.
  *
- * @return {JSX.Element} The rendered form component.
+ * @return {ReactNode} The rendered form component.
  */
-export const RegisterForm = (): JSX.Element => {
+export const RegisterForm = (): ReactNode => {
     const authPlaceholders = placeholdersService.authPlaceholders;
 
     const [ showPassword, setShowPassword ] = useState<boolean>(false);
     const [ showConfirmPassword, setShowConfirmPassword ] = useState<boolean>(false);
 
     const router = useRouter();
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
 
     const { signUp } = useAuth();
     const { translate } = useTranslation();
-    const { isLoading, excuteAsyncAction } = useAsyncAction(signUp);
+    const { isLoading, executeAsyncAction } = useAsyncAction(signUp);
 
-    const { errors, handleChange, handleSubmit, isValid, values } = useFormik({
-        initialValues: {
+    const { handleChange, handleSubmit, reset, values } = useAppForm<RegisterFormValues>({
+        defaultValues: {
             name: '',
             surname: '',
             email: '',
             password: '',
             confirmPassword: ''
         },
-        onSubmit: (values, { resetForm }) => excuteAsyncAction(values).then(() => resetForm()),
-        validateOnMount: true,
-        validationSchema: generateRegisterFormSchema()
+        resolver: zodResolver(generateRegisterFormSchema())
     });
+
+    /**
+     * Handles the form submission by cleaning the form on success.
+     *
+     * @param {SignUpData} values - The values of the form.
+     * @return {Promise<void>} A promise that resolves when the action is completed.
+     */
+    const onSubmit = async (values: RegisterFormValues): Promise<void> => {
+        await executeAsyncAction(values);
+        reset();
+    }
+
+    /**
+     * Handles the invalid form submission by showing the first form error.
+     *
+     * @param {FieldErrors<SignUpData>} errors - The errors of the form.
+     * @return {void} This function does not return anything.
+     */
+    const handleInvalid = (errors: FieldErrors<RegisterFormValues>): void => {
+        toasterAdapter.showFormError(flattenFormErrors(errors));
+    }
 
     /**
      * Handles the press event of the register button by submitting the form
@@ -60,8 +90,7 @@ export const RegisterForm = (): JSX.Element => {
      * @return {void} This function does not return anything.
      */
     const handlePress = (): void => {
-        if (isValid) handleSubmit();
-        else toasterAdapter.showFormError(errors);
+        handleSubmit(onSubmit, handleInvalid)();
     }
 
     return (
@@ -72,10 +101,12 @@ export const RegisterForm = (): JSX.Element => {
                 autoCapitalize="none"
                 editable={ !isLoading }
                 leftIcon={
-                    <Ionicons
-                        color={ colors.icon }
+                    <UniIonicons
                         name="person-outline"
-                        size={ fontSizes.icon }
+                        uniProps={ (theme) => ({
+                            color: theme.colors.icon,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 }
                 label={ translate('forms.labels.name') }
@@ -89,10 +120,12 @@ export const RegisterForm = (): JSX.Element => {
                 autoCapitalize="none"
                 editable={ !isLoading }
                 leftIcon={
-                    <Ionicons
-                        color={ colors.icon }
+                    <UniIonicons
                         name="people-outline"
-                        size={ fontSizes.icon }
+                        uniProps={ (theme) => ({
+                            color: theme.colors.icon,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 }
                 label={ translate('forms.labels.surname') }
@@ -106,10 +139,12 @@ export const RegisterForm = (): JSX.Element => {
                 autoCapitalize="none"
                 editable={ !isLoading }
                 leftIcon={
-                    <Ionicons
-                        color={ colors.icon }
+                    <UniIonicons
                         name="mail-outline"
-                        size={ fontSizes.icon }
+                        uniProps={ (theme) => ({
+                            color: theme.colors.icon,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 }
                 keyboardType="email-address"
@@ -124,10 +159,12 @@ export const RegisterForm = (): JSX.Element => {
                 autoCapitalize="none"
                 editable={ !isLoading }
                 leftIcon={
-                    <Ionicons
-                        color={ colors.icon }
+                    <UniIonicons
                         name="key-outline"
-                        size={ fontSizes.icon }
+                        uniProps={ (theme) => ({
+                            color: theme.colors.icon,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 }
                 rightIcon={
@@ -148,10 +185,12 @@ export const RegisterForm = (): JSX.Element => {
                 autoCapitalize="none"
                 editable={ !isLoading }
                 leftIcon={
-                    <Ionicons
-                        color={ colors.icon }
+                    <UniIonicons
                         name="key-outline"
-                        size={ fontSizes.icon }
+                        uniProps={ (theme) => ({
+                            color: theme.colors.icon,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 }
                 rightIcon={
@@ -171,13 +210,15 @@ export const RegisterForm = (): JSX.Element => {
             <Button
                 disabled={ isLoading }
                 icon={ (isLoading) && (
-                    <ActivityIndicator
-                        color={ colors.contentHeader }
-                        size={ fontSizes.icon }
+                    <UniActivityIndicator
+                        uniProps={ (theme) => ({
+                            color: theme.colors.contentHeader,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 ) }
                 onPress={ handlePress }
-                pressableStyle={{ marginTop: (margins.lg - 2) }}
+                pressableStyle={ themeStyles.formButtonTopSpacing }
                 text={ translate('forms.actions.auth.signUp') }
             />
 

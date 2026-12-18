@@ -1,8 +1,9 @@
-import React, { useState, FC } from 'react';
+import { ReactNode, useState, FC } from 'react'
 import { ActivityIndicator, Text, View } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
-import { useFormik } from 'formik';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { FieldErrors } from 'react-hook-form';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* DI */
 import { timeAdapter, placeholdersService, toasterAdapter } from '@config/di';
@@ -15,43 +16,50 @@ import { DatetimeField, FormCalendar, FormField, ModalActions } from '@ui/compon
 
 /* Hooks */
 import { useRevisits } from '../../hooks';
-import { useTranslation, useUI } from '@ui/hooks';
+import { useAppForm, useAsyncAction, useTranslation, useUI } from '@ui/hooks';
 
 /* Interfaces */
 import { ModalProps } from '@ui/interfaces';
+
+/* Utils */
+import { flattenFormErrors } from '@utils';
 
 /* Scahemas */
 import { generateNewRevisitFormSchema } from './schemas';
 
 /* Styles */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
+
+const UniActivityIndicator = withUnistyles(ActivityIndicator);
+const UniIonicons = withUnistyles(Ionicons);
+
+type RevisitModalFormValues = { about: string; nextVisit: Date };
 
 /**
  * This modal is responsible for grouping the components to
  * reschedule a revisit.
  *
  * @param {ModalProps} { isOpen: boolean, onClose: () => void }
- * @returns {JSX.Element} Rendered component to show modal
+ * @returns {ReactNode} Rendered component to show modal
  */
-const RevisitModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Element => {
+const RevisitModal: FC<ModalProps> = ({ isOpen, onClose }): ReactNode => {
     const revisitsPlaceholders = placeholdersService.revisitsPlaceholders;
 
     const [ completeMsg, setCompleteMsg ] = useState<string>('');
     const [ revisitPerson, setRevisitPerson ] = useState<boolean>(false);
 
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
-
-    const { state: { selectedRevisit, isRevisitLoading }, completeRevisit, saveRevisit } = useRevisits();
+    const { selectedRevisit, completeRevisit, saveRevisit } = useRevisits();
     const { translate } = useTranslation();
-    const { state: { userInterface } } = useUI();
+    const { userInterface } = useUI();
 
-    const markAsVisitedTitle = translate('modals.titles.markAsk', { 
+    const markAsVisitedTitle = translate('modals.titles.markAsk', {
         article: 'esta',
         attribute: translate('forms.fields.revisit'),
         mark: translate('screens.revisits.status.visited')
     });
 
-    const visitAgainTitle = translate('modals.revisits.titles.visitAgain', { 
+    const visitAgainTitle = translate('modals.revisits.titles.visitAgain', {
         person: selectedRevisit.personName
     });
 
@@ -69,7 +77,7 @@ const RevisitModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Element => {
      * otherwise if values.next_visit is true, then setRevisitPerson to false and call saveRevisit.
      * @param {{ about: string, nextVisit: Date }} values - { about: string, next_visit: Date }
      */
-    const handleConfirm = async (values?: { about: string, nextVisit: Date }) => {
+    const handleConfirm = async (values?: { about: string, nextVisit: Date }): Promise<void> => {
         if (!selectedRevisit.done) {
             const msg = await completeRevisit(onClose);
             setCompleteMsg(msg);
@@ -84,26 +92,36 @@ const RevisitModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Element => {
                 ...values,
                 address: selectedRevisit.address,
                 personName: selectedRevisit.personName,
-                image: null 
+                image: null
             }
 
-            saveRevisit({
-                revisitValues,
+            await saveRevisit({
+                values: revisitValues,
                 successMessage: translate('messages.revisits.visitAgian', { person: selectedRevisit.personName }),
-                onFinish: onClose
+                utils: { onFinish: onClose }
             });
         }
     }
 
-    const { errors, handleChange, handleSubmit, setFieldValue, isValid, values } = useFormik({
-        initialValues: {
+    const { isLoading, executeAsyncAction } = useAsyncAction(handleConfirm);
+
+    const { handleChange, handleSubmit, setFieldValue, values } = useAppForm<RevisitModalFormValues>({
+        defaultValues: {
             about: selectedRevisit.about,
             nextVisit: new Date()
         },
-        onSubmit: handleConfirm,
-        validateOnMount: true,
-        validationSchema: generateNewRevisitFormSchema()
+        resolver: zodResolver(generateNewRevisitFormSchema())
     });
+
+    /**
+     * Handles the invalid form submission by showing the first form error.
+     *
+     * @param {FieldErrors<RevisitModalFormValues>} errors - The errors of the form.
+     * @return {void} This function does not return anything.
+     */
+    const handleInvalid = (errors: FieldErrors<RevisitModalFormValues>): void => {
+        toasterAdapter.showFormError(flattenFormErrors(errors));
+    }
 
     /**
      * Closes the modal and sets the revisitPerson state to false.
@@ -122,19 +140,18 @@ const RevisitModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Element => {
      * @return {void} This function does not return anything.
      */
     const handlePress = (): void => {
-        if (isValid) handleSubmit();
-        else toasterAdapter.showFormError(errors);
+        handleSubmit(executeAsyncAction, handleInvalid)();
     }
 
     return (
         <Modal isOpen={ isOpen }>
-            { (!isRevisitLoading) ? (
+            { (!isLoading) ? (
                 <View style={ themeStyles.modalContainer }>
 
                     {/* Complete message */}
                     { (completeMsg !== '') && (
                         <Text
-                            style={{ ...themeStyles.modalText, marginBottom: margins.xl }}
+                            style={[ themeStyles.modalText, themeStyles.modalTextSpacingXl ] }
                             testID="revisit-modal-complete-msg"
                         >
                             { completeMsg }
@@ -145,7 +162,7 @@ const RevisitModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Element => {
                     { (!revisitPerson) ? (
                         <>
                             <Text
-                                style={{ ...themeStyles.modalText, marginBottom: 0 }}
+                                style={[ themeStyles.modalText, themeStyles.modalTextFlush ]}
                                 testID="revisit-modal-title"
                             >
                                 { modalTitle }
@@ -155,7 +172,7 @@ const RevisitModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Element => {
                                 cancelButtonText={ translate('forms.actions.cancel').toUpperCase() }
                                 confirmTextButton={ confirmTextButton }
                                 onCancel={ handleClose }
-                                onConfirm={ handleConfirm }
+                                onConfirm={ executeAsyncAction }
                                 showCancelButton
                                 showConfirmButton
                             />
@@ -165,7 +182,7 @@ const RevisitModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Element => {
 
                             {/* Modal title in form */}
                             <Text
-                                style={{ ...themeStyles.modalText, marginBottom: margins.xl }}
+                                style={[ themeStyles.modalText, themeStyles.modalTextSpacingXl ] }
                                 testID="revisit-modal-title"
                             >
                                 { translate('modals.revisits.messages.verifyInfo') }
@@ -175,9 +192,9 @@ const RevisitModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Element => {
 
                                 {/* About field */}
                                 <FormField
-                                    controlStyle={{ paddingVertical: margins.xs + 2 }}
-                                    editable={ !isRevisitLoading }
-                                    inputStyle={{ minHeight: margins.sm * 10 }}
+                                    controlStyle={ styles.controlPadding }
+                                    editable={ !isLoading }
+                                    inputStyle={ styles.aboutInput }
                                     label={ translate('forms.labels.personAbout') }
                                     multiline
                                     numberOfLines={ 10 }
@@ -189,12 +206,14 @@ const RevisitModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Element => {
                                 {/* Next visit field */}
                                 { (userInterface.oldDatetimePicker) ? (
                                     <DatetimeField
-                                        disabled={ isRevisitLoading }
+                                        disabled={ isLoading }
                                         icon={
-                                            <Ionicons
-                                                color={ colors.contentHeader }
+                                            <UniIonicons
                                                 name="calendar-outline"
-                                                size={ fontSizes.icon }
+                                                uniProps={ (theme) => ({
+                                                    color: theme.colors.contentHeader,
+                                                    size: theme.fontSizes.icon
+                                                }) }
                                             />
                                         }
                                         inputDateFormat="DD/MM/YYYY"
@@ -207,12 +226,14 @@ const RevisitModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Element => {
                                     />
                                 ) : (
                                     <FormCalendar
-                                        editable={ !isRevisitLoading }
+                                        editable={ !isLoading }
                                         icon={
-                                            <Ionicons
-                                                color={ colors.contentHeader }
+                                            <UniIonicons
                                                 name="calendar-outline"
-                                                size={ fontSizes.icon }
+                                                uniProps={ (theme) => ({
+                                                    color: theme.colors.contentHeader,
+                                                    size: theme.fontSizes.icon
+                                                }) }
                                             />
                                         }
                                         inputDateFormat="DD/MM/YYYY"
@@ -237,10 +258,12 @@ const RevisitModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Element => {
                     ) }
                 </View>
             ) : (
-                <ActivityIndicator
-                    color={ colors.button }
-                    size={ fontSizes.xxl }
+                <UniActivityIndicator
                     testID="revisit-modal-loading"
+                    uniProps={ (theme) => ({
+                        color: theme.colors.button,
+                        size: theme.fontSizes.xxl
+                    }) }
                 />
             ) }
         </Modal>

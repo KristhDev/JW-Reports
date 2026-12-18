@@ -1,9 +1,10 @@
-import React, { FC, useEffect, useState } from 'react';
+import { ReactNode, FC, useEffect, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useStyles } from 'react-native-unistyles';
-import { useFormik } from 'formik';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { FieldErrors } from 'react-hook-form';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* DI */
 import { timeAdapter, placeholdersService, messagesService, toasterAdapter } from '@config/di';
@@ -18,16 +19,24 @@ import { Button, DatetimeField, FormCalendar, FormField, FormImage } from '@ui/c
 /* Hooks */
 import { useRevisits } from '../../hooks';
 import { useVoiceRecorder } from '@shared/hooks';
-import { useTranslation, useUI } from '@ui/hooks';
+import { useAppForm, useAsyncAction, useTranslation, useUI } from '@ui/hooks';
 
 /* Schemas */
 import { generateRevisitFormSchema } from './schemas';
 
 /* Interfaces */
 import { RevisitFormValues } from '../../interfaces';
+import { UtilFunctions } from '@shared/interfaces';
+
+/* Utils */
+import { flattenFormErrors } from '@utils';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
+
+const UniActivityIndicator = withUnistyles(ActivityIndicator);
+const UniIonicons = withUnistyles(Ionicons);
 
 const defaultRevisit = require('@assets/revisit-default.jpg');
 
@@ -35,21 +44,20 @@ const defaultRevisit = require('@assets/revisit-default.jpg');
  * This component is responsible for rendering the fields to create
  * or edit a revisit.
  *
- * @return {JSX.Element} Rendered component form to create or edit a revisit
+ * @return {ReactNode} Rendered component form to create or edit a revisit
  */
-export const RevisitForm: FC = (): JSX.Element => {
+export const RevisitForm: FC = (): ReactNode => {
     const revisitsMessages = messagesService.revisitsMessages;
     const revisitsPlaceholders = placeholdersService.revisitsPlaceholders;
 
     const [ image, setImage ] = useState<ImageModel | null>(null);
 
     const router = useRouter();
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
 
-    const { state: { selectedRevisit, isRevisitLoading }, saveRevisit, updateRevisit } = useRevisits();
+    const { selectedRevisit, saveRevisit, updateRevisit } = useRevisits();
     const { translate } = useTranslation();
     const { isRecording, record, hasRecord, recordFormField } = useVoiceRecorder();
-    const { state: { activeFormField, userInterface }, hasActiveFormField } = useUI();
+    const { activeFormField, userInterface, hasActiveFormField } = useUI();
 
     const btnText = selectedRevisit.id === '' ? translate('forms.actions.save') : translate('forms.actions.update');
 
@@ -59,66 +67,75 @@ export const RevisitForm: FC = (): JSX.Element => {
      * @param {RevisitFormValues} revisitValues - The values of the revisit to save or update.
      * @return {void} This function does not return anything.
      */
-    const handleSaveOrUpdate = (revisitValues: RevisitFormValues): void => {
+    const handleSaveOrUpdate = async (revisitValues: RevisitFormValues): Promise<void> => {
         const values = { ...revisitValues, image }
+        const successMessage = revisitsMessages.ADDED_SUCCESS;
+        const utils: UtilFunctions = { onSuccess: router.back }
 
-        if (selectedRevisit.id === '') {
-            saveRevisit({
-                revisitValues: values,
-                successMessage: revisitsMessages.ADDED_SUCCESS,
-                onSuccess: router.back
-            });
-        }
-        else updateRevisit({ revisitValues: values, onSuccess: router.back });
+        const action = (selectedRevisit.id === '')
+            ? saveRevisit({ values, successMessage, utils })
+            : updateRevisit({ values, utils });
+
+        await Promise.resolve(action)
     }
 
-    const { errors, handleChange, handleSubmit, setFieldValue, isValid, values } = useFormik({
-        initialValues: {
+    const { isLoading, executeAsyncAction } = useAsyncAction(handleSaveOrUpdate);
+
+    const { handleChange, handleSubmit, setFieldValue, values } = useAppForm<RevisitFormValues>({
+        defaultValues: {
             personName: selectedRevisit.personName,
             about: selectedRevisit.about,
             address: selectedRevisit.address,
             nextVisit: new Date(selectedRevisit.nextVisit)
         },
-        onSubmit: handleSaveOrUpdate,
-        validateOnMount: true,
-        validationSchema: generateRevisitFormSchema()
+        resolver: zodResolver(generateRevisitFormSchema())
     });
 
     /**
-     * Handles the press event of the save button by submitting the form
-     * if it is valid or showing the errors if it is not.
+     * Handles the invalid form submission by showing the first form error.
+     *
+     * @param {FieldErrors<RevisitFormValues>} errors - The errors of the form.
+     * @return {void} This function does not return anything.
+     */
+    const handleInvalid = (errors: FieldErrors<RevisitFormValues>): void => {
+        toasterAdapter.showFormError(flattenFormErrors(errors));
+    }
+
+    /**
+     * Handles the press event of the save button by submitting the form.
      *
      * @return {void} This function does not return anything.
      */
     const handlePress = (): void => {
-        if (isValid) handleSubmit();
-        else toasterAdapter.showFormError(errors);
+        handleSubmit(executeAsyncAction, handleInvalid)();
     }
 
     useEffect(() => {
         if (!hasRecord || !hasActiveFormField) return;
-        setFieldValue(activeFormField, record, true);
+        setFieldValue(activeFormField as keyof RevisitFormValues, record);
     }, [ activeFormField, hasActiveFormField, hasRecord, record, setFieldValue ]);
 
     return (
-        <View style={{ ...themeStyles.formContainer, paddingBottom: margins.xl }}>
+        <View style={[ themeStyles.formContainer, styles.containerSpacing ]}>
 
             {/* Person name field */}
             <FormField
-                editable={ !isRevisitLoading }
+                editable={ !isLoading }
                 label={ translate('forms.labels.personName') }
                 leftIcon={
-                    <Ionicons
-                        color={ colors.icon }
+                    <UniIonicons
                         name="person-outline"
-                        size={ fontSizes.icon }
+                        uniProps={ (theme) => ({
+                            color: theme.colors.icon,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 }
                 onChangeText={ handleChange('personName') }
                 placeholder={ revisitsPlaceholders.PERSON_NAME }
                 rightIcon={
-                    <MicrophoneBtn 
-                        disabled={ isRevisitLoading || isRecording }
+                    <MicrophoneBtn
+                        disabled={ isLoading || isRecording }
                         isRecording={ isRecording && activeFormField === 'personName' }
                         onPress={ () => recordFormField('personName') }
                     />
@@ -128,17 +145,17 @@ export const RevisitForm: FC = (): JSX.Element => {
 
             {/* About field */}
             <FormField
-                controlStyle={{ paddingVertical: margins.xs + 2, alignItems: 'flex-end' }}
-                editable={ !isRevisitLoading }
-                inputStyle={{ minHeight: margins.sm * 9 }}
+                controlStyle={ styles.multilineControl }
+                editable={ !isLoading }
+                inputStyle={ styles.aboutInput }
                 label={ translate('forms.labels.personAbout') }
                 multiline
                 numberOfLines={ 7 }
                 onChangeText={ handleChange('about') }
                 placeholder={ revisitsPlaceholders.ABOUT }
                 rightIcon={
-                    <MicrophoneBtn 
-                        disabled={ isRevisitLoading || isRecording }
+                    <MicrophoneBtn
+                        disabled={ isLoading || isRecording }
                         isRecording={ isRecording && activeFormField === 'about' }
                         onPress={ () => recordFormField('about') }
                     />
@@ -148,17 +165,17 @@ export const RevisitForm: FC = (): JSX.Element => {
 
             {/* Address field */}
             <FormField
-                controlStyle={{ paddingVertical: margins.xs + 2, alignItems: 'flex-end' }}
-                editable={ !isRevisitLoading }
-                inputStyle={{ minHeight: margins.sm * 6 }}
+                controlStyle={ styles.multilineControl }
+                editable={ !isLoading }
+                inputStyle={ styles.addressInput }
                 label={ translate('forms.labels.address') }
                 multiline
                 numberOfLines={ 3 }
                 onChangeText={ handleChange('address') }
                 placeholder={ revisitsPlaceholders.ADDRESS }
                 rightIcon={
-                    <MicrophoneBtn 
-                        disabled={ isRevisitLoading || isRecording }
+                    <MicrophoneBtn
+                        disabled={ isLoading || isRecording }
                         isRecording={ isRecording && activeFormField === 'address' }
                         onPress={ () => recordFormField('address') }
                     />
@@ -169,7 +186,7 @@ export const RevisitForm: FC = (): JSX.Element => {
             {/* Photo field */}
             <FormImage
                 defaultImage={ defaultRevisit }
-                disabled={ isRevisitLoading }
+                disabled={ isLoading }
                 imageUrl={ selectedRevisit.photo }
                 label={ translate('forms.labels.photo') }
                 onSelectImage={ setImage }
@@ -180,12 +197,14 @@ export const RevisitForm: FC = (): JSX.Element => {
             {/* Next visit field */}
             { (userInterface.oldDatetimePicker) ? (
                 <DatetimeField
-                    disabled={ isRevisitLoading }
+                    disabled={ isLoading }
                     icon={
-                        <Ionicons
-                            color={ colors.contentHeader }
+                        <UniIonicons
                             name="calendar-outline"
-                            size={ fontSizes.icon }
+                            uniProps={ (theme) => ({
+                                color: theme.colors.contentHeader,
+                                size: theme.fontSizes.icon
+                            }) }
                         />
                     }
                     inputDateFormat="DD/MM/YYYY"
@@ -193,34 +212,38 @@ export const RevisitForm: FC = (): JSX.Element => {
                     mode="date"
                     onChangeDate={ (date: string) => setFieldValue('nextVisit', timeAdapter.toDate(date)) }
                     placeholder={ revisitsPlaceholders.NEXT_VISIT }
-                    style={{ marginBottom: margins.xl }}
+                    style={ themeStyles.formSpacing }
                     value={ values.nextVisit.toString() }
                 />
             ) : (
                 <FormCalendar
-                    editable={ !isRevisitLoading }
+                    editable={ !isLoading }
                     icon={
-                        <Ionicons
-                            color={ colors.contentHeader }
+                        <UniIonicons
                             name="calendar-outline"
-                            size={ fontSizes.icon }
+                            uniProps={ (theme) => ({
+                                color: theme.colors.contentHeader,
+                                size: theme.fontSizes.icon
+                            }) }
                         />
                     }
                     inputDateFormat="DD/MM/YYYY"
                     label={ translate('forms.labels.nextVisit') }
                     onChangeDate={ (date: string) => setFieldValue('nextVisit', timeAdapter.toDate(date)) }
-                    style={{ marginBottom: margins.xl }}
+                    style={ themeStyles.formSpacing }
                     value={ values.nextVisit.toString() }
                 />
             ) }
 
             {/* Submit button */}
             <Button
-                disabled={ isRevisitLoading }
-                icon={ (isRevisitLoading) && (
-                    <ActivityIndicator
-                        color={ colors.contentHeader }
-                        size={ fontSizes.icon }
+                disabled={ isLoading }
+                icon={ (isLoading) && (
+                    <UniActivityIndicator
+                        uniProps={ (theme) => ({
+                            color: theme.colors.contentHeader,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 ) }
                 onPress={ handlePress }

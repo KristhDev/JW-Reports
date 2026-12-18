@@ -1,4 +1,4 @@
-import { date, object } from 'yup';
+import { z } from 'zod';
 
 /* Config */
 import { timeAdapter, messagesService } from '@config/di';
@@ -7,17 +7,22 @@ import { timeAdapter, messagesService } from '@config/di';
 export const generatePreachingFormSchema = () => {
     const preachingMessages = messagesService.preachingMessages;
 
-    return object().shape({
-        day: date()
-            .required(preachingMessages.DAY_REQUIRED),
+    return z.object({
+        day: z.date({ error: preachingMessages.DAY_REQUIRED }),
 
-        initHour: date()
-            .required(preachingMessages.INIT_HOUR_REQUIRED)
-            .test('date-min', preachingMessages.INIT_HOUR_GREATER_THAN_FINAL, (value, { parent }) => {
-                return timeAdapter.isBefore(value, parent.finalHour);
-            }),
+        initHour: z.date({ error: preachingMessages.INIT_HOUR_REQUIRED }),
 
-        finalHour: date()
-            .required(preachingMessages.FINAL_HOUR_REQUIRED)
+        finalHour: z.date({ error: preachingMessages.FINAL_HOUR_REQUIRED })
+    }).superRefine((values, ctx) => {
+        const isValidDate = (date: Date): boolean => date instanceof Date && !Number.isNaN(date.getTime());
+
+        if (isValidDate(values.initHour) && isValidDate(values.finalHour)
+            && !timeAdapter.isBefore(values.initHour, values.finalHour)) {
+            ctx.addIssue({
+                code: 'custom',
+                message: preachingMessages.INIT_HOUR_GREATER_THAN_FINAL,
+                path: [ 'initHour' ]
+            });
+        }
     });
 }

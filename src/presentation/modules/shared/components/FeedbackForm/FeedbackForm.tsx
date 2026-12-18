@@ -1,89 +1,99 @@
-import React from 'react';
+import { ReactNode } from 'react'
 import { ActivityIndicator, View } from 'react-native';
-import { useFormik } from 'formik';
-import { useStyles } from 'react-native-unistyles';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { FieldErrors } from 'react-hook-form';
+import { UnistylesRuntime, withUnistyles } from 'react-native-unistyles';
 
 /* Components */
 import { Button, FormField } from '@ui/components';
 
 /* Hooks */
 import { useEmail } from '../../hooks';
-import { useTranslation } from '@ui/hooks';
-
-/* Interfaces */
-import { FormActions } from '../../interfaces';
+import { useAppForm, useTranslation } from '@ui/hooks';
 
 /* Schemas */
 import { generateFeedbackFormSchema } from './schemas';
 
+/* Utils */
+import { flattenFormErrors } from '@utils';
+
 /* Styles */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
 import { toasterAdapter } from '@config/di';
+import { styles } from './styles';
+
+const UniActivityIndicator = withUnistyles(ActivityIndicator);
+
+interface FeedbackFormValues {
+    message: string;
+}
 
 /**
  * This component is responsible for rendering the fields to send a feedback
  * and also handles the logic to send the email.
  *
- * @returns {JSX.Element} The rendered form component.
+ * @returns {ReactNode} The rendered form component.
  */
-export const FeedbackForm = (): JSX.Element => {
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
-
+export const FeedbackForm = (): ReactNode => {
     const { sendFeedbackEmail } = useEmail();
     const { translate } = useTranslation();
+
+    const { handleChange, handleSubmit, reset, values, formState: { isSubmitting } } = useAppForm<FeedbackFormValues>({
+        defaultValues: { message: '' },
+        resolver: zodResolver(generateFeedbackFormSchema())
+    });
 
     /**
      * Handles the send feedback email functionality.
      *
-     * @param {string} message - The message to send in the email.
-     * @param {{ resetForm: () => void, setSubmitting: (isSubmitting: boolean) => void }} formActions - The actions to call when the email is sent.
-     * @return {void} This function does not return any value.
+     * @param {FeedbackFormValues} values - The values of the form.
+     * @return {Promise<void>} A promise that resolves when the email is sent.
      */
-    const handleSendMessage = (message: string, { resetForm, setSubmitting }: FormActions): void => {
-        sendFeedbackEmail(message, {
-            onFinish: resetForm,
-            onSuccess: () => setSubmitting && setSubmitting(false)
-        });
+    const onSubmit = async ({ message }: FeedbackFormValues): Promise<void> => {
+        await sendFeedbackEmail(message, { onFinish: reset });
     }
 
-    const { errors, handleChange, handleSubmit, isSubmitting, isValid, values } = useFormik({
-        initialValues: { message: '' },
-        onSubmit: ({ message }, { resetForm, setSubmitting }) => handleSendMessage(message, { resetForm, setSubmitting }),
-        validateOnMount: true,
-        validationSchema: generateFeedbackFormSchema()
-    });
+    /**
+     * Handles the invalid form submission by showing the first form error.
+     *
+     * @param {FieldErrors<FeedbackFormValues>} errors - The errors of the form.
+     * @return {void} This function does not return anything.
+     */
+    const handleInvalid = (errors: FieldErrors<FeedbackFormValues>): void => {
+        toasterAdapter.showFormError(flattenFormErrors(errors), { bottomOffset: UnistylesRuntime.getTheme().margins.xs });
+    }
 
     /**
-     * Handles the press event of the send button by submitting the form
-     * if it is valid or showing the errors if it is not.
+     * Handles the press event of the send button by submitting the form.
      *
      * @return {void} This function does not return anything.
      */
     const handlePress = (): void => {
-        if (isValid) handleSubmit();
-        else toasterAdapter.showFormError(errors, { bottomOffset: margins.xs });
+        handleSubmit(onSubmit, handleInvalid)();
     }
 
     return (
-        <View style={{ ...themeStyles.formContainer, flex: 0 }}>
+        <View style={[ themeStyles.formContainer, { flex: 0 } ]}>
             <FormField
-                controlStyle={{ paddingVertical: margins.xs + 2 }}
+                controlStyle={ styles.formControlPadding }
                 editable={ !isSubmitting }
-                inputStyle={{ minHeight: margins.sm * 10 }}
+                inputStyle={ styles.messageInput }
                 label={ translate('forms.labels.shared.typeMessage') }
                 multiline
                 numberOfLines={ 10 }
                 onChangeText={ handleChange('message') }
-                style={{ marginBottom: margins.xl }}
+                style={ styles.formSpacing }
                 value={ values.message }
             />
 
             <Button
                 disabled={ isSubmitting }
                 icon={ (isSubmitting) && (
-                    <ActivityIndicator
-                        color={ colors.contentHeader }
-                        size={ fontSizes.icon }
+                    <UniActivityIndicator
+                        uniProps={ (theme) => ({
+                            color: theme.colors.contentHeader,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 ) }
                 onPress={ handlePress }

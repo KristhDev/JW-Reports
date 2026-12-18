@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
-import { View, Text, useWindowDimensions, ActivityIndicator } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
+import { ReactNode, useState } from 'react'
+import { ActivityIndicator, Text, View, useWindowDimensions } from 'react-native';
+import { withUnistyles } from 'react-native-unistyles';
 import { useRouter } from 'expo-router';
-import { useFormik } from 'formik';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { FieldErrors } from 'react-hook-form';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* Config */
 import { placeholdersService, toasterAdapter } from '@config/di';
@@ -13,41 +14,57 @@ import { Button, EyeBtn, FormField, Link } from '@ui/components';
 
 /* Hooks */
 import { useAuth } from '../../hooks';
-import { useAsyncAction, useTranslation } from '@ui/hooks';
+import { useAppForm, useAsyncAction, useTranslation } from '@ui/hooks';
+
+/* Interfaces */
+import { SignInData } from '../../interfaces';
 
 /* Schemas */
 import { generateLoginFormSchema } from './schemas';
 
+/* Utils */
+import { flattenFormErrors } from '@utils';
+
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+
+const UniActivityIndicator = withUnistyles(ActivityIndicator);
+const UniIonicons = withUnistyles(Ionicons);
 
 /**
  * Renders a login form component.
  *
- * @return {JSX.Element} The login form component.
+ * @return {ReactNode} The login form component.
  */
-export const LoginForm = (): JSX.Element => {
+export const LoginForm = (): ReactNode => {
     const authPlaceholders = placeholdersService.authPlaceholders;
 
     const [ showPassword, setShowPassword ] = useState<boolean>(false);
     const { width } = useWindowDimensions();
 
     const router = useRouter();
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
 
     const { signIn } = useAuth();
     const { translate } = useTranslation();
-    const { isLoading, excuteAsyncAction } = useAsyncAction(signIn);
+    const { isLoading, executeAsyncAction } = useAsyncAction(signIn);
 
-    const { errors, handleChange, handleSubmit, isValid, values } = useFormik({
-        initialValues: {
+    const { handleChange, handleSubmit, values } = useAppForm<SignInData>({
+        defaultValues: {
             email: '',
             password: ''
         },
-        onSubmit: excuteAsyncAction,
-        validateOnMount: true,
-        validationSchema: generateLoginFormSchema()
+        resolver: zodResolver(generateLoginFormSchema())
     });
+
+    /**
+     * Handles the invalid form submission by showing the first form error.
+     *
+     * @param {FieldErrors<SignInData>} errors - The errors of the form.
+     * @return {void} This function does not return anything.
+     */
+    const handleInvalid = (errors: FieldErrors<SignInData>): void => {
+        toasterAdapter.showFormError(flattenFormErrors(errors));
+    }
 
     /**
      * Handles the press event of the login button by submitting the form
@@ -56,12 +73,11 @@ export const LoginForm = (): JSX.Element => {
      * @return {void} This function does not return anything.
      */
     const handlePress = (): void => {
-        if (isValid) handleSubmit();
-        else toasterAdapter.showFormError(errors);
+        handleSubmit(executeAsyncAction, handleInvalid)();
     }
 
     return (
-        <View style={{ ...themeStyles.formContainer, flex: 0, marginBottom: margins.xl }}>
+        <View style={[ themeStyles.formContainer, themeStyles.formSpacing, { flex: 0 } ]}>
 
             <View style={{ height: width / 4 }} />
 
@@ -70,10 +86,12 @@ export const LoginForm = (): JSX.Element => {
                 autoCapitalize="none"
                 editable={ !isLoading }
                 leftIcon={
-                    <Ionicons
-                        color={ colors.icon }
+                    <UniIonicons
                         name="mail-outline"
-                        size={ fontSizes.icon }
+                        uniProps={ (theme) => ({
+                            color: theme.colors.icon,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 }
                 keyboardType="email-address"
@@ -88,10 +106,12 @@ export const LoginForm = (): JSX.Element => {
                 autoCapitalize="none"
                 editable={ !isLoading }
                 leftIcon={
-                    <Ionicons
-                        color={ colors.icon }
+                    <UniIonicons
                         name="key-outline"
-                        size={ fontSizes.icon }
+                        uniProps={ (theme) => ({
+                            color: theme.colors.icon,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 }
                 rightIcon={
@@ -104,7 +124,7 @@ export const LoginForm = (): JSX.Element => {
                 onChangeText={ handleChange('password') }
                 placeholder={ authPlaceholders.PASSWORD }
                 secureTextEntry={ !showPassword }
-                style={{ marginBottom: margins.xl }}
+                style={ themeStyles.formSpacing }
                 value={ values.password }
             />
 
@@ -112,9 +132,11 @@ export const LoginForm = (): JSX.Element => {
             <Button
                 disabled={ isLoading }
                 icon={ (isLoading) && (
-                    <ActivityIndicator
-                        color={ colors.contentHeader }
-                        size={ fontSizes.icon }
+                    <UniActivityIndicator
+                        uniProps={ (theme) => ({
+                            color: theme.colors.contentHeader,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 ) }
                 onPress={ handlePress }
@@ -136,7 +158,7 @@ export const LoginForm = (): JSX.Element => {
             </View>
 
             {/* Forgot password link */}
-            <View style={{ ...themeStyles.btnLink, marginTop: margins.sm }}>
+            <View style={[ themeStyles.btnLink, themeStyles.spacingTopSm ]}>
                 <Link
                     onPress={ () => router.navigate('/auth/forgot-password') }
                     testID="login-form-forgor-pass"

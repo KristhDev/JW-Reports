@@ -1,26 +1,34 @@
-import { date, object, string } from 'yup';
+import { z } from 'zod';
 
 /* Config */
 import { messagesService } from '@config/di';
+
+/* Utils */
+import { requiredMinString } from '@utils';
 
 /* Validation schema of revisit */
 export const generateRevisitFormSchema = () => {
     const revisitsMessages = messagesService.revisitsMessages;
 
-    return object().shape({
-        personName: string()
-            .min(2, revisitsMessages.PERSON_NAME_MIN_LENGTH)
-            .required(revisitsMessages.PERSON_NAME_REQUIRED),
+    return z.object({
+        personName: requiredMinString(
+            2,
+            revisitsMessages.PERSON_NAME_REQUIRED,
+            revisitsMessages.PERSON_NAME_MIN_LENGTH
+        ),
 
-        about: string()
-            .min(10, revisitsMessages.ABOUT_MIN_LENGTH)
-            .required(revisitsMessages.ABOUT_REQUIRED),
+        about: requiredMinString(
+            10,
+            revisitsMessages.ABOUT_REQUIRED,
+            revisitsMessages.ABOUT_MIN_LENGTH
+        ),
 
-        address: string()
-            .min(10, revisitsMessages.ADDRESS_MIN_LENGTH)
-            .required(revisitsMessages.ADDRESS_REQUIRED),
+        address: requiredMinString(
+            10,
+            revisitsMessages.ADDRESS_REQUIRED,
+            revisitsMessages.ADDRESS_MIN_LENGTH
+        ),
 
-        nextVisit: date()
-            .required(revisitsMessages.NEXT_VISIT_REQUIRED),
+        nextVisit: z.date({ error: revisitsMessages.NEXT_VISIT_REQUIRED }),
     });
 }

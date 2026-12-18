@@ -1,9 +1,10 @@
-import React from 'react';
-import { View, Text, ActivityIndicator } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
+import { ReactNode } from 'react'
+import { Text, View, ActivityIndicator } from 'react-native';
+import { withUnistyles } from 'react-native-unistyles';
 import { useRouter } from 'expo-router';
-import { useFormik } from 'formik';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { FieldErrors } from 'react-hook-form';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* Config */
 import { placeholdersService, toasterAdapter } from '@config/di';
@@ -13,36 +14,65 @@ import { Button, FormField, Link } from '@ui/components';
 
 /* Hooks */
 import { useAuth } from '../../hooks';
-import { useAsyncAction, useTranslation } from '@ui/hooks';
+import { useAppForm, useAsyncAction, useTranslation } from '@ui/hooks';
+
+/* Interfaces */
+import { EmailData } from '../../interfaces';
 
 /* Schemas */
 import { generateForgotPasswordFormSchema } from './schemas';
 
+/* Utils */
+import { flattenFormErrors } from '@utils';
+
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
+
+const UniActivityIndicator = withUnistyles(ActivityIndicator);
+const UniIonicons = withUnistyles(Ionicons);
 
 /**
  * This component is responsible for rendering the fields to request a user's
  * password reset to recover their account.
  *
- * @return {JSX.Element} The rendered form component.
+ * @return {ReactNode} The rendered form component.
  */
-export const ForgotPasswordForm = (): JSX.Element => {
+export const ForgotPasswordForm = (): ReactNode => {
     const authPlaceholders = placeholdersService.authPlaceholders;
 
     const router = useRouter();
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
 
     const { resetPassword } = useAuth();
     const { translate } = useTranslation();
-    const { isLoading, excuteAsyncAction } = useAsyncAction(resetPassword);
+    const { isLoading, executeAsyncAction } = useAsyncAction(resetPassword);
 
-    const { errors, handleChange, handleSubmit, isValid, values } = useFormik({
-        initialValues: { email: '' },
-        onSubmit: (values, { resetForm }) => excuteAsyncAction(values).then(() => resetForm()),
-        validateOnMount: true,
-        validationSchema: generateForgotPasswordFormSchema()
+    const { handleChange, handleSubmit, reset, values } = useAppForm<EmailData>({
+        defaultValues: { email: '' },
+        resolver: zodResolver(generateForgotPasswordFormSchema())
     });
+
+    /**
+     * Handles the form submission by resetting the password and
+     * cleaning the form on success.
+     *
+     * @param {EmailData} values - The values of the form.
+     * @return {Promise<void>} A promise that resolves when the action is completed.
+     */
+    const onSubmit = async (values: EmailData): Promise<void> => {
+        await executeAsyncAction(values);
+        reset();
+    }
+
+    /**
+     * Handles the invalid form submission by showing the first form error.
+     *
+     * @param {FieldErrors<EmailData>} errors - The errors of the form.
+     * @return {void} This function does not return anything.
+     */
+    const handleInvalid = (errors: FieldErrors<EmailData>): void => {
+        toasterAdapter.showFormError(flattenFormErrors(errors));
+    }
 
     /**
      * Handles the press event of the reset password button by submitting the form
@@ -51,14 +81,13 @@ export const ForgotPasswordForm = (): JSX.Element => {
      * @return {void} This function does not return anything.
      */
     const handlePress = (): void => {
-        if (isValid) handleSubmit();
-        else toasterAdapter.showFormError(errors);
+        handleSubmit(onSubmit, handleInvalid)();
     }
 
     return (
         <View style={ themeStyles.formContainer }>
-            <View style={{ ...themeStyles.btnLink, marginTop: 0, marginBottom: margins.xl }}>
-                <Text style={{ ...themeStyles.formText, fontSize: (fontSizes.sm + 2), marginRight: 0, width: '100%' }}>
+            <View style={[ themeStyles.btnLink, styles.infoContainer ]}>
+                <Text style={[ themeStyles.formText, styles.paragraphText ]}>
                     { translate('forms.paragraphs.forgotPassword') }
                 </Text>
             </View>
@@ -68,17 +97,19 @@ export const ForgotPasswordForm = (): JSX.Element => {
                 autoCapitalize="none"
                 editable={ !isLoading }
                 leftIcon={
-                    <Ionicons
-                        color={ colors.icon }
+                    <UniIonicons
                         name="mail-outline"
-                        size={ fontSizes.icon }
+                        uniProps={ (theme) => ({
+                            color: theme.colors.icon,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 }
                 keyboardType="email-address"
                 label={ translate('forms.labels.email') }
                 onChangeText={ handleChange('email') }
                 placeholder={ authPlaceholders.EMAIL }
-                style={{ marginBottom: margins.xl }}
+                style={ themeStyles.formSpacing }
                 value={  values.email }
             />
 
@@ -86,9 +117,11 @@ export const ForgotPasswordForm = (): JSX.Element => {
             <Button
                 disabled={ isLoading }
                 icon={ (isLoading) && (
-                    <ActivityIndicator
-                        color={ colors.contentHeader }
-                        size={ fontSizes.icon }
+                    <UniActivityIndicator
+                        uniProps={ (theme) => ({
+                            color: theme.colors.contentHeader,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 ) }
                 onPress={ handlePress }
@@ -96,7 +129,7 @@ export const ForgotPasswordForm = (): JSX.Element => {
             />
 
             {/* Sign in link */}
-            <View style={{ ...themeStyles.btnLink, marginBottom: margins.sm * 6 }}>
+            <View style={[ themeStyles.btnLink, styles.signInLinkContainer ]}>
                 <Link
                     onPress={ () => router.back() }
                     testID="forgot-pass-form-sign-in"

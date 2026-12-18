@@ -1,62 +1,88 @@
-import React, { useState } from 'react';
+import { ReactNode, useState } from 'react'
 import { View, ActivityIndicator } from 'react-native';
-import { useFormik } from 'formik';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useStyles } from 'react-native-unistyles';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { FieldErrors } from 'react-hook-form';
+import { UnistylesRuntime, withUnistyles } from 'react-native-unistyles';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* Config */
 import { publisherService, placeholdersService, toasterAdapter } from '@config/di';
 
 /* Constants */
-import { HOURS_REQUIREMENTS, precursors } from '@application/constants/utils';
+import { HOURS_REQUIREMENTS, pioners } from '@application/constants/utils';
 
 /* Components */
 import { Button, Checkbox, FormField, FormSelect } from '@ui/components';
 
 /* Hooks */
 import { useAuth } from '../../hooks';
-import { useAsyncAction, useTranslation } from '@ui/hooks';
+import { useAppForm, useAsyncAction, useTranslation } from '@ui/hooks';
+
+/* Interfaces */
+import { ProfileData } from '../../interfaces';
 
 /* Schemas */
 import { generateProfileFormSchema } from './schemas';
 
+/* Utils */
+import { flattenFormErrors } from '@utils';
+
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
+
+const UniActivityIndicator = withUnistyles(ActivityIndicator);
+const UniIonicons = withUnistyles(Ionicons);
 
 /**
  * This component is responsible for rendering the fields so that an
  * authenticated user can update their profile data.
  *
- * @return {JSX.Element} The rendered form component.
+ * @return {ReactNode} The rendered form component.
  */
-export const ProfileForm = (): JSX.Element => {
+export const ProfileForm = (): ReactNode => {
     const authPlaceholders = placeholdersService.authPlaceholders;
-    const PRECURSORS_OPTIONS = publisherService.PRECURSORS_OPTIONS;
+    const PIONERS_OPTIONS = publisherService.PIONERS_OPTIONS;
 
-    const { top } = useSafeAreaInsets();
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
-
-    const { state: { user }, updateProfile } = useAuth();
+    const { user, updateProfile } = useAuth();
     const { translate } = useTranslation();
-    const { isLoading, excuteAsyncAction } = useAsyncAction(updateProfile);
+    const { isLoading, executeAsyncAction } = useAsyncAction(updateProfile);
 
     const [ editHoursRequirement, setEditHoursRequirement ] = useState<boolean>(
         !Object.values(HOURS_REQUIREMENTS).includes(user?.hoursRequirement as any || HOURS_REQUIREMENTS.ninguno)
     );
 
-    const { errors, handleChange, handleSubmit, isValid, setFieldValue, values } = useFormik({
-        initialValues: {
+    const { handleChange, handleSubmit, setFieldValue, values } = useAppForm<Omit<ProfileData, 'pioner'> & { pioner: string }>({
+        defaultValues: {
             name: user.name,
             surname: user.surname,
-            precursor: user.precursor,
+            pioner: user.pioner,
             hoursRequirement: user?.hoursRequirement || 0,
             hoursLDC: user?.hoursLDC || false
         },
-        onSubmit: excuteAsyncAction,
-        validateOnMount: true,
-        validationSchema: generateProfileFormSchema()
+        resolver: zodResolver(generateProfileFormSchema())
     });
+
+    /**
+     * Handles the invalid form submission by showing the first form error.
+     *
+     * @param {FieldErrors<Omit<ProfileData, 'pioner'> & { pioner: string }>} errors - The errors of the form.
+     * @return {void} This function does not return anything.
+     */
+    const handleInvalid = (errors: FieldErrors<Omit<ProfileData, 'pioner'> & { pioner: string }>): void => {
+        toasterAdapter.showFormError(flattenFormErrors(errors), { bottomOffset: UnistylesRuntime.getTheme().margins.xs });
+    }
+
+    /**
+     * Handles the form submission casting the pioner to its union type
+     * since it was already validated against the pioners options.
+     *
+     * @param {Omit<ProfileData, 'pioner'> & { pioner: string }} values - The values of the form.
+     * @return {Promise<void>} A promise that resolves when the action is completed.
+     */
+    const onSubmit = async (values: Omit<ProfileData, 'pioner'> & { pioner: string }): Promise<void> => {
+        await executeAsyncAction(values as ProfileData);
+    }
 
     /**
      * Handles selecting a value from the hours requirement dropdown, setting the hoursRequirement
@@ -68,7 +94,7 @@ export const ProfileForm = (): JSX.Element => {
      */
     const handleSelect = (value: string): void => {
         setFieldValue('hoursRequirement', HOURS_REQUIREMENTS[value as keyof typeof HOURS_REQUIREMENTS] || 0);
-        setFieldValue('precursor', value);
+        setFieldValue('pioner', value);
         setEditHoursRequirement(false);
     }
 
@@ -79,22 +105,23 @@ export const ProfileForm = (): JSX.Element => {
      * @return {void} This function does not return anything.
      */
     const handlePress = (): void => {
-        if (isValid) handleSubmit();
-        else toasterAdapter.showFormError(errors, { bottomOffset: margins.xs });
+        handleSubmit(onSubmit, handleInvalid)();
     }
 
     return (
-        <View style={{ ...themeStyles.formContainer, justifyContent: 'flex-start' }}>
+        <View style={[ themeStyles.formContainer, { justifyContent: 'flex-start' } ]}>
 
             {/* Name field */}
             <FormField
                 autoCapitalize="none"
                 editable={ !isLoading }
                 leftIcon={
-                    <Ionicons
-                        color={ colors.icon }
+                    <UniIonicons
                         name="person-outline"
-                        size={ fontSizes.icon }
+                        uniProps={ (theme) => ({
+                            color: theme.colors.icon,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 }
                 label={ translate('forms.labels.name') }
@@ -108,10 +135,12 @@ export const ProfileForm = (): JSX.Element => {
                 autoCapitalize="none"
                 editable={ !isLoading }
                 leftIcon={
-                    <Ionicons
-                        color={ colors.icon }
+                    <UniIonicons
                         name="people-outline"
-                        size={ fontSizes.icon }
+                        uniProps={ (theme) => ({
+                            color: theme.colors.icon,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 }
                 label={ translate('forms.labels.surname') }
@@ -120,40 +149,44 @@ export const ProfileForm = (): JSX.Element => {
                 value={ values.surname }
             />
 
-            {/* Precursor field */}
+            {/* Pioner field */}
             <FormSelect
                 icon={
-                    <Ionicons
-                        color={ colors.icon }
+                    <UniIonicons
                         name="briefcase-outline"
-                        size={ fontSizes.icon }
+                        uniProps={ (theme) => ({
+                            color: theme.colors.icon,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 }
-                items={ PRECURSORS_OPTIONS }
+                items={ PIONERS_OPTIONS }
                 label={ translate('forms.labels.pioner') }
                 onChange={ handleSelect }
                 placeholder={ translate('forms.placeholders.selectOne') }
                 style={{ marginBottom: 0 }}
                 title={ translate('modals.auth.titles.selectPioneer') }
-                value={ values.precursor }
+                value={ values.pioner }
             />
 
-            { (values.precursor !== precursors.NINGUNO) && (
+            { (values.pioner !== pioners.NINGUNO) && (
                 <>
                     {/* Hours requirement field */}
                     <FormField
                         autoCapitalize="none"
                         editable={ editHoursRequirement && !isLoading }
                         leftIcon={
-                            <Ionicons
-                                color={ colors.icon }
+                            <UniIonicons
                                 name="time-outline"
-                                size={ fontSizes.icon }
+                                uniProps={ (theme) => ({
+                                    color: theme.colors.icon,
+                                    size: theme.fontSizes.icon
+                                }) }
                             />
                         }
                         label={ translate('forms.labels.hoursRequirement') }
                         placeholder={ authPlaceholders.HOURS_REQUIREMENT }
-                        style={{ marginBottom: 0, marginTop: margins.sm }}
+                        style={ styles.hoursField }
                         onChangeText={ handleChange('hoursRequirement') }
                         value={ values.hoursRequirement.toString() }
                     />
@@ -163,7 +196,7 @@ export const ProfileForm = (): JSX.Element => {
                         onPress={ () => setEditHoursRequirement(!editHoursRequirement) }
                         status={ editHoursRequirement ? 'checked' : 'unchecked' }
                         label={ translate('forms.checkboxes.auth.editHoursRequirement') }
-                        style={{ marginBottom: 0, marginTop: margins.md }}
+                        style={ styles.checkboxSpacing }
                     />
                 </>
             ) }
@@ -172,20 +205,22 @@ export const ProfileForm = (): JSX.Element => {
                 onPress={ () => setFieldValue('hoursLDC', !values.hoursLDC) }
                 status={ values.hoursLDC ? 'checked' : 'unchecked' }
                 label={ translate('forms.checkboxes.auth.ldcParticipation') }
-                style={{ marginBottom: 0, marginTop: margins.md }}
+                style={ styles.checkboxSpacing }
             />
 
             {/* Submit button */}
             <Button
                 disabled={ isLoading }
                 icon={ (isLoading) && (
-                    <ActivityIndicator
-                        color={ colors.contentHeader }
-                        size={ fontSizes.icon }
+                    <UniActivityIndicator
+                        uniProps={ (theme) => ({
+                            color: theme.colors.contentHeader,
+                            size: theme.fontSizes.icon
+                        }) }
                     />
                 ) }
                 onPress={ handlePress }
-                pressableStyle={{ marginBottom: top, marginTop: margins.xl }}
+                pressableStyle={ styles.submitButton }
                 text={ translate('forms.actions.save') }
             />
         </View>
