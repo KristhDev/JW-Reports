@@ -1,3 +1,3 @@
 export * from './AddOrEditPreaching';
-export * from './PrecursorHome';
+export * from './PionerHome';
 export * from './PublisherHome';

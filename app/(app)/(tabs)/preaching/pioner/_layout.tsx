@@ -1,12 +1,12 @@
-import { useEffect } from 'react';
+import { ReactNode, useEffect } from 'react'
 import { Redirect, Stack, useRouter } from 'expo-router';
-import { useStyles } from 'react-native-unistyles';
+import { useUnistyles } from 'react-native-unistyles';
 
 /* Config */
 import { timeAdapter, toasterAdapter } from '@config/di';
 
 /* Constants */
-import { precursors } from '@application/constants/utils';
+import { pioners } from '@application/constants/utils';
 
 /* Components */
 import { Header, HeaderButtons } from '@ui/components';
@@ -18,18 +18,19 @@ import { useNetwork } from '@shared/hooks';
 import { useTranslation } from '@ui/hooks';
 import { Characters } from '@utils';
 
-export default function PrecursorLayout(): JSX.Element {
+export default function PionerLayout(): ReactNode {
     const router = useRouter();
-    const { theme: { colors } } = useStyles();
 
-    const { state: { user } } = useAuth();
+    const { colors } = useUnistyles().theme;
 
-    const { state: { selectedDate, seletedPreaching }, loadPreachings, setSelectedDate } = usePreaching();
+    const { user } = useAuth();
+
+    const { selectedDate, selectedPreaching, loadPreachings, setSelectedDate } = usePreaching();
     const { wifi } = useNetwork();
     const { translate } = useTranslation();
 
     const addOrEditPreachingTitle = translate('navigation.titles.preaching', {
-        action: (seletedPreaching.id !== '')
+        action: (selectedPreaching.id !== '')
             ? translate('forms.actions.edit')
             : translate('forms.actions.add')
     });
@@ -50,7 +51,7 @@ export default function PrecursorLayout(): JSX.Element {
         loadPreachings(selectedDate);
     } ,[ selectedDate ]);
 
-    if (user.precursor === precursors.NINGUNO) return (<Redirect href="/(app)/(tabs)/preaching/publisher" />);
+    if (user.pioner === pioners.NINGUNO) return (<Redirect href="/(app)/(tabs)/preaching/publisher" />);
 
     return (
         <Stack
@@ -94,8 +95,8 @@ export default function PrecursorLayout(): JSX.Element {
                             title={ options.title }
                         >
                             <HeaderButtons
-                                deleteButton={ seletedPreaching.id !== '' }
-                                onPressDeleteButton={ () => router.navigate('/(app)/(tabs)/preaching/precursor/delete-preaching-modal') }
+                                deleteButton={ selectedPreaching.id !== '' }
+                                onPressDeleteButton={ () => router.navigate('/(app)/(tabs)/preaching/pioner/delete-preaching-modal') }
                             />
                         </Header>
                     ),
@@ -103,7 +104,7 @@ export default function PrecursorLayout(): JSX.Element {
                 }}
             />
 
-            <Stack.Screen 
+            <Stack.Screen
                 name="report-modal"
                 options={{
                     animation: 'fade',
@@ -113,7 +114,7 @@ export default function PrecursorLayout(): JSX.Element {
                 }}
             />
 
-            <Stack.Screen 
+            <Stack.Screen
                 name="preaching-info-modal"
                 options={{
                     animation: 'fade',
@@ -123,7 +124,7 @@ export default function PrecursorLayout(): JSX.Element {
                 }}
             />
 
-            <Stack.Screen 
+            <Stack.Screen
                 name="delete-preaching-modal"
                 options={{
                     animation: 'fade',

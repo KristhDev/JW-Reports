@@ -1,14 +1,14 @@
-import React, { useState } from 'react';
+import { ReactNode, useState } from 'react'
 import { ActivityIndicator, ScrollView, useWindowDimensions, RefreshControl } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
+import { withUnistyles } from 'react-native-unistyles';
 import { useRouter } from 'expo-router';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* DI */
 import { timeAdapter } from '@config/di';
 
 /* Features */
-import { INIT_PREACHING } from '@application/features/preaching';
+import { INIT_PREACHING } from '@application/stores';
 
 /* Components */
 import { PreachingTable } from '../../components';
@@ -20,24 +20,28 @@ import { usePreaching } from '../../hooks';
 import { useTranslation } from '@ui/hooks';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
+
+const UniActivityIndicator = withUnistyles(ActivityIndicator);
+const UniFab = withUnistyles(Fab);
+const UniIonicons = withUnistyles(Ionicons);
 
 /**
  * This screen is in charge of grouping the components to list the preaching days by
  * selectedDate, in addition to being the main screen that is shown to the
  * authenticated user.
  *
- * @return {JSX.Element} rendered component to show list of preaching days
+ * @return {ReactNode} rendered component to show list of preaching days
  */
-const Home = (): JSX.Element => {
+const Home = (): ReactNode => {
     const [ isRefreshing, setIsRefreshing ] = useState<boolean>(false);
     const { height } = useWindowDimensions();
 
     const router = useRouter();
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
 
-    const { state: { user } } = useAuth();
-    const { state: { selectedDate, preachings, isPreachingsLoading }, setSelectedPreaching, loadPreachings } = usePreaching();
+    const { user } = useAuth();
+    const { selectedDate, preachings, isPreachingsLoading, setSelectedPreaching, loadPreachings } = usePreaching();
     const { translate } = useTranslation();
 
     const month = timeAdapter.format(selectedDate, timeAdapter.formats.MONTH_NAME).toUpperCase();
@@ -60,7 +64,7 @@ const Home = (): JSX.Element => {
             finalHour: new Date().toString()
         });
 
-        router.navigate('/(app)/(tabs)/preaching/precursor/add-or-edit');
+        router.navigate('/(app)/(tabs)/preaching/pioner/add-or-edit');
     }
 
     /**
@@ -77,7 +81,7 @@ const Home = (): JSX.Element => {
     return (
         <>
             <ScrollView
-                contentContainerStyle={{ alignItems: 'center', paddingHorizontal: margins.xs, paddingTop: margins.md, paddingBottom: 100 }}
+                contentContainerStyle={ themeStyles.homeScrollContent }
                 refreshControl={
                     <RefreshControl
                         colors={[ '#000' ]}
@@ -90,16 +94,18 @@ const Home = (): JSX.Element => {
                 <Title
                     containerStyle={ themeStyles.titleContainer }
                     text={ title }
-                    textStyle={{ fontSize: fontSizes.md, marginLeft: 4 }}
+                    textStyle={[ themeStyles.screenTitleMd, styles.titleText ]}
                 />
 
                 {/* If the preachings are loading, show a loading indicator */}
                 { (isPreachingsLoading) && (
-                    <ActivityIndicator
-                        color={ colors.button }
-                        size={ fontSizes.xxl }
+                    <UniActivityIndicator
                         style={{ marginTop: height * 0.32 }}
                         testID="home-loading"
+                        uniProps={ (theme) => ({
+                            color: theme.colors.button,
+                            size: theme.fontSizes.xxl
+                        }) }
                     />
                 ) }
 
@@ -118,47 +124,59 @@ const Home = (): JSX.Element => {
             </ScrollView>
 
             { ((currentMonth === month) && preachings.length > 0 && Boolean(user?.hoursRequirement) && user?.hoursRequirement > 0) && (
-                <Fab
-                    color={ colors.button }
+                <UniFab
                     icon={
-                        <Ionicons
-                            color={ colors.contentHeader }
+                        <UniIonicons
                             name="information-circle-outline"
-                            size={ (fontSizes.xl + 1) }
+                            uniProps={ (theme) => ({
+                                color: theme.colors.contentHeader,
+                                size: (theme.fontSizes.xl + 1)
+                            }) }
                         />
                     }
-                    onPress={ () => router.navigate('/(app)/(tabs)/preaching/precursor/preaching-info-modal') }
-                    style={{ ...themeStyles.fabBottomRight, bottom: 150 }}
-                    touchColor="rgba(0, 0, 0, 0.15)"
+                    onPress={ () => router.navigate('/(app)/(tabs)/preaching/pioner/preaching-info-modal') }
+                    style={[ themeStyles.fabBottomRight, styles.fabInfo ]}
+                    uniProps={ (theme) => ({
+                        color: theme.colors.button,
+                        touchColor: 'rgba(0, 0, 0, 0.15)'
+                    }) }
                 />
             ) }
 
-            <Fab
-                color={ colors.button }
+            <UniFab
                 icon={
-                    <Ionicons
-                        color={ colors.contentHeader }
+                    <UniIonicons
                         name="reader-outline"
-                        size={ fontSizes.xl }
+                        uniProps={ (theme) => ({
+                            color: theme.colors.contentHeader,
+                            size: theme.fontSizes.xl
+                        }) }
                     />
                 }
-                onPress={ () => router.navigate('/(app)/(tabs)/preaching/precursor/report-modal') }
-                style={{ ...themeStyles.fabBottomRight, bottom: 84 }}
-                touchColor="rgba(0, 0, 0, 0.15)"
+                onPress={ () => router.navigate('/(app)/(tabs)/preaching/pioner/report-modal') }
+                style={[ themeStyles.fabBottomRight, styles.fabReport ]}
+                uniProps={ (theme) => ({
+                    color: theme.colors.button,
+                    touchColor: 'rgba(0, 0, 0, 0.15)'
+                }) }
             />
 
-            <Fab
-                color={ colors.button }
+            <UniFab
                 icon={
-                    <Ionicons
-                        color={ colors.contentHeader }
+                    <UniIonicons
                         name="add-circle-outline"
-                        size={ fontSizes.xl }
+                        uniProps={ (theme) => ({
+                            color: theme.colors.contentHeader,
+                            size: theme.fontSizes.xl
+                        }) }
                     />
                 }
                 onPress={ handleNavigate }
                 style={ themeStyles.fabBottomRight }
-                touchColor="rgba(0, 0, 0, 0.15)"
+                uniProps={ (theme) => ({
+                    color: theme.colors.button,
+                    touchColor: 'rgba(0, 0, 0, 0.15)'
+                }) }
             />
         </>
     );

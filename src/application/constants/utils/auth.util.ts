@@ -1,6 +1,6 @@
-import { Precursor } from '@infrastructure/interfaces';
+import { Pioner } from '@infrastructure/interfaces';
 
-export const precursors: Record<Uppercase<Precursor>, Precursor> = {
+export const pioners: Record<Uppercase<Pioner>, Pioner> = {
     AUXILIAR: 'auxiliar',
     ESPECIAL: 'especial',
     NINGUNO: 'ninguno',

@@ -1,4 +1,4 @@
-import { Precursor } from './auth.interfaces';
+import { Pioner } from './auth.interfaces';
 
 /**
  * Type representing the valid participate in ministry values that can be used in the Preaching object.
@@ -59,7 +59,7 @@ export type ReamainingOfHoursRequirement = {
 
 export interface PreachingReportOptions {
     username: string;
-    precursor: Precursor;
+    pioner: Pioner;
     month: string;
     hours: number;
     hoursLDC: number;
