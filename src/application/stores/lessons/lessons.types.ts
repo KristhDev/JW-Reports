@@ -1,5 +1,5 @@
 import { LessonEntity, LessonWithCourseEntity } from '@domain/entities';
-import { Pagination } from '@ui/interfaces';
+import { Pagination } from '@domain/types';
 
 /**
  * Defining the structure of the LessonsStoreState object.

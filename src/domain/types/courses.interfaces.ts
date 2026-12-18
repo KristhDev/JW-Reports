@@ -1,4 +1,4 @@
-import { CourseFilter } from '@courses/interfaces';
+import { CourseFilter } from './filters.types';
 import { LessonEndpoint } from './lessons.interfaces';
 
 /**

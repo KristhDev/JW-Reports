@@ -1,4 +1,4 @@
-import { ToastOptions } from '@application/context';
+import { ToastOptions } from '@domain/types';
 
 export abstract class ToasterAdapterContract {
     public abstract showError(error: unknown, options?: ToastOptions): void;

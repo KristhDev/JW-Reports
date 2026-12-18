@@ -3,7 +3,7 @@ import { DeviceImageServiceContract, PdfRevisitsTemplateServiceContract } from '
 
 import { RevisitEntity } from '@domain/entities';
 
-import { RevisitsTemplateOptions } from '@infrastructure/interfaces';
+import { RevisitsTemplateOptions } from '@domain/types';
 
 export class PdfRevisitsTemplateService implements PdfRevisitsTemplateServiceContract {
     constructor (

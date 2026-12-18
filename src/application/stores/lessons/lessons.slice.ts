@@ -1,25 +1,15 @@
 import { StateCreator } from 'zustand';
 
 /* Entities */
-import { LessonEntity } from '@domain/entities';
+import { INIT_COURSE, INIT_LESSON } from '@domain/entities';
+
+export { INIT_LESSON };
 
 /* Interfaces */
 import { LessonsSlice, LessonsStoreState } from './lessons.types';
 
-import { INIT_COURSE } from '../courses';
-import { SorterUtil } from '@utils';
+import { SorterUtil } from '@domain/utils';
 import { AppStore } from '../store';
-
-/* Initial lesson */
-export const INIT_LESSON: LessonEntity = {
-    id: '',
-    courseId: '',
-    description: '',
-    nextLesson: new Date().toISOString(),
-    done: false,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-}
 
 /* Initial state */
 export const LESSONS_INITIAL_STATE: LessonsStoreState = {

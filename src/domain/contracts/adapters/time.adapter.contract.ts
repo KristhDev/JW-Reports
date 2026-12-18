@@ -1,4 +1,4 @@
-import { Formats, LocaleValue } from '@infrastructure/interfaces';
+import { Formats, LocaleValue } from '@domain/types';
 
 export abstract class TimeAdapterContract {
     public abstract readonly formats: Formats;

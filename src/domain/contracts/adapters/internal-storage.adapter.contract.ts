@@ -1,4 +1,4 @@
-import { EncodingValue, RenameOptions } from '@infrastructure/interfaces';
+import { EncodingValue, RenameOptions } from '@domain/types';
 
 export abstract class InternalStorageAdapterContract {
     public abstract deleteFile(path: string): Promise<void>;

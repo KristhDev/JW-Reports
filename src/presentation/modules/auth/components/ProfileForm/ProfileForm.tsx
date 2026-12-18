@@ -9,7 +9,7 @@ import Ionicons from '@react-native-vector-icons/ionicons';
 import { publisherService, placeholdersService, toasterAdapter } from '@config/di';
 
 /* Constants */
-import { HOURS_REQUIREMENTS, pioners } from '@application/constants/utils';
+import { HOURS_REQUIREMENTS, pioners } from '@domain/constants';
 
 /* Components */
 import { Button, Checkbox, FormField, FormSelect } from '@ui/components';

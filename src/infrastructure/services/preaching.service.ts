@@ -18,7 +18,7 @@ import { PreachingEntity } from '@domain/entities';
 import { PreachingMapper } from '@domain/mappers';
 
 /* Interfaces */
-import { PreachingEndpoint } from '@infrastructure/interfaces';
+import { PreachingEndpoint } from '@domain/types';
 
 export class PreachingService implements PreachingServiceContract {
     constructor(
@@ -46,7 +46,7 @@ export class PreachingService implements PreachingServiceContract {
             );
         }
 
-        return PreachingMapper.preachingEndpointToPreachingEntity(result.data);
+        return PreachingMapper.toEntity(result.data);
     }
 
     /**
@@ -100,7 +100,7 @@ export class PreachingService implements PreachingServiceContract {
             );
         }
 
-        return result.data.map(PreachingMapper.preachingEndpointToPreachingEntity);
+        return result.data.map(PreachingMapper.toEntity);
     }
 
     /**
@@ -125,7 +125,7 @@ export class PreachingService implements PreachingServiceContract {
             );
         }
 
-        return result.data.map(PreachingMapper.preachingEndpointToPreachingEntity);
+        return result.data.map(PreachingMapper.toEntity);
     }
 
     /**
@@ -153,6 +153,6 @@ export class PreachingService implements PreachingServiceContract {
             );
         }
 
-        return PreachingMapper.preachingEndpointToPreachingEntity(result.data);
+        return PreachingMapper.toEntity(result.data);
     }
 }

@@ -3,7 +3,7 @@ import { persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
 
 /* Constants */
-import { storageKeys } from '@application/constants/utils';
+import { storageKeys } from '@application/constants';
 
 /* Persistor */
 import { storePersistor } from './persistor';

@@ -1,4 +1,4 @@
-import { Pagination } from '@ui/interfaces';
+import { Pagination } from './pagination.types';
 
 export interface PaginateOptions<F = any> {
     filter?: F

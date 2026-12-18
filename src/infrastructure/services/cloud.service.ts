@@ -10,7 +10,7 @@ import { CloudServiceContract } from '@domain/contracts/services';
 import { CloudError } from '@domain/errors';
 
 /* Interfaces */
-import { DeleteImageOptions, UploadImageOptions } from '@infrastructure/interfaces';
+import { DeleteImageOptions, UploadImageOptions } from '@domain/types';
 
 export class CloudService implements CloudServiceContract {
     /**

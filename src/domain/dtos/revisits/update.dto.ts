@@ -1,8 +1,8 @@
-/* DI */
-import { timeAdapter } from '@config/di';
+/* Utils */
+import { toSqlDateTime } from '@domain/utils';
 
 /* Interfaces */
-import { RevisitFormValues } from '@revisits/interfaces';
+import { RevisitFormValues } from '@domain/types';
 
 export interface UpdateRevisitDtoValues extends RevisitFormValues {
     photo?: string;
@@ -29,9 +29,9 @@ export class UpdateRevisitDto {
             values.personName,
             values.about,
             values.address,
-            timeAdapter.format(values.nextVisit, timeAdapter.formats.SQL_DATETIME),
+            toSqlDateTime(values.nextVisit),
             values?.photo || null,
-            timeAdapter.format(new Date(), timeAdapter.formats.SQL_DATETIME),
+            toSqlDateTime(new Date()),
         );
     }
 }

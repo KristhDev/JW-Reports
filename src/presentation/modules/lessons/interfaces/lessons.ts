@@ -1,15 +1,7 @@
+import type { LessonFormValues } from '@domain/types';
 import { UtilFunctions } from '@shared/interfaces';
 
-/**
- * Defining the structure of the LessonFormValues object.
- *
- * @property {string} description - The description of the lesson
- * @property {Date} nextLesson - The next lesson of the course
- */
-export interface LessonFormValues {
-    description: string;
-    nextLesson: Date;
-}
+export type { LessonFormValues };
 
 export interface SaveOrUpdateLessonOptions {
     values: LessonFormValues;

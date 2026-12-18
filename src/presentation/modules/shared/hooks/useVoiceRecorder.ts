@@ -4,10 +4,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { messagesService, toasterAdapter, voiceRecorderAdapter } from '@config/di';
 
 /* Constants */
-import { permissionsStatus } from '@application/constants/utils';
+import { permissionsStatus } from '@domain/constants';
 
 /* Interfaces */
-import { SpeakerLanguageKey } from '@infrastructure/interfaces';
+import { SpeakerLanguageKey } from '@domain/types';
 
 /* Hooks */
 import usePermissions from './usePermissions';

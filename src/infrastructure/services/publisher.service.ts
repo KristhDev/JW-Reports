@@ -2,9 +2,9 @@ import { TranslationAdapterContract } from '@domain/contracts/adapters';
 
 import { PublisherServiceContract } from '@domain/contracts/services';
 
-import { ItemOption, ParticipateInMinistryItem } from '@infrastructure/interfaces';
+import { ItemOption, ParticipateInMinistryItem } from '@domain/types';
 
-import { Characters } from '@utils';
+import { Characters } from '@domain/utils';
 
 export class PublisherService implements PublisherServiceContract {
     constructor(

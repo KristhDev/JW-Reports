@@ -1,4 +1,4 @@
-import { CourseFilter } from '@courses/interfaces';
+import type { CourseFilter } from '../types';
 
 export const coursesFilters: Record<Uppercase<CourseFilter>, CourseFilter> = {
     ACTIVE: 'active',

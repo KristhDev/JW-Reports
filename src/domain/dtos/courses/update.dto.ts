@@ -1,8 +1,8 @@
-/* DI */
-import { timeAdapter } from '@config/di';
+/* Utils */
+import { toSqlDateTime } from '@domain/utils';
 
 /* Interfaces */
-import { CourseFormValues } from '@courses/interfaces';
+import { CourseFormValues } from '@domain/types';
 
 export type UpdateCourseDtoValues = CourseFormValues;
 
@@ -27,7 +27,7 @@ export class UpdateCourseDto {
             values.personAbout,
             values.personAddress,
             values.publication,
-            timeAdapter.format(new Date(), timeAdapter.formats.SQL_DATETIME)
+            toSqlDateTime(new Date())
         );
     }
 }

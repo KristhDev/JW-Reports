@@ -10,7 +10,7 @@ import {
 } from '@config/di';
 
 /* Constants */
-import { pioners } from '@application/constants/utils';
+import { pioners } from '@domain/constants';
 
 /* Stores */
 import { INIT_COURSE, useStore } from '@application/stores';

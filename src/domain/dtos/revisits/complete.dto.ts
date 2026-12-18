@@ -1,5 +1,5 @@
-/* DI */
-import { timeAdapter } from '@config/di';
+/* Utils */
+import { toSqlDateTime } from '@domain/utils';
 
 export class CompleteRevisitDto {
 
@@ -14,6 +14,6 @@ export class CompleteRevisitDto {
      * @returns {CompleteRevisitDto} The new CompleteRevisitDto.
      */
     public static create(done: boolean): CompleteRevisitDto {
-        return new CompleteRevisitDto(done, timeAdapter.format(new Date(), timeAdapter.formats.SQL_DATETIME));
+        return new CompleteRevisitDto(done, toSqlDateTime(new Date()));
     }
 }

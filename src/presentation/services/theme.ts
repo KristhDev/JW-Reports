@@ -1,5 +1,5 @@
 /* Constants */
-import { themes } from '@application/constants/utils';
+import { themes } from '@domain/constants';
 
 /* Contracts */
 import { TranslationAdapterContract } from '@domain/contracts/adapters';

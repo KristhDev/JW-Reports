@@ -1,7 +1,7 @@
 import { PersistStorage, StorageValue } from 'zustand/middleware';
 
-import { mmkvStorage } from '@infrastructure/adapters/storage.adapter';
-import { storageKeys } from '@application/constants/utils';
+import { storageAdapter } from '@config/di';
+import { storageKeys } from '@application/constants';
 
 /*
  * Slices persisted by the previous redux-persist implementation, mapped to
@@ -55,7 +55,7 @@ const flattenState = (raw: Record<string, any>): Record<string, any> => {
 };
 
 const readJson = (key: string): any => {
-    const raw = mmkvStorage.getString(key);
+    const raw = storageAdapter.getItem(key);
     if (!raw) return null;
 
     try {
@@ -103,10 +103,10 @@ export const storePersistor: PersistStorage<any> = {
     },
 
     setItem: (name: string, value: StorageValue<any>): void => {
-        mmkvStorage.set(name, JSON.stringify(value));
+        storageAdapter.setItem(name, JSON.stringify(value));
     },
 
     removeItem: (name: string): void => {
-        mmkvStorage.remove(name);
+        storageAdapter.removeItem(name);
     }
 }

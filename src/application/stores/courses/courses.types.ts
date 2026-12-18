@@ -2,8 +2,8 @@
 import { CourseEntity, LessonEntity } from '@domain/entities';
 
 /* Types */
-import { CourseFilter } from '@courses/interfaces';
-import { Pagination } from '@ui/interfaces';
+import { CourseFilter } from '@domain/types';
+import { Pagination } from '@domain/types';
 
 /**
  * Defining the structure of the CoursesStoreState object.

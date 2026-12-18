@@ -2,8 +2,8 @@ import { ActiveOrSuspendCourseDto, CreateCourseDto, FinishOrStartCourseDto, Upda
 
 import { CourseEntity, CourseWithLessonsEntity } from '@domain/entities';
 
-import { CourseFilter } from '@courses/interfaces';
-import { CourseFilterItem, PaginateOptions } from '@infrastructure/interfaces';
+import { CourseFilter } from '@domain/types';
+import { CourseFilterItem, PaginateOptions } from '@domain/types';
 
 export abstract class CoursesServiceContract {
     public abstract get coursesFiltersItems(): CourseFilterItem[];

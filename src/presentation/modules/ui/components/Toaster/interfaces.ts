@@ -1,6 +1,6 @@
 import { StyleProp, TextStyle, ViewStyle } from 'react-native';
 
-import { ToastAction } from '@application/context';
+import { ToastAction } from '@domain/types';
 
 export interface ToasterProps {
     cancelAction?: ToastAction;

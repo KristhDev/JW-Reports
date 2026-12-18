@@ -2,12 +2,12 @@ import { CourseEntity } from '@domain/entities';
 
 import { LessonMapper } from './lesson.mapper';
 
-import { CourseEndpoint } from '@infrastructure/interfaces';
+import { CourseEndpoint } from '@domain/types';
 
 export class CourseMapper {
-    public static courseEndpointToCourseEntity(course: CourseEndpoint): CourseEntity {
+    public static toEntity(course: CourseEndpoint): CourseEntity {
         const lastLesson = course.lessons && course.lessons.length > 0 
-            ? LessonMapper.lessonEndpointToLessonEntity(course.lessons[0]) 
+            ? LessonMapper.toEntity(course.lessons[0]) 
             : undefined;
 
         return {

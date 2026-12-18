@@ -3,7 +3,7 @@ import { PdfPreachingsTemplateServiceContract } from '@domain/contracts/services
 
 import { PreachingReportModel } from '@domain/models';
 
-import { PreachingsTemplateOptions } from '@infrastructure/interfaces';
+import { PreachingsTemplateOptions } from '@domain/types';
 
 export class PdfPreachingsTemplateService implements PdfPreachingsTemplateServiceContract {
     constructor (

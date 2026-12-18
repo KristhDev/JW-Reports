@@ -9,10 +9,10 @@ import { localizationAdapter, timeAdapter } from '@config/di';
 import { useStore } from '@application/stores';
 
 /* Constants */
-import { languagesCodes, validLanguagesCodes } from '@application/constants/utils';
+import { languagesCodes, validLanguagesCodes } from '@domain/constants';
 
 /* Interfaces */
-import { Languages } from '@infrastructure/interfaces';
+import { Languages } from '@domain/types';
 
 const useUI = () => {
     const activeFormField = useStore((state) => state.activeFormField);

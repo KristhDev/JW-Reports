@@ -16,7 +16,7 @@ import { useTranslation } from '@ui/hooks';
 import { CourseCardProps } from './interfaces';
 
 /* Utils */
-import { Characters } from '@utils';
+import { Characters } from '@domain/utils';
 
 /* Styles */
 import { styles } from './styles';

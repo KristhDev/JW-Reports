@@ -6,7 +6,7 @@ import { useUnistyles } from 'react-native-unistyles';
 import { toasterAdapter } from '@config/di';
 
 /* Constants */
-import { pioners } from '@application/constants/utils';
+import { pioners } from '@domain/constants';
 
 /* Components */
 import { Header, HeaderButtons } from '@ui/components';

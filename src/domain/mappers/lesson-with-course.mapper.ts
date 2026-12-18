@@ -2,16 +2,16 @@ import { LessonWithCourseEntity } from '@domain/entities';
 
 import { CourseMapper } from './course.mapper';
 
-import { LessonWithCourseEndpoint } from '@infrastructure/interfaces';
+import { LessonWithCourseEndpoint } from '@domain/types';
 
 export class LessonWithCourseMapper {
-    public static lessonWithCourseEndpointToLessonWithCourseEntity(
+    public static toEntity(
         lessonWithCourseEndpoint: LessonWithCourseEndpoint
     ): LessonWithCourseEntity {
         return {
             id: lessonWithCourseEndpoint.id,
             courseId: lessonWithCourseEndpoint.course_id,
-            course: CourseMapper.courseEndpointToCourseEntity(lessonWithCourseEndpoint.courses),
+            course: CourseMapper.toEntity(lessonWithCourseEndpoint.courses),
             description: lessonWithCourseEndpoint.description,
             nextLesson: lessonWithCourseEndpoint.next_lesson,
             done: lessonWithCourseEndpoint.done,

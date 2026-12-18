@@ -15,7 +15,7 @@ import {
     PionerMessages,
     RevisitsMessages,
     SupabaseMessages
-} from '@infrastructure/interfaces';
+} from '@domain/types';
 
 export class MessagesService implements MessagesServiceContract {
     constructor(

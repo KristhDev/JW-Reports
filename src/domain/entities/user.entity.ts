@@ -1,5 +1,5 @@
 /* Interfaces */
-import { Pioner } from '@infrastructure/interfaces';
+import { Pioner } from '@domain/types';
 
 export interface UserEntity {
     id: string;

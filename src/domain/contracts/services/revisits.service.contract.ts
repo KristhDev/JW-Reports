@@ -2,8 +2,8 @@ import { CompleteRevisitDto, CreateRevisitDto, UpdateRevisitDto } from '@domain/
 
 import { RevisitEntity } from '@domain/entities';
 
-import { PaginateOptions, RevisitFilterItem } from '@infrastructure/interfaces';
-import { RevisitFilter } from '@revisits/interfaces';
+import { PaginateOptions, RevisitFilterItem } from '@domain/types';
+import { RevisitFilter } from '@domain/types';
 
 export abstract class RevisitsServiceContract {
     public abstract get revisitsFiltersItems(): RevisitFilterItem[];

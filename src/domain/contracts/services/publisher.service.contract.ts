@@ -1,4 +1,4 @@
-import { ItemOption, ParticipateInMinistryItem } from '@infrastructure/interfaces';
+import { ItemOption, ParticipateInMinistryItem } from '@domain/types';
 
 export abstract class PublisherServiceContract {
     public abstract get MINISTRY_PARTICIPATIONS(): ParticipateInMinistryItem[];

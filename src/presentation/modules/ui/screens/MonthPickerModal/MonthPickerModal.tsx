@@ -17,7 +17,7 @@ import { useTranslation } from '@ui/hooks';
 import { MonthPickerModalProps } from './interfaces';
 
 /* Utils */
-import { Characters } from '@utils';
+import { Characters } from '@domain/utils';
 
 /* Theme */
 import { themeStyles } from '@theme/styles';

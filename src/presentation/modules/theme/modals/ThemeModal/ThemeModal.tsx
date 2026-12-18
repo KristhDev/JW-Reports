@@ -4,7 +4,7 @@ import { ReactNode, FC } from 'react'
 import { themeService } from '@config/di';
 
 /* Context */
-import { Theme } from '@application/context';
+import { Theme } from '@context';
 
 /* Screens */
 import { OptionsModal } from '@ui/screens';

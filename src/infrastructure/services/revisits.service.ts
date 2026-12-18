@@ -1,8 +1,8 @@
 /* Config */
 import { supabase } from '@config/supabase';
 
-/* Features */
-import { INIT_REVISIT } from '@application/stores';
+/* Entities */
+import { INIT_REVISIT } from '@domain/entities';
 
 /* Contracts */
 import { TranslationAdapterContract } from '@domain/contracts/adapters';
@@ -21,8 +21,8 @@ import { RequestError } from '@domain/errors';
 import { RevisitMapper } from '@domain/mappers';
 
 /* Interfaces */
-import { PaginateOptions, RevisitEndpoint, RevisitFilterItem } from '@infrastructure/interfaces';
-import { RevisitFilter } from '@revisits/interfaces';
+import { PaginateOptions, RevisitEndpoint, RevisitFilterItem } from '@domain/types';
+import { RevisitFilter } from '@domain/types';
 
 export class RevisitsService implements RevisitsServiceContract {
     constructor (
@@ -71,7 +71,7 @@ export class RevisitsService implements RevisitsServiceContract {
             );
         }
 
-        return RevisitMapper.revisitEndpointToRevisitEntity(result.data);
+        return RevisitMapper.toEntity(result.data);
     }
 
     /**
@@ -94,7 +94,7 @@ export class RevisitsService implements RevisitsServiceContract {
             );
         }
 
-        return RevisitMapper.revisitEndpointToRevisitEntity(result.data);
+        return RevisitMapper.toEntity(result.data);
     }
 
     /**
@@ -161,7 +161,7 @@ export class RevisitsService implements RevisitsServiceContract {
             );
         }
 
-        return result.data.map(RevisitMapper.revisitEndpointToRevisitEntity);
+        return result.data.map(RevisitMapper.toEntity);
     }
 
     /**
@@ -186,7 +186,7 @@ export class RevisitsService implements RevisitsServiceContract {
             );
         }
 
-        return result.data.map(RevisitMapper.revisitEndpointToRevisitEntity);
+        return result.data.map(RevisitMapper.toEntity);
     }
 
     /**
@@ -212,7 +212,7 @@ export class RevisitsService implements RevisitsServiceContract {
         }
 
         return (result.data && result.data?.length > 0) 
-            ? RevisitMapper.revisitEndpointToRevisitEntity(result.data[0])
+            ? RevisitMapper.toEntity(result.data[0])
             : INIT_REVISIT;
     }
 
@@ -240,6 +240,6 @@ export class RevisitsService implements RevisitsServiceContract {
             );
         }
 
-        return RevisitMapper.revisitEndpointToRevisitEntity(result.data);
+        return RevisitMapper.toEntity(result.data);
     }
 }

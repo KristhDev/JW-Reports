@@ -1,8 +1,8 @@
-/* DI */
-import { timeAdapter } from '@config/di';
+/* Utils */
+import { toSqlDateTime } from '@domain/utils';
 
 /* Interfaces */
-import { LessonFormValues } from '@lessons/interfaces';
+import { LessonFormValues } from '@domain/types';
 
 export interface CreateLessonDtoValues extends LessonFormValues {
     courseId: string;
@@ -25,7 +25,7 @@ export class CreateLessonDto {
         return new CreateLessonDto(
             values.courseId,
             values.description,
-            timeAdapter.format(values.nextLesson, timeAdapter.formats.SQL_DATETIME)
+            toSqlDateTime(values.nextLesson)
         );
     }
 }

@@ -1,8 +1,8 @@
-import { PermissionStatus } from '@application/stores';
+import { PermissionStatus } from '@domain/types';
 
 import { ImageModel } from '@domain/models'; 
 
-import { CameraType, OpenCameraOptions, OpenPickerOptions } from '@infrastructure/interfaces'; 
+import { CameraType, OpenCameraOptions, OpenPickerOptions } from '@domain/types'; 
 
 export abstract class DeviceImageServiceContract {
     public abstract cameras: Record<Uppercase<CameraType>, CameraType>;

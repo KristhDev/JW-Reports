@@ -7,7 +7,7 @@ import { InternalStorageAdapterContract, PDFAdapterContract } from '@domain/cont
 import { PDFError } from '@domain/errors';
 
 /* Interfaces */
-import { WriteFromHtmlOptions } from '@infrastructure/interfaces';
+import { WriteFromHtmlOptions } from '@domain/types';
 
 export class PDFAdapter implements PDFAdapterContract {
     constructor (

@@ -5,7 +5,7 @@ import { env } from '@config/env';
 import { cloudService, deviceImageService, messagesService, toasterAdapter } from '@config/di';
 
 /* Constants */
-import { permissionsStatus } from '@application/constants/utils';
+import { permissionsStatus } from '@domain/constants';
 
 /* Features */
 import { PermissionStatus } from '@application/stores';

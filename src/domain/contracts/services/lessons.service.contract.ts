@@ -1,7 +1,7 @@
 import { CreateLessonDto, FinishOrStartLessonDto, UpdateLessonDto } from '@domain/dtos';
 
 import { LessonEntity, LessonWithCourseEntity } from '@domain/entities';
-import { PaginateOptions } from '@infrastructure/interfaces';
+import { PaginateOptions } from '@domain/types';
 
 export abstract class LessonsServiceContract {
     public abstract create(createLessonDto: CreateLessonDto): Promise<LessonEntity>;

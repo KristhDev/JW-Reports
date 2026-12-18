@@ -1,9 +1,8 @@
 /* Config */
 import { supabase } from '@config/supabase';
 
-/* Features */
-import { INIT_COURSE } from '@application/stores';
-import { INIT_LESSON } from '@application/stores';
+/* Entities */
+import { INIT_COURSE, INIT_LESSON } from '@domain/entities';
 
 /* Contracts */
 import { LessonsServiceContract } from '@domain/contracts/services';
@@ -21,7 +20,7 @@ import { RequestError } from '@domain/errors';
 import { LessonMapper, LessonWithCourseMapper } from '@domain/mappers';
 
 /* Interfaces */
-import { PaginateOptions, LessonEndpoint, LessonWithCourseEndpoint } from '@infrastructure/interfaces';
+import { PaginateOptions, LessonEndpoint, LessonWithCourseEndpoint } from '@domain/types';
 
 export class LessonsService implements LessonsServiceContract {
     /**
@@ -43,7 +42,7 @@ export class LessonsService implements LessonsServiceContract {
             );
         }
 
-        return LessonMapper.lessonEndpointToLessonEntity(result.data);
+        return LessonMapper.toEntity(result.data);
     }
 
     /**
@@ -107,7 +106,7 @@ export class LessonsService implements LessonsServiceContract {
             );
         }
 
-        return LessonMapper.lessonEndpointToLessonEntity(result.data);
+        return LessonMapper.toEntity(result.data);
     }
 
     /**
@@ -138,7 +137,7 @@ export class LessonsService implements LessonsServiceContract {
             );
         }
 
-        return result.data.map(LessonMapper.lessonEndpointToLessonEntity);
+        return result.data.map(LessonMapper.toEntity);
     }
 
     /**
@@ -162,7 +161,7 @@ export class LessonsService implements LessonsServiceContract {
         }
 
         return (result.data && result.data.length > 0)
-            ? LessonWithCourseMapper.lessonWithCourseEndpointToLessonWithCourseEntity(result.data[0])
+            ? LessonWithCourseMapper.toEntity(result.data[0])
             : { ...INIT_LESSON, course: INIT_COURSE };
     }
 
@@ -189,6 +188,6 @@ export class LessonsService implements LessonsServiceContract {
             );
         }
 
-        return LessonMapper.lessonEndpointToLessonEntity(result.data);
+        return LessonMapper.toEntity(result.data);
     }
 }

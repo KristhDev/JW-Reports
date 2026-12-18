@@ -7,7 +7,7 @@ import { InternalStorageAdapterContract } from '@domain/contracts/adapters';
 import { InternalStorageError } from '@domain/errors';
 
 /* Interfaces */
-import { EncodingValue, RenameOptions } from '@infrastructure/interfaces';
+import { EncodingValue, RenameOptions } from '@domain/types';
 
 export class InternalStorageAdapter implements InternalStorageAdapterContract {
     /**

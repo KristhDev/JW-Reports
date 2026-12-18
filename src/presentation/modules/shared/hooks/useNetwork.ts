@@ -4,7 +4,7 @@ import { use } from 'react';
 import { toasterAdapter } from '@config/di';
 
 /* Context */
-import { NetworkContext, NetworkContextProps } from '@application/context';
+import { NetworkContext, NetworkContextProps } from '@context';
 
 /**
  * A hook that returns the network context.

@@ -18,7 +18,7 @@ import { RequestError } from '@domain/errors';
 import { UserMapper } from '@domain/mappers';
 
 /* Interfaces */
-import { UserEndpoint } from '@infrastructure/interfaces';
+import { UserEndpoint } from '@domain/types';
 
 export class AuthService implements AuthServiceContract {
     /**
@@ -39,7 +39,7 @@ export class AuthService implements AuthServiceContract {
             );
         }
 
-        const userEntity = UserMapper.userEndpointToUserEntity({
+        const userEntity = UserMapper.toEntity({
             ...result.data.user!.user_metadata,
             id: result.data.user!.id,
             email: result.data.user!.email,
@@ -92,7 +92,7 @@ export class AuthService implements AuthServiceContract {
             );
         }
 
-        const user = UserMapper.userEndpointToUserEntity({
+        const user = UserMapper.toEntity({
             ...result.data.user!.user_metadata!,
             id: result.data.user.id,
             email: result.data.user.email!,
@@ -209,7 +209,7 @@ export class AuthService implements AuthServiceContract {
 
         const userEndpoint = result.data.user;
 
-        const user = UserMapper.userEndpointToUserEntity({
+        const user = UserMapper.toEntity({
             ...userEndpoint!.user_metadata!,
             id: userEndpoint.id,
             email: userEndpoint.email!,

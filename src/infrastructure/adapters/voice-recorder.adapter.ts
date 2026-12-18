@@ -1,10 +1,10 @@
 import { ExpoSpeechRecognitionModule } from 'expo-speech-recognition';
 
 /* Constants */
-import { permissionsStatus } from '@application/constants/utils/permissions.util';
+import { permissionsStatus } from '@domain/constants';
 
 /* Features */
-import { PermissionStatus } from '@application/stores';
+import { PermissionStatus } from '@domain/types';
 
 /* Contracts */
 import { VoiceRecorderAdapterContract } from '@domain/contracts/adapters';
@@ -14,7 +14,7 @@ import { MessagesServiceContract } from '@domain/contracts/services';
 import { VoiceRecorderError } from '@domain/errors';
 
 /* Interfaces */
-import { AppMessages, SpeakerLanguageKey, SpeakerLanguages } from '@infrastructure/interfaces';
+import { AppMessages, SpeakerLanguageKey, SpeakerLanguages } from '@domain/types';
 
 export class VoiceRecorderAdapter implements VoiceRecorderAdapterContract {
     public readonly speakerLanguages: SpeakerLanguages = {

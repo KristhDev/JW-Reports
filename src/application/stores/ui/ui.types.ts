@@ -1,4 +1,4 @@
-import { Languages } from '@infrastructure/interfaces';
+import { Languages } from '@domain/types';
 
 export type UserInterface = {
     oldDatetimePicker: boolean;

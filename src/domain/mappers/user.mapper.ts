@@ -1,11 +1,11 @@
-import { pioners } from '@application/constants/utils';
+import { pioners } from '@domain/constants';
 
 import { UserEntity } from '@domain/entities';
 
-import { UserEndpoint } from '@infrastructure/interfaces';
+import { UserEndpoint } from '@domain/types';
 
 export class UserMapper {
-    public static userEndpointToUserEntity(userEndpoint: UserEndpoint): UserEntity {
+    public static toEntity(userEndpoint: UserEndpoint): UserEntity {
         return {
             id: userEndpoint.id,
             name: userEndpoint.name,

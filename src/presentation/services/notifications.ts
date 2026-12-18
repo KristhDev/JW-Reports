@@ -4,7 +4,7 @@ import { LogLevel, OneSignal } from 'react-native-onesignal';
 import { env } from '@config/env';
 
 /* Constants */
-import { permissionsStatus } from '@application/constants/utils';
+import { permissionsStatus } from '@domain/constants';
 
 /* Features */
 import { PermissionStatus } from '@application/stores';

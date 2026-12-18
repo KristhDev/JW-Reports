@@ -6,7 +6,7 @@ import { useUnistyles } from 'react-native-unistyles';
 import { timeAdapter, toasterAdapter } from '@config/di';
 
 /* Constants */
-import { pioners } from '@application/constants/utils';
+import { pioners } from '@domain/constants';
 
 /* Components */
 import { Header, HeaderButtons } from '@ui/components';
@@ -16,7 +16,7 @@ import { useAuth } from '@auth/hooks';
 import { usePreaching } from '@preaching/hooks';
 import { useNetwork } from '@shared/hooks';
 import { useTranslation } from '@ui/hooks';
-import { Characters } from '@utils';
+import { Characters } from '@domain/utils';
 
 export default function PionerLayout(): ReactNode {
     const router = useRouter();

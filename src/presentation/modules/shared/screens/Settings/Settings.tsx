@@ -7,7 +7,7 @@ import { env } from '@config/env';
 import { deviceInfoAdapter, themeService } from '@config/di';
 
 /* Constants */
-import { LANGUAGE_OPTIONS } from '@application/constants/utils';
+import { LANGUAGE_OPTIONS } from '@domain/constants';
 
 /* Components */
 import { SectionBtn, SectionContent, Switch } from '@ui/components';

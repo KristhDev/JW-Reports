@@ -1,4 +1,4 @@
-import { AuthPlaceholders, CoursesPlaceholders, LessonsPlaceholders, PreachingPlaceholders, RevisitsPlaceholders } from '@infrastructure/interfaces';
+import { AuthPlaceholders, CoursesPlaceholders, LessonsPlaceholders, PreachingPlaceholders, RevisitsPlaceholders } from '@domain/types';
 
 export abstract class PlaceholdersServiceContract {
     public abstract get authPlaceholders(): AuthPlaceholders;

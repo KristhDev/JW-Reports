@@ -11,7 +11,7 @@ import {
     PionerMessages,
     RevisitsMessages,
     SupabaseMessages
-} from '@infrastructure/interfaces';
+} from '@domain/types';
 
 export abstract class MessagesServiceContract {
     public abstract get appMessages(): AppMessages;

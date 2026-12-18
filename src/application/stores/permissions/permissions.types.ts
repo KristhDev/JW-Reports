@@ -1,4 +1,6 @@
-export type PermissionStatus = 'undetermined' | 'unavailable' | 'blocked' | 'denied' | 'granted';
+import type { PermissionStatus } from '@domain/types';
+
+export type { PermissionStatus };
 
 /**
  * Defining the shape of the PermissionsStoreState object.

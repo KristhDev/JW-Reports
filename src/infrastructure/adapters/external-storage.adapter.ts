@@ -1,8 +1,5 @@
 import { Directory, EncodingType, File } from 'expo-file-system';
 
-/* Constants */
-import { fileEncodings } from '@application/constants/utils/adapters.util';
-
 /* Contracts */
 import { ExternalStorageAdapterContract, InternalStorageAdapterContract } from '@domain/contracts/adapters';
 import { MessagesServiceContract } from '@domain/contracts/services';
@@ -11,7 +8,7 @@ import { MessagesServiceContract } from '@domain/contracts/services';
 import { ExternalStorageError } from '@domain/errors';
 
 /* Interfaces */
-import { MoveFileOptions, PermissionsMessages } from '@infrastructure/interfaces';
+import { MoveFileOptions, PermissionsMessages } from '@domain/types';
 
 export class ExternalStorageAdapter implements ExternalStorageAdapterContract {
     private readonly permissionsMessages: PermissionsMessages;
@@ -44,7 +41,7 @@ export class ExternalStorageAdapter implements ExternalStorageAdapterContract {
             }
 
             const fileName = filePath.split('/').slice(-1)[0];
-            const fileContent = await this.internalStorageAdapter.readFile(filePath, fileEncodings.BASE64);
+            const fileContent = await this.internalStorageAdapter.readFile(filePath, EncodingType.Base64);
 
             const existingFile = directory.list().find(
                 (item): item is File => item instanceof File && item.name === fileName

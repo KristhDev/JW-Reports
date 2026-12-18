@@ -3,7 +3,7 @@ import { PdfCoursesTemplateServiceContract } from '@domain/contracts/services';
 
 import { CourseWithLessonsEntity, LessonEntity } from '@domain/entities';
 
-import { CoursesTemplateOptions } from '@infrastructure/interfaces';
+import { CoursesTemplateOptions } from '@domain/types';
 
 export class PdfCoursesTemplateService implements PdfCoursesTemplateServiceContract {
     constructor (

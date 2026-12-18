@@ -1,5 +1,5 @@
-/* DI */
-import { timeAdapter } from '@config/di';
+/* Utils */
+import { toSqlDateTime } from '@domain/utils';
 
 export class ActiveOrSuspendCourseDto {
     private constructor(
@@ -17,7 +17,7 @@ export class ActiveOrSuspendCourseDto {
     public static create(suspended: boolean): ActiveOrSuspendCourseDto {
         return new ActiveOrSuspendCourseDto(
             suspended,
-            timeAdapter.format(new Date(), timeAdapter.formats.SQL_DATETIME)
+            toSqlDateTime(new Date())
         );
     }
 }

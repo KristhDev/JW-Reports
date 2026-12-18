@@ -1,5 +1,5 @@
 /* Constants */
-import { pioners } from '@application/constants/utils';
+import { pioners } from '@domain/constants';
 import { TimeAdapterContract, TranslationAdapterContract } from '@domain/contracts/adapters';
 
 /* Contracts */
@@ -10,10 +10,10 @@ import { PreachingEntity } from '@domain/entities';
 import { GroupedPreachingsModel, PreachingReportModel } from '@domain/models';
 
 /* Interfaces */
-import { RemainingHoursOfWeeklyRequirement, ReamainingOfHoursRequirement, PreachingReportOptions } from '@infrastructure/interfaces';
+import { RemainingHoursOfWeeklyRequirement, ReamainingOfHoursRequirement, PreachingReportOptions } from '@domain/types';
 
 /* Utils */
-import { Characters } from '@utils';
+import { Characters } from '@domain/utils';
 
 export class PreachingReportService implements PreachingReportServiceContract {
     constructor(

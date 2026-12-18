@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 
 import { coursesService } from '@config/di';
 
-import { coursesFilters } from '@application/constants/utils';
+import { coursesFilters } from '@domain/constants';
 
 import { useCourses } from '@courses/hooks';
 import { useNetwork } from '@shared/hooks';

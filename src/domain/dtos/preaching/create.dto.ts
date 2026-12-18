@@ -1,8 +1,8 @@
-/* DI */
-import { timeAdapter } from '@config/di';
+/* Utils */
+import { toDateOnly, toSqlDateTime } from '@domain/utils';
 
 /* Interfaces */
-import { PreachingFormValues } from '@preaching/interfaces';
+import { PreachingFormValues } from '@domain/types';
 
 export interface CreatePreachingDtoValues extends PreachingFormValues {
     userId: string;
@@ -25,9 +25,9 @@ export class CreatePreachingDto {
     public static create(values: CreatePreachingDtoValues): CreatePreachingDto {
         return new CreatePreachingDto(
             values.userId,
-            timeAdapter.format(values.day, timeAdapter.formats.DATE_ONLY),
-            timeAdapter.format(values.initHour, timeAdapter.formats.SQL_DATETIME),
-            timeAdapter.format(values.finalHour, timeAdapter.formats.SQL_DATETIME)
+            toDateOnly(values.day),
+            toSqlDateTime(values.initHour),
+            toSqlDateTime(values.finalHour)
         );
     }
 }

@@ -1,4 +1,6 @@
-import { Pioner } from '@infrastructure/interfaces';
+import type { ProfileData, SignUpData } from '@domain/types';
+
+export type { ProfileData, SignUpData };
 
 /**
  * AuthStackParamsList is a type that is an object with three properties, each of which
@@ -15,23 +17,6 @@ export type AuthStackParamsList = {
 }
 
 /**
- * Defining the interface of the Profile object.
- *
- * @property {string} name - The name of the user
- * @property {string} surname - The surname of the user
- * @property {string} pioner - The pioner of the user
- * @property {number} hoursRequirement - The hours requirement of the user
- * @property {boolean} hoursLDC - The hours ldc of the user
- */
-export interface ProfileData {
-    name: string;
-    surname: string;
-    pioner: Pioner;
-    hoursRequirement: number;
-    hoursLDC: boolean;
-}
-
-/**
  * Defining the interface of the SignIn object.
  *
  * @property {string} email - The email of the user
@@ -40,21 +25,6 @@ export interface ProfileData {
 export interface SignInData {
     email: string;
     password: string
-}
-
-/**
- * Defining the interface of the SignUp object.
- *
- * @property {string} name - The name of the user
- * @property {string} surname - The surname of the user
- * @property {string} email - The email of the user
- * @property {string} password - The password of the user
- */
-export interface SignUpData {
-    name: string;
-    surname: string;
-    email: string;
-    password: string;
 }
 
 /**
@@ -74,5 +44,3 @@ export interface EmailData {
 export interface UpdatePasswordData {
     password: string;
 }
-
-

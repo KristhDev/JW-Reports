@@ -1,28 +1,15 @@
 import { StateCreator } from 'zustand';
 
 /* Entities */
-import { CourseEntity } from '@domain/entities';
+import { INIT_COURSE } from '@domain/entities';
+
+export { INIT_COURSE };
 
 /* Interfaces */
 import { CoursesSlice, CoursesStoreState } from './courses.types';
 import { AppStore } from '../store';
 
-import { FilterUtil, SorterUtil } from '@utils';
-
-/* Initial course */
-export const INIT_COURSE: CourseEntity = {
-    id: '',
-    userId: '',
-    personName: '',
-    personAbout: '',
-    personAddress: '',
-    publication: '',
-    lastLesson: undefined,
-    suspended: false,
-    finished: false,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString()
-}
+import { FilterUtil, SorterUtil } from '@domain/utils';
 
 /* Initial state */
 export const COURSES_INITIAL_STATE: CoursesStoreState = {

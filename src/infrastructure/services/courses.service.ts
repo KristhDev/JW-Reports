@@ -1,7 +1,7 @@
 /* Config */
 import { supabase } from '@config/supabase';
 
-import { coursesFilters } from '@application/constants/utils';
+import { coursesFilters } from '@domain/constants';
 
 /* Contracts */
 import { TranslationAdapterContract } from '@domain/contracts/adapters';
@@ -20,8 +20,8 @@ import { RequestError } from '@domain/errors';
 import { CourseMapper, CourseWithLessonsMapper } from '@domain/mappers';
 
 /* Interfaces */
-import { CourseEndpoint, CourseFilterItem, PaginateOptions } from '@infrastructure/interfaces';
-import { CourseFilter } from '@courses/interfaces';
+import { CourseEndpoint, CourseFilterItem, PaginateOptions } from '@domain/types';
+import { CourseFilter } from '@domain/types';
 
 export class CoursesService implements CoursesServiceContract {
     constructor(
@@ -73,7 +73,7 @@ export class CoursesService implements CoursesServiceContract {
             );
         }
 
-        return CourseMapper.courseEndpointToCourseEntity(result.data);
+        return CourseMapper.toEntity(result.data);
     }
 
     /**
@@ -96,7 +96,7 @@ export class CoursesService implements CoursesServiceContract {
             );
         }
 
-        return CourseMapper.courseEndpointToCourseEntity(result.data);
+        return CourseMapper.toEntity(result.data);
     }
 
     /**
@@ -146,7 +146,7 @@ export class CoursesService implements CoursesServiceContract {
             );
         }
 
-        return CourseMapper.courseEndpointToCourseEntity(result.data);
+        return CourseMapper.toEntity(result.data);
     }
 
     /**
@@ -190,7 +190,7 @@ export class CoursesService implements CoursesServiceContract {
             );
         }
 
-        return result.data.map(CourseMapper.courseEndpointToCourseEntity);
+        return result.data.map(CourseMapper.toEntity);
     }
 
     /**
@@ -215,7 +215,7 @@ export class CoursesService implements CoursesServiceContract {
             );
         }
 
-        return result.data.map(CourseWithLessonsMapper.courseWithLessonsEndpointToCourseWithLessonsEntity);
+        return result.data.map(CourseWithLessonsMapper.toEntity);
     }
 
     /**
@@ -264,6 +264,6 @@ export class CoursesService implements CoursesServiceContract {
             );
         }
 
-        return CourseMapper.courseEndpointToCourseEntity(result.data);
+        return CourseMapper.toEntity(result.data);
     }
 }

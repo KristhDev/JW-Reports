@@ -1,5 +1,5 @@
 /* Interfaces */
-import { CourseFormValues } from '@courses/interfaces';
+import { CourseFormValues } from '@domain/types';
 
 export interface CreateCourseDtoValues extends CourseFormValues {
     userId: string;

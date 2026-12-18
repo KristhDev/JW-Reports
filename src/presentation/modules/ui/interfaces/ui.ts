@@ -1,3 +1,7 @@
+import type { Pagination } from '@domain/types';
+
+export type { Pagination };
+
 /**
  * NavigationParamsList is a type that is an object with a bunch of properties, each of which is a type
  * that is an object with a single property called undefined.
@@ -52,15 +56,4 @@ export interface LoadResourcesOptions {
 export interface ModalProps {
     isOpen: boolean;
     onClose: () => void;
-}
-
-/**
- * Defining an interface called Pagination.
- *
- * @property {number} from - The number of items to skip.
- * @property {number} to - The number of items to return.
- */
-export interface Pagination {
-    from: number;
-    to: number;
 }

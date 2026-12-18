@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Redirect } from 'expo-router';
 
 /* Constants */
-import { pioners } from '@application/constants/utils';
+import { pioners } from '@domain/constants';
 
 /* Auth */
 import { useAuth } from '@auth/hooks';

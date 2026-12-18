@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 
 import { revisitsService } from '@config/di';
 
-import { revisitsFilters } from '@application/constants/utils';
+import { revisitsFilters } from '@domain/constants';
 
 import { useRevisits } from '@revisits/hooks';
 import { useNetwork } from '@shared/hooks';

@@ -1,9 +1,9 @@
 /* Constants */
-import { pioners } from '@application/constants/utils';
+import { pioners } from '@domain/constants';
 
 /* Interfaces */
-import { SignUpData } from '@auth/interfaces';
-import { Pioner } from '@infrastructure/interfaces';
+import { SignUpData } from '@domain/types';
+import { Pioner } from '@domain/types';
 
 export class SignUpDto {
     private constructor(

@@ -6,10 +6,10 @@ import { withUnistyles } from 'react-native-unistyles';
 import { timeAdapter, placeholdersService, preachingReportService, publisherService } from '@config/di';
 
 /* Constants */
-import { pioners } from '@application/constants/utils';
+import { pioners } from '@domain/constants';
 
 /* Interfaces */
-import { ParticipateInMinistry } from '@infrastructure/interfaces';
+import { ParticipateInMinistry } from '@domain/types';
 import { ReportModalProps } from './interfaces';
 
 /* Screens */

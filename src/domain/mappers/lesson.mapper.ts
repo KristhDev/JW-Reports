@@ -1,9 +1,9 @@
 import { LessonEntity } from '@domain/entities';
 
-import { LessonEndpoint } from '@infrastructure/interfaces';
+import { LessonEndpoint } from '@domain/types';
 
 export class LessonMapper {
-    public static lessonEndpointToLessonEntity(lessonEndpoint: LessonEndpoint): LessonEntity {
+    public static toEntity(lessonEndpoint: LessonEndpoint): LessonEntity {
         return {
             id: lessonEndpoint.id,
             courseId: lessonEndpoint.course_id,

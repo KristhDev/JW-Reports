@@ -1,7 +1,7 @@
 import { use } from 'react';
 
 /* Context */
-import { ThemeContext, ThemeContextProps } from '@application/context';
+import { ThemeContext, ThemeContextProps } from '@context';
 
 /**
  * A hook that returns the current theme context.

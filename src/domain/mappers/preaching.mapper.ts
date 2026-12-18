@@ -1,9 +1,9 @@
 import { PreachingEntity } from '@domain/entities';
 
-import { PreachingEndpoint } from '@infrastructure/interfaces';
+import { PreachingEndpoint } from '@domain/types';
 
 export class PreachingMapper {
-    public static preachingEndpointToPreachingEntity(preachingEndpoint: PreachingEndpoint): PreachingEntity {
+    public static toEntity(preachingEndpoint: PreachingEndpoint): PreachingEntity {
         return {
             id: preachingEndpoint.id,
             userId: preachingEndpoint.user_id,

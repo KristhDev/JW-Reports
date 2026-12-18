@@ -3,7 +3,7 @@ import { env } from '@config/env';
 import { externalStorageAdapter, messagesService, pdfAdapter, revisitsService, pdfRevisitsTemplateService, toasterAdapter } from '@config/di';
 
 /* Constants */
-import { pioners } from '@application/constants/utils';
+import { pioners } from '@domain/constants';
 
 /* Stores */
 import { INIT_REVISIT, useStore } from '@application/stores';

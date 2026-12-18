@@ -1,6 +1,6 @@
 import { RevisitEntity } from '@domain/entities/revisit.entity';
-import { RevisitFilter } from '@revisits/interfaces';
-import { Pagination } from '@ui/interfaces';
+import { RevisitFilter } from '@domain/types';
+import { Pagination } from '@domain/types';
 
 /**
  * Defining the structure of the RevisitsStoreState object.

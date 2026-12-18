@@ -1,9 +1,9 @@
 import { RevisitEntity } from '@domain/entities';
 
-import { RevisitEndpoint } from '@infrastructure/interfaces';
+import { RevisitEndpoint } from '@domain/types';
 
 export class RevisitMapper {
-    public static revisitEndpointToRevisitEntity(revisitEndpoint: RevisitEndpoint): RevisitEntity {
+    public static toEntity(revisitEndpoint: RevisitEndpoint): RevisitEntity {
         return {
             id: revisitEndpoint.id,
             userId: revisitEndpoint.user_id,

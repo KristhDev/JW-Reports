@@ -1,8 +1,8 @@
-import { PermissionStatus } from '@application/stores';
+import { PermissionStatus } from '@domain/types';
 
 import { VoiceRecorderError } from '@domain/errors';
 
-import { SpeakerLanguageKey, SpeakerLanguages } from '@infrastructure/interfaces';
+import { SpeakerLanguageKey, SpeakerLanguages } from '@domain/types';
 
 export abstract class VoiceRecorderAdapterContract {
     public readonly abstract speakerLanguages: SpeakerLanguages;

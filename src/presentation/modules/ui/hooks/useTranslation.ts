@@ -7,7 +7,7 @@ import { TranslationKeys } from '@config/i18n';
 import { timeAdapter } from '@config/di';
 
 /* Interfaces */
-import { Languages } from '@infrastructure/interfaces';
+import { Languages } from '@domain/types';
 
 /* Hooks */
 import useUI from './useUI';

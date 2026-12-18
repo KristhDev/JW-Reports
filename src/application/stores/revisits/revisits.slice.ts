@@ -1,26 +1,15 @@
 import { StateCreator } from 'zustand';
 
 /* Entities */
-import { RevisitEntity } from '@domain/entities';
+import { INIT_REVISIT } from '@domain/entities';
+
+export { INIT_REVISIT };
 
 /* Interfaces */
 import { RevisitsSlice, RevisitsStoreState } from './revisits.types';
 
-import { FilterUtil, SorterUtil } from '@utils';
+import { FilterUtil, SorterUtil } from '@domain/utils';
 import { AppStore } from '../store';
-
-/* Initial revisit */
-export const INIT_REVISIT: RevisitEntity = {
-    id: '',
-    userId: '',
-    personName: '',
-    about: '',
-    address: '',
-    nextVisit: new Date().toISOString(),
-    done: false,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString()
-}
 
 /* Initial state */
 export const REVISITS_INITIAL_STATE: RevisitsStoreState = {

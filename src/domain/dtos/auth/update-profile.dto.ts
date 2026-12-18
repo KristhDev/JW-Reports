@@ -1,6 +1,6 @@
 /* Interfaces */
-import { ProfileData } from '@auth/interfaces';
-import { Pioner } from '@infrastructure/interfaces';
+import { ProfileData } from '@domain/types';
+import { Pioner } from '@domain/types';
 
 export class UpdateProfileDto {
     private constructor(

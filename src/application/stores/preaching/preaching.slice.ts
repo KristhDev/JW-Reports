@@ -8,7 +8,7 @@ import { AppStore } from '../store';
 import { PreachingSlice, PreachingStoreState } from './preaching.types';
 
 /* Utils */
-import { SorterUtil } from '@utils';
+import { SorterUtil } from '@domain/utils';
 
 /* Initial preaching */
 export const INIT_PREACHING: PreachingEntity = {

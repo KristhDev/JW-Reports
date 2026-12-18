@@ -1,5 +1,5 @@
 /* Interfaces */
-import { ItemOption } from '@infrastructure/interfaces';
+import { ItemOption } from '@domain/types';
 
 /* Defining the props that the component will receive. */
 export interface OptionsModalProps {

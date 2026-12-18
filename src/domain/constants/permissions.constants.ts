@@ -1,4 +1,4 @@
-import { PermissionStatus } from '@application/stores';
+import type { PermissionStatus } from '../types';
 
 export const permissionsStatus: Record<Uppercase<PermissionStatus>, PermissionStatus> = {
     BLOCKED: 'blocked',

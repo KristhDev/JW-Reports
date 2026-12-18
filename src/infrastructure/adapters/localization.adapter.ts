@@ -1,6 +1,6 @@
 import * as Localization from 'expo-localization';
 
-import { languagesCodes } from '@application/constants/utils/adapters.util';
+import { languagesCodes } from '@domain/constants';
 
 import { LocalizationAdapterContract } from '@domain/contracts/adapters';
 

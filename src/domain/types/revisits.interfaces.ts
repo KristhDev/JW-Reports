@@ -1,4 +1,4 @@
-import { RevisitFilter } from '@revisits/interfaces';
+import { RevisitFilter } from './filters.types';
 
 /**
  * Defining the structure of the Revisit Endpoint object.

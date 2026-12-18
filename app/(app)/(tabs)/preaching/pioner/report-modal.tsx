@@ -7,7 +7,7 @@ import { ReportModal } from '@preaching/modals';
 
 import { usePreaching } from '@preaching/hooks';
 
-import { Characters } from '@utils';
+import { Characters } from '@domain/utils';
 
 export default function ReportModalScreen(): ReactNode {
     const router = useRouter();

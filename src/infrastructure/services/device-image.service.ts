@@ -1,10 +1,10 @@
 import * as ImagePicker from 'expo-image-picker';
 
 /* Constants */
-import { permissionsStatus } from '@application/constants/utils';
+import { permissionsStatus } from '@domain/constants';
 
 /* Features */
-import { PermissionStatus } from '@application/stores';
+import { PermissionStatus } from '@domain/types';
 
 /* Contracts */
 import { DeviceImageServiceContract } from '@domain/contracts/services';
@@ -16,7 +16,7 @@ import { ImageError } from '@domain/errors';
 import { ImageModel } from '@domain/models';
 
 /* Interfaces */
-import { CameraType, OpenCameraOptions, OpenPickerOptions } from '@infrastructure/interfaces';
+import { CameraType, OpenCameraOptions, OpenPickerOptions } from '@domain/types';
 
 export class DeviceImageService implements DeviceImageServiceContract {
     public cameras: Record<Uppercase<CameraType>, CameraType> = {

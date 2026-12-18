@@ -10,7 +10,7 @@ import { EmailServiceContract } from '@domain/contracts/services';
 import { EmailError } from '@domain/errors';
 
 /* Interfaces */
-import { SendEmailOptions } from '@infrastructure/interfaces';
+import { SendEmailOptions } from '@domain/types';
 
 export class EmailService implements EmailServiceContract {
     /**

@@ -2,7 +2,7 @@
 import { coursesService, lessonsService, messagesService, toasterAdapter } from '@config/di';
 
 /* Constants */
-import { pioners } from '@application/constants/utils';
+import { pioners } from '@domain/constants';
 
 /* Stores */
 import { INIT_LESSON, useStore } from '@application/stores';

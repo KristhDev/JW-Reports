@@ -2,7 +2,7 @@ import { PreachingEntity } from '@domain/entities';
 
 import { GroupedPreachingsModel, PreachingReportModel } from '@domain/models';
 
-import { PreachingReportOptions, ReamainingOfHoursRequirement, RemainingHoursOfWeeklyRequirement } from '@infrastructure/interfaces';
+import { PreachingReportOptions, ReamainingOfHoursRequirement, RemainingHoursOfWeeklyRequirement } from '@domain/types';
 
 export abstract class PreachingReportServiceContract {
     public abstract generatePrechingReportString(options: PreachingReportOptions): string;

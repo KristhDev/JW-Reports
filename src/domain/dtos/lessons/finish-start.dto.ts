@@ -1,5 +1,5 @@
-/* DI */
-import { timeAdapter } from '@config/di';
+/* Utils */
+import { toSqlDateTime } from '@domain/utils';
 
 export interface FinishOrStartDtoValues {
     done: boolean;
@@ -22,8 +22,8 @@ export class FinishOrStartLessonDto {
     public static create(values: FinishOrStartDtoValues): FinishOrStartLessonDto {
         return new FinishOrStartLessonDto(
             values.done,
-            timeAdapter.format(values.nextLesson, timeAdapter.formats.SQL_DATETIME),
-            timeAdapter.format(new Date(), timeAdapter.formats.SQL_DATETIME)
+            toSqlDateTime(values.nextLesson),
+            toSqlDateTime(new Date())
         );
     }
 }

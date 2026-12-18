@@ -215,7 +215,7 @@ const useAuth = () => {
         if (!wifiConnectionAvailable) return;
 
         try {
-            const updateEmailDto = UpdateEmailDto.create(email, user.email);
+            const updateEmailDto = UpdateEmailDto.create(email, user.email, authMessages);
             await authService.updateEmail(updateEmailDto);
 
             const message = translate('messages.auth.updateEmail', { oldEmail: user.email, newEmail: email });
@@ -237,7 +237,7 @@ const useAuth = () => {
         if (!wifiConnectionAvailable) return;
 
         try {
-            const updatePasswordDto = UpdatePasswordDto.create(password);
+            const updatePasswordDto = UpdatePasswordDto.create(password, authMessages);
             await authService.updatePassword(updatePasswordDto);
 
             toasterAdapter.showToast(authMessages.PASSWORD_UPDATED);

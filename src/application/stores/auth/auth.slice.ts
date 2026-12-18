@@ -1,7 +1,7 @@
 import { StateCreator } from 'zustand';
 
 /* Constants */
-import { pioners } from '@application/constants/utils/auth.util';
+import { pioners } from '@domain/constants';
 
 /* Entities */
 import { UserEntity } from '@domain/entities';

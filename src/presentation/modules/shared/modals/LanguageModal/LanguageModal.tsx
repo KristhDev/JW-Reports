@@ -1,7 +1,7 @@
 import { ReactNode, FC } from 'react'
 
 /* Constants */
-import { LANGUAGE_OPTIONS } from '@application/constants/utils';
+import { LANGUAGE_OPTIONS } from '@domain/constants';
 
 /* Screens */
 import { OptionsModal } from '@ui/screens';
@@ -11,7 +11,7 @@ import { useTranslation, useUI } from '@ui/hooks';
 
 /* Interfaces */
 import { ModalProps } from '@ui/interfaces';
-import { Languages } from '@infrastructure/interfaces';
+import { Languages } from '@domain/types';
 
 /**
  * This is a modal that allows the user to change the theme.

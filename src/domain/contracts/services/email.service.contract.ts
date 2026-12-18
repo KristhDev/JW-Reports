@@ -1,4 +1,4 @@
-import { SendEmailOptions } from '@infrastructure/interfaces';
+import { SendEmailOptions } from '@domain/types';
 
 export abstract class EmailServiceContract {
     public abstract init(): void;

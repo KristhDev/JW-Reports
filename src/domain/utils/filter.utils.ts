@@ -1,7 +1,6 @@
 import { CourseEntity, RevisitEntity } from '@domain/entities';
 
-import { CourseFilter } from '@courses/interfaces';
-import { RevisitFilter } from '@revisits/interfaces';
+import { CourseFilter, RevisitFilter } from '@domain/types';
 
 export class FilterUtil {
     public static filterCoursesBy(courses: CourseEntity[], filter: CourseFilter): CourseEntity[] {

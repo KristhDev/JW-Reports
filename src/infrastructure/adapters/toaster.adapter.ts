@@ -1,8 +1,6 @@
 import { Linking } from 'react-native';
 import Toast from 'react-native-toast-message';
 
-import { ToastOptions } from '@application/context';
-
 import { ToasterAdapterContract, TranslationAdapterContract } from '@domain/contracts/adapters';
 import { LoggerServiceContract, MessagesServiceContract } from '@domain/contracts/services';
 
@@ -24,10 +22,9 @@ import {
     ExpoMessages,
     NetworkMessages,
     PermissionsMessages,
-    SupabaseMessages
-} from '@infrastructure/interfaces';
-
-import { ToasterProps } from '@ui/components';
+    SupabaseMessages,
+    ToastOptions
+} from '@domain/types';
 
 export class ToasterAdapter implements ToasterAdapterContract {
     private readonly appMessages: AppMessages;
@@ -147,7 +144,7 @@ export class ToasterAdapter implements ToasterAdapterContract {
                 confirmAction: mergedOptions.confirmAction,
                 style: mergedOptions.toastStyle,
                 textStyle: mergedOptions.toastTextStyle
-            } as Omit<ToasterProps, 'onClose' | 'message'>,
+            },
             text1: message,
             type: 'toast',
             visibilityTime: mergedOptions.duration,

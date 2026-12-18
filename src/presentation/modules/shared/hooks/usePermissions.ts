@@ -4,7 +4,7 @@ import { AppState, NativeEventSubscription } from 'react-native';
 import { notificationsService, deviceImageService, voiceRecorderAdapter, messagesService, toasterAdapter } from '@config/di';
 
 /* Constants */
-import { permissionsStatus } from '@application/constants/utils';
+import { permissionsStatus } from '@domain/constants';
 
 /* Stores */
 import { Permissions, PermissionStatus, useStore } from '@application/stores';
