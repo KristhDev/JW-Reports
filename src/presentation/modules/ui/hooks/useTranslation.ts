@@ -1,7 +1,7 @@
 import { useTranslation as useTranslationI18Next } from 'react-i18next';
 
 /* i18n */
-import { TranslationKeys } from '@config/i18n';
+import type { TranslationKeys } from '@infrastructure/i18n/i18n.types';
 
 /* DI */
 import { timeAdapter } from '@config/di';
@@ -28,7 +28,7 @@ const useTranslation = () => {
             await i18n.changeLanguage(lang);
             setLanguage(lang);
             timeAdapter.setLocale(lang);
-        } 
+        }
         catch (error) {
             console.error(error);
         }
@@ -39,12 +39,12 @@ const useTranslation = () => {
      * language, optionally replacing placeholders with the given values.
      *
      * @param {TranslationKeys} key - The translation key to translate.
-     * @param {Record<string, string | number>} [replacements] - An object containing replacement values for 
+     * @param {Record<string, string | number>} [replacements] - An object containing replacement values for
      * the placeholders in the translation string.
      * @returns {string} The translated string.
      */
     const translate = (key: TranslationKeys, replacements?: Record<string, string | number>): string => {
-        return t(key, replacements);
+        return t(key, replacements ?? {});
     }
 
     return {
