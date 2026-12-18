@@ -1,5 +1,6 @@
 import { ReactNode, useEffect } from 'react';
 import { Stack } from 'expo-router';
+import * as Sentry from '@sentry/react-native';
 import { useUnistyles } from 'react-native-unistyles';
 
 import '@config/i18n';
@@ -113,7 +114,7 @@ const Navigation = (): ReactNode => {
   );
 }
 
-export default function RootLayout(): ReactNode {
+function RootLayout(): ReactNode {
   /**
    * Effect to mount service for notifications.
    */
@@ -141,3 +142,5 @@ export default function RootLayout(): ReactNode {
     </Provider>
   );
 }
+
+export default Sentry.wrap(RootLayout);

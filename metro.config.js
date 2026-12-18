@@ -1,6 +1,6 @@
-const { getDefaultConfig } = require('expo/metro-config');
 const { withUnistylesConfig } = require('react-native-unistyles/metro');
+const { getSentryExpoConfig } = require('@sentry/react-native/metro');
 
-const config = withUnistylesConfig(getDefaultConfig(__dirname));
+const config = withUnistylesConfig(getSentryExpoConfig(__dirname));
 
 module.exports = config;

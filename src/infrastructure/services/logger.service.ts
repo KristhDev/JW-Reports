@@ -1,5 +1,3 @@
-import { Bugfender, LogLevel } from '@bugfender/rn-bugfender';
-
 /* Config */
 import { env } from '@config/env';
 
@@ -9,42 +7,61 @@ import { LoggerServiceContract } from '@domain/contracts/services';
 /* Version */
 import { version as appVersion } from '@package';
 
+type SentryModule = typeof import('@sentry/react-native');
+
+// Lazy require: keeps the Sentry SDK out of the Node SSR bundle evaluated
+// during `expo export:embed` (EAS Build).
+const getSentry = (): SentryModule =>
+    require('@sentry/react-native') as SentryModule;
+
 export class LoggerService implements LoggerServiceContract {
     /**
-     * Initializes the logging service with Bugfender.
+     * Initializes the logging service with Sentry.
      *
      * @returns {void} - This function does not return anything
      */
     public init(): void {
-        Bugfender.init({
-            appKey: env.BUGFENDER_API_KEY!,
-            version: appVersion
+        getSentry().init({
+            dsn: env.SENTRY_DSN,
+            enableLogs: true,
+            integrations: [
+                getSentry().mobileReplayIntegration,
+                getSentry().feedbackIntegration
+            ],
+            profilesSampleRate: 1.0,
+            release: `${ env.SENTRY_PROJECT }@${ appVersion }`,
+            replaysOnErrorSampleRate: 1.0,
+            replaysSessionSampleRate: 0.1,
+            sendDefaultPii: true,
+            tracesSampleRate: 1.0,
         });
     }
 
     /**
-     * Logs an informational message using Bugfender.
+     * Logs an informational message using Sentry.
      *
      * @param {string} message - The message to log
      * @returns {void} - This function does not return anything
      */
     public info(message: string): void {
-        Bugfender.sendLog({
-            level: LogLevel.Info,
-            text: message
-        });
+        getSentry().logger.info(message);
     }
 
     /**
-     * Logs an error message using Bugfender.
+     * Logs an error message using Sentry.
      *
      * @param {any} error - The error to log
      * @returns {void} - This function does not return anything
      */
     public error(error: any): void {
-        Bugfender.sendLog({
-            level: LogLevel.Error,
-            text: JSON.stringify(error)
-        });
+        const Sentry = getSentry();
+
+        if (error instanceof Error) Sentry.captureException(error);
+        else {
+            Sentry.captureMessage(
+                typeof error === 'string' ? error : JSON.stringify(error),
+                'error'
+            );
+        }
     }
 }

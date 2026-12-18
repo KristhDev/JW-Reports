@@ -36,6 +36,13 @@ const oneSignalConfig = {
     largeIcons: [ './assets/notifications/ic_onesignal_large_icon_default.png' ],
 }
 
+const sentryExpoConfig = {
+    authToken: process.env.EXPO_PUBLIC_SENTRY_AUTH_TOKEN,
+    organization: process.env.EXPO_PUBLIC_SENTRY_ORGANIZATION,
+    project: process.env.EXPO_PUBLIC_SENTRY_PROJECT,
+    url: 'https://sentry.io/'
+}
+
 const config = ({ config }: ConfigContext): ExpoConfig => ({
     ...config,
     name: 'JW Reports',
@@ -74,7 +81,8 @@ const config = ({ config }: ConfigContext): ExpoConfig => ({
         [ 'expo-build-properties', expoBuildPropertiesConfig ],
         [ 'expo-navigation-bar', expoNavigationBarConfig ],
         [ 'expo-splash-screen', expoSplashScreenConfig ],
-        [ 'onesignal-expo-plugin', oneSignalConfig ]
+        [ 'onesignal-expo-plugin', oneSignalConfig ],
+        [ '@sentry/react-native/expo', sentryExpoConfig ],
     ],
     extra: {
         eas: {
