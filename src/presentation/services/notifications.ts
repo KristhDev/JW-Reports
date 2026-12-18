@@ -1,5 +1,3 @@
-import { LogLevel, OneSignal } from 'react-native-onesignal';
-
 /* Config */
 import { env } from '@config/env';
 
@@ -12,6 +10,14 @@ import { PermissionStatus } from '@application/stores';
 /* Contracts */
 import { NotificationsServiceContract } from '@domain/contracts/services';
 
+type OneSignalModule = typeof import('react-native-onesignal');
+
+// Lazy require: react-native-onesignal calls TurboModuleRegistry.getEnforcing at
+// module scope, which crashes when Metro evaluates modules in the Node SSR
+// bundle during `expo export:embed` (EAS Build).
+const getOneSignal = (): OneSignalModule =>
+    require('react-native-onesignal') as OneSignalModule;
+
 export class NotificationsService extends NotificationsServiceContract {
     /**
      * Closes the OneSignal SDK and logs out the current user.
@@ -19,7 +25,7 @@ export class NotificationsService extends NotificationsServiceContract {
      * @return {void} This function does not return anything.
      */
     public close(): void {
-        OneSignal.logout();
+        getOneSignal().OneSignal.logout();
     }
 
     /**
@@ -28,7 +34,7 @@ export class NotificationsService extends NotificationsServiceContract {
      * @returns {Promise<PermissionStatus>} A promise that resolves with the current permission status for the notifications permission.
      */
     public async getNotificationsPermission(): Promise<PermissionStatus> {
-        const result = await OneSignal.Notifications.getPermissionAsync();
+        const result = await getOneSignal().OneSignal.Notifications.getPermissionAsync();
         return (result) ? permissionsStatus.GRANTED : permissionsStatus.DENIED;
     }
 
@@ -39,7 +45,7 @@ export class NotificationsService extends NotificationsServiceContract {
      * @return {void} This function does not return anything.
      */
     public listenNotificationsByUser(userId: string): void {
-        OneSignal.login(userId);
+        getOneSignal().OneSignal.login(userId);
     }
 
     /**
@@ -48,6 +54,7 @@ export class NotificationsService extends NotificationsServiceContract {
      * @return {void} This function does not return anything.
      */
     public mount(): void {
+        const { LogLevel, OneSignal } = getOneSignal();
         OneSignal.Debug.setLogLevel(LogLevel.Verbose);
         OneSignal.initialize(env.ONESIGNAL_APP_ID!);
     }
@@ -61,7 +68,7 @@ export class NotificationsService extends NotificationsServiceContract {
      * @returns {Promise<PermissionStatus>} A promise that resolves with the current notifications permission status.
      */
     public async requestNotificationsPermission(): Promise<PermissionStatus> {
-        const result = await OneSignal.Notifications.requestPermission(true);
+        const result = await getOneSignal().OneSignal.Notifications.requestPermission(true);
         return (result) ? permissionsStatus.GRANTED : permissionsStatus.DENIED;
     }
 }
