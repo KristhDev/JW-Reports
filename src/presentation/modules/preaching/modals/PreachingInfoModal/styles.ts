@@ -1,6 +1,6 @@
-import { createStyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from 'react-native-unistyles';
 
-export const stylesheet = createStyleSheet(({ colors, fontSizes, margins }) => ({
+export const styles = StyleSheet.create(({ colors, fontSizes, margins }) => ({
     modalTitle: {
         color: colors.text,
         fontSize: (fontSizes.sm + 2),
@@ -12,7 +12,29 @@ export const stylesheet = createStyleSheet(({ colors, fontSizes, margins }) => (
         marginBottom: margins.sm
     },
 
-    modalSectionText: {
-        fontSize: (fontSizes.sm + 1),
+    sectionLabel: {
+        color: colors.text,
+        fontSize: (fontSizes.sm + 1)
+    },
+
+    sectionValue: {
+        color: colors.modalText,
+        fontSize: (fontSizes.sm + 1)
+    },
+
+    actionsRow: {
+        flexDirection: 'row',
+        justifyContent: 'flex-end',
+        marginTop: margins.md
+    },
+
+    okButtonContainer: {
+        minWidth: 0,
+        paddingHorizontal: (margins.xs + 4)
+    },
+
+    okButtonText: {
+        color: colors.button,
+        fontSize: fontSizes.sm
     }
 }));

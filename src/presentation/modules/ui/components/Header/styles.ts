@@ -1,12 +1,13 @@
-import { createStyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from 'react-native-unistyles';
 
-export const stylesheet = createStyleSheet(({ colors, fontSizes, margins }) => ({
+export const styles = StyleSheet.create(({ colors, fontSizes, margins }, { insets }) => ({
     container: {
         alignItems: 'center',
         backgroundColor: colors.header,
         flexDirection: 'row',
-        height: fontSizes.xxl + fontSizes.xs,
-        paddingHorizontal: margins.xs,
+        height: fontSizes.xxl + fontSizes.xs + margins.xs + insets.top,
+        padding: margins.xs,
+        paddingTop: margins.xs + insets.top
     },
 
     headerTitleContainer: {

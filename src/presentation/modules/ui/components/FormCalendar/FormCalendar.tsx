@@ -1,9 +1,8 @@
-import React, { useState, FC } from 'react';
+import { ReactNode, useState, FC, ComponentProps } from 'react'
 import { View, Text, TextInput } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
-import DateTimePicker, { DateType } from 'react-native-ui-datepicker';
-import { CalendarComponents, Styles } from 'react-native-ui-datepicker/lib/typescript/types';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import DateTimePicker, { DateType, CalendarComponents } from 'react-native-ui-datepicker';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* Config */
 import { timeAdapter } from '@config/di';
@@ -20,8 +19,13 @@ import { useTranslation, useUI } from '@ui/hooks';
 import { FormCalendarProps } from './interfaces';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
-import { stylesheet } from './styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
+
+const UniIonicons = withUnistyles(Ionicons);
+const UniTextInput = withUnistyles(TextInput);
+
+type Styles = NonNullable<ComponentProps<typeof DateTimePicker>['styles']>;
 
 /**
  * Renders a form calendar component.
@@ -36,7 +40,7 @@ import { stylesheet } from './styles';
  * @param {string} props.name - The name of the form field.
  * @param {(date: string) => void} props.onChangeDate - The callback function when the date changes.
  * @param {StyleProp<ViewStyle>} props.style - The style for the form field container.
- * @return {JSX.Element} The rendered form calendar component.
+ * @return {ReactNode} The rendered form calendar component.
  */
 export const FormCalendar: FC<FormCalendarProps> = ({
     editable = true,
@@ -48,29 +52,31 @@ export const FormCalendar: FC<FormCalendarProps> = ({
     onChangeDate,
     style,
     value
-}): JSX.Element => {
+}): ReactNode => {
     const [ showCalendarModal, setShowCalendarModal ] = useState<boolean>(false);
 
-    const { styles } = useStyles(stylesheet);
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
     const [ dateValue, setDateValue ] = useState<string>(value);
 
     const { translate } = useTranslation();
-    const { state: { userInterface } } = useUI();
+    const { userInterface } = useUI();
 
     const calendarComponents: CalendarComponents = {
         IconNext: (
-            <Ionicons
-                color={ colors.contentHeader }
+            <UniIonicons
                 name="chevron-forward"
-                size={ fontSizes.lg }
+                uniProps={ (theme) => ({
+                    color: theme.colors.contentHeader,
+                    size: theme.fontSizes.lg
+                }) }
             />
         ),
         IconPrev: (
-            <Ionicons
-                color={ colors.contentHeader }
+            <UniIonicons
                 name="chevron-back"
-                size={ fontSizes.lg }
+                uniProps={ (theme) => ({
+                    color: theme.colors.contentHeader,
+                    size: theme.fontSizes.lg
+                }) }
             />
         )
     }
@@ -141,16 +147,18 @@ export const FormCalendar: FC<FormCalendarProps> = ({
 
             {/* Field control container */}
             <View style={{ flexDirection: 'row', width: '100%', alignItems: 'center' }}>
-                <View style={[ { ...themeStyles.formControl, flex: 1 } ]}>
+                <View style={[ themeStyles.formControl, { flex: 1 } ]}>
 
                     {/* Field input */}
-                    <TextInput
+                    <UniTextInput
                         autoCorrect={ false }
                         editable={ false }
-                        placeholderTextColor={ colors.icon }
-                        selectionColor={ colors.linkText }
                         style={[ themeStyles.formInput ]}
                         testID="form-calendar-text-input"
+                        uniProps={ (theme) => ({
+                            placeholderTextColor: theme.colors.icon,
+                            selectionColor: theme.colors.linkText
+                        }) }
                         value={ timeAdapter.format(dateValue, inputDateFormat) }
                     />
                 </View>
@@ -161,7 +169,7 @@ export const FormCalendar: FC<FormCalendarProps> = ({
                     containerStyle={ themeStyles.formInputBtn }
                     icon={ icon }
                     onPress={ () => setShowCalendarModal(true) }
-                    pressableStyle={{ marginLeft: margins.sm }}
+                    pressableStyle={ styles.calendarButtonPressable }
                 />
             </View>
 

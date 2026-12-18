@@ -1,7 +1,7 @@
-import React, { useState, FC, useEffect } from 'react';
+import { ReactNode, useState, FC, useEffect } from 'react'
 import { View, Text, TextInput } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* DI */
 import { timeAdapter } from '@config/di';
@@ -18,8 +18,11 @@ import { useTranslation } from '@ui/hooks';
 import { FormTimeProps } from './interfaces';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
-import { stylesheet } from './styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
+
+const UniIonicons = withUnistyles(Ionicons);
+const UniTextInput = withUnistyles(TextInput);
 
 /**
  * Renders a form time component.
@@ -32,7 +35,7 @@ import { stylesheet } from './styles';
  * @param {StyleProp<TextStyle>} props.labelStyle - The style for the label.
  * @param {string} props.name - The name of the form field.
  * @param {StyleProp<ViewStyle>} props.style - The style for the form field container.
- * @return {JSX.Element} The rendered form time component.
+ * @return {ReactNode} The rendered form time component.
  */
 export const FormTime: FC<FormTimeProps> = ({
     editable = true,
@@ -43,13 +46,10 @@ export const FormTime: FC<FormTimeProps> = ({
     onChangeTime,
     style,
     value,
-}): JSX.Element => {
+}): ReactNode => {
     const [ showHourPicker, setShowHourPicker ] = useState<boolean>(false);
 
-    const { styles: themeStyles, theme: { colors, fontSizes, margins } } = useStyles(themeStylesheet);
-    const { styles } = useStyles(stylesheet);
-
-    const [ time, setTime ] = useState<string>(value);
+    const [ time, setTime ] = useState<string>(() => timeAdapter.setSecondsToDate(value, 0));
 
     const [ hour, setHour ] = useState<string>(timeAdapter.format(time, timeAdapter.formats.HOURS));
     const [ minutes, setMinutes ] = useState<string>(timeAdapter.format(time, timeAdapter.formats.MINUTES));
@@ -158,9 +158,7 @@ export const FormTime: FC<FormTimeProps> = ({
     }
 
     useEffect(() => {
-        const timeWithRestedSeconds = timeAdapter.setSecondsToDate(time, 0);
-        onChangeTime(timeWithRestedSeconds);
-        setTime(timeWithRestedSeconds);
+        onChangeTime(time);
     }, []);
 
     return (
@@ -176,16 +174,18 @@ export const FormTime: FC<FormTimeProps> = ({
 
             {/* Field control container */}
             <View style={{ flexDirection: 'row', width: '100%', alignItems: 'center' }}>
-                <View style={{ ...themeStyles.formControl, flex: 1 }}>
+                <View style={[ themeStyles.formControl, { flex: 1 } ]}>
 
                     {/* Field input */}
-                    <TextInput
+                    <UniTextInput
                         autoCorrect={ false }
                         editable={ false }
-                        placeholderTextColor={ colors.icon }
-                        selectionColor={ colors.linkText }
                         style={[ themeStyles.formInput ]}
                         testID="form-time-text-input"
+                        uniProps={ (theme) => ({
+                            placeholderTextColor: theme.colors.icon,
+                            selectionColor: theme.colors.linkText
+                        }) }
                         value={ timeAdapter.format(value, inputDateFormat) }
                     />
                 </View>
@@ -196,46 +196,50 @@ export const FormTime: FC<FormTimeProps> = ({
                     containerStyle={ themeStyles.formInputBtn }
                     icon={ icon }
                     onPress={ handleShowHourPicker }
-                    pressableStyle={{ marginLeft: margins.sm }}
+                    pressableStyle={ styles.timeButtonPressable }
                 />
             </View>
 
             <Modal isOpen={ showHourPicker }>
                 <View style={ themeStyles.modalContainer }>
                     <Text
-                        style={[ themeStyles.formLabel, { marginBottom: margins.xl }, labelStyle ]}
+                        style={[ themeStyles.formLabel, styles.modalLabelSpacing, labelStyle ]}
                         testID="form-time-label-modal"
                     >
                         { label }
                     </Text>
 
                     <View style={ styles.timeContainer }>
-                        <View style={{ alignItems: 'center', gap: (margins.xs + 4) }}>
+                        <View style={[ styles.controlGap, { alignItems: 'center' } ]}>
                             <Button
                                 disabled={ !editable }
                                 containerStyle={ styles.modalButtonContainer }
                                 icon={
-                                    <Ionicons
-                                        color={ colors.contentHeader }
+                                    <UniIonicons
                                         name="chevron-up-outline"
-                                        size={ (fontSizes.lg - 2) }
+                                        uniProps={ (theme) => ({
+                                            color: theme.colors.contentHeader,
+                                            size: (theme.fontSizes.lg - 2)
+                                        }) }
                                     />
                                 }
                                 onPress={ () => addHour(-1) }
                             />
 
                             <View style={[ themeStyles.formControl, styles.modalInputContainer ]}>
-                                <TextInput
+                                <UniTextInput
                                     autoCorrect={ false }
-                                    cursorColor={ colors.button }
                                     editable={ editable }
                                     keyboardType="numeric"
                                     maxLength={ 2 }
                                     onChangeText={ handleSetHour }
-                                    placeholderTextColor={ colors.icon }
-                                    selectionColor={ colors.linkText }
                                     style={[ themeStyles.formInput, styles.modalInput ]}
                                     testID="form-time-text-input-hour"
+                                    uniProps={ (theme) => ({
+                                        cursorColor: theme.colors.button,
+                                        placeholderTextColor: theme.colors.icon,
+                                        selectionColor: theme.colors.linkText
+                                    }) }
                                     value={ hour }
                                 />
                             </View>
@@ -244,10 +248,12 @@ export const FormTime: FC<FormTimeProps> = ({
                                 disabled={ !editable }
                                 containerStyle={ styles.modalButtonContainer }
                                 icon={
-                                    <Ionicons
-                                        color={ colors.contentHeader }
+                                    <UniIonicons
                                         name="chevron-down-outline"
-                                        size={ (fontSizes.lg - 2) }
+                                        uniProps={ (theme) => ({
+                                            color: theme.colors.contentHeader,
+                                            size: (theme.fontSizes.lg - 2)
+                                        }) }
                                     />
                                 }
                                 onPress={ () => addHour(+1) }
@@ -258,32 +264,36 @@ export const FormTime: FC<FormTimeProps> = ({
                             :
                         </Text>
 
-                        <View style={{ alignItems: 'center', gap: (margins.xs + 4) }}>
+                        <View style={[ styles.controlGap, { alignItems: 'center' } ]}>
                             <Button
                                 disabled={ !editable }
                                 containerStyle={ styles.modalButtonContainer }
                                 icon={
-                                    <Ionicons
-                                        color={ colors.contentHeader }
+                                    <UniIonicons
                                         name="chevron-up-outline"
-                                        size={ (fontSizes.lg - 2) }
+                                        uniProps={ (theme) => ({
+                                            color: theme.colors.contentHeader,
+                                            size: (theme.fontSizes.lg - 2)
+                                        }) }
                                     />
                                 }
                                 onPress={ () => addMinutes(-1) }
                             />
 
                             <View style={[ themeStyles.formControl, styles.modalInputContainer ]}>
-                                <TextInput
+                                <UniTextInput
                                     autoCorrect={ false }
                                     editable={ editable }
-                                    cursorColor={ colors.button }
-                                    placeholderTextColor={ colors.icon }
-                                    selectionColor={ colors.linkText }
                                     maxLength={ 2 }
                                     onChangeText={ handleSetMinutes }
                                     keyboardType="numeric"
                                     style={[ themeStyles.formInput, styles.modalInput ]}
                                     testID="form-time-text-input-minutes"
+                                    uniProps={ (theme) => ({
+                                        cursorColor: theme.colors.button,
+                                        placeholderTextColor: theme.colors.icon,
+                                        selectionColor: theme.colors.linkText
+                                    }) }
                                     value={ minutes }
                                 />
                             </View>
@@ -292,10 +302,12 @@ export const FormTime: FC<FormTimeProps> = ({
                                 disabled={ !editable }
                                 containerStyle={ styles.modalButtonContainer }
                                 icon={
-                                    <Ionicons
-                                        color={ colors.contentHeader }
+                                    <UniIonicons
                                         name="chevron-down-outline"
-                                        size={ (fontSizes.lg - 2) }
+                                        uniProps={ (theme) => ({
+                                            color: theme.colors.contentHeader,
+                                            size: (theme.fontSizes.lg - 2)
+                                        }) }
                                     />
                                 }
                                 onPress={ () => addMinutes(+1) }

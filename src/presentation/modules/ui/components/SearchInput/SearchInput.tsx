@@ -1,7 +1,7 @@
-import React, { FC, useEffect, useState } from 'react';
+import { ReactNode, FC, useEffect, useState } from 'react'
 import { View, TextInput, Pressable } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* Hooks */
 import { useTranslation, useUI } from '@ui/hooks';
@@ -10,29 +10,25 @@ import { useTranslation, useUI } from '@ui/hooks';
 import { SearchInputProps } from './interfaces';
 
 /* Styles */
-import { themeStylesheet } from '@theme/styles';
-import { stylesheet } from './styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
+
+const UniIonicons = withUnistyles(Ionicons);
+const UniPressable = withUnistyles(Pressable);
+const UniTextInput = withUnistyles(TextInput);
 
 /**
  * This component is responsible for displaying a text box to perform searches
  * depending on the props that are sent to it.
  *
- * @param {SearchInputProps} props { onClean: () => void, onSearch: () => void, refreshing: boolean, searchTerm: string } - This
- * is the props for functionality of the component
- * - onClean: This is the function to be called when the text box is cleared
- * - onSearch: This is the function to be called when onSubmitEditing is called
- * - refreshing: This is the value of the refreshing state
- * - searchTerm: This is the value of the search term
- * @return {JSX.Element} Return jsx element to render search input
+ * @param {SearchInputProps} props
+ * @return {ReactNode} Return jsx element to render search input
  */
-export const SearchInput: FC<SearchInputProps> = ({ onClean, onSearch, refreshing, searchTerm, style }): JSX.Element => {
+export const SearchInput: FC<SearchInputProps> = ({ onClean, onSearch, refreshing, searchTerm, style }): ReactNode => {
     const [ searchText, setSearchText ] = useState<string>(searchTerm);
     const [ isFocused, setIsFocused ] = useState<boolean>(false);
 
-    const { styles: themeStyles, theme: { colors, fontSizes } } = useStyles(themeStylesheet);
-    const { styles } = useStyles(stylesheet);
-
-    const { state: { keyboard } } = useUI();
+    const { keyboard } = useUI();
     const { translate } = useTranslation();
 
     /**
@@ -51,10 +47,12 @@ export const SearchInput: FC<SearchInputProps> = ({ onClean, onSearch, refreshin
      * Effect to clear text input then change refreshing
      */
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         if (refreshing) handleClearInput();
     }, [ refreshing ]);
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         if (!keyboard.isVisible) setIsFocused(false);
     }, [ keyboard ]);
 
@@ -68,41 +66,47 @@ export const SearchInput: FC<SearchInputProps> = ({ onClean, onSearch, refreshin
                             themeStyles.focusInternalBorder(isFocused)
                         ]}
                     >
-                        <Ionicons
-                            color={ colors.icon }
+                        <UniIonicons
                             name="search-outline"
-                            size={ fontSizes.icon }
+                            uniProps={ (theme) => ({
+                                color: theme.colors.icon,
+                                size: theme.fontSizes.icon
+                            }) }
                         />
 
-                        <TextInput
+                        <UniTextInput
                             autoCorrect={ false }
-                            cursorColor={ colors.button }
                             onBlur={ () => setIsFocused(false) }
                             onChangeText={ setSearchText }
                             onFocus={ () => setIsFocused(true) }
                             onSubmitEditing={ () => onSearch(searchText) }
                             placeholder={ translate('forms.placeholders.search') }
-                            placeholderTextColor={ colors.icon }
                             returnKeyType="search"
                             style={ themeStyles.formInput }
                             testID="search-input-text-input"
+                            uniProps={ (theme) => ({
+                                cursorColor: theme.colors.button,
+                                placeholderTextColor: theme.colors.icon
+                            }) }
                             value={ searchText }
                         />
 
-                        <View style={{ borderRadius: styles.cleanBtn.borderRadius, overflow: 'hidden' }}>
-                            <Pressable
-                                android_ripple={{ color: colors.buttonTransparent }}
+                        <View style={ styles.cleanBtnWrapper }>
+                            <UniPressable
+                                uniProps={ (theme) => ({ android_ripple: { color: theme.colors.buttonTransparent } }) }
                                 disabled={ searchText.length === 0}
                                 onPress={ handleClearInput }
                                 style={ styles.cleanBtn }
                                 testID="search-input-clear-btn"
                             >
-                                <Ionicons
-                                    color={ (searchText.length === 0) ? 'transparent' : colors.icon }
+                                <UniIonicons
                                     name="close-outline"
-                                    size={ fontSizes.icon }
+                                    uniProps={ (theme) => ({
+                                        color: (searchText.length === 0) ? 'transparent' : theme.colors.icon,
+                                        size: theme.fontSizes.icon
+                                    }) }
                                 />
-                            </Pressable>
+                            </UniPressable>
                         </View>
                     </View>
                 </View>

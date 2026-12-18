@@ -1,33 +1,32 @@
-import React, { FC } from 'react';
+import { ReactNode, FC } from 'react'
 import { useWindowDimensions, ActivityIndicator } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
+import { withUnistyles } from 'react-native-unistyles';
 
 /* Interfaces */
 import { ListFooterComponentProps } from './interfaces';
+
+const UniActivityIndicator = withUnistyles(ActivityIndicator);
 
 /**
  * This component is responsible for displaying a loader when a certain
  * condition provided by the parent is met.
  *
- * @param {ListFooterComponentProps} props { marginTopPlus: boolean, showLoader: boolean } - This is the props
- * for functionality of the component
- * - marginTopPlus: This a boolean to give more margin to the loader or not
- * - showLoader: This is a boolean to determine whether the loader should be shown or not
- * @return {JSX.Element} Return jsx element to render a loader in footer
+ * @param {ListFooterComponentProps} props - This is the props for functionality of the component
+ * @return {ReactNode} Return jsx element to render a loader in footer
  */
-export const ListFooterComponent: FC<ListFooterComponentProps> = ({ marginTopPlus, showLoader }): JSX.Element => {
+export const ListFooterComponent: FC<ListFooterComponentProps> = ({ marginTopPlus, showLoader }): ReactNode => {
     const { height } = useWindowDimensions();
-
-    const { theme: { colors, fontSizes } } = useStyles();
 
     if (!showLoader) return (<></>);
 
     return (
-        <ActivityIndicator
-            color={ colors.button }
-            size={ fontSizes.xxl }
+        <UniActivityIndicator
             style={{ marginTop: height * ((marginTopPlus) ? 0.22 : 0.10)  }}
             testID="loader"
+            uniProps={ (theme) => ({
+                color: theme.colors.button,
+                size: theme.fontSizes.xxl
+            }) }
         />
     );
 }

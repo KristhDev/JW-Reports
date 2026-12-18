@@ -1,6 +1,6 @@
-import React, { useState, FC, useRef, useEffect } from 'react';
-import { View, Text, TextInput, NativeSyntheticEvent, TextInputFocusEventData } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
+import { ReactNode, useState, FC, useRef, useEffect } from 'react'
+import { View, Text, TextInput, FocusEvent, TextInputInstance } from 'react-native';
+import { withUnistyles } from 'react-native-unistyles';
 
 /* Hooks */
 import { useUI } from '../../hooks';
@@ -9,30 +9,16 @@ import { useUI } from '../../hooks';
 import { FormFieldProps } from './interfaces';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+
+const UniTextInput = withUnistyles(TextInput);
 
 /**
  * This component is responsible for displaying fields for forms of
  * different types but as long as it has to do with texts.
  *
- * @param {FormFieldProps} props {
- *      controlStyle: StyleProp<ViewStyle>,
- *      icon: ReactNode,
- *      inputStyle: StyleProp<TextStyle>,
- *      label: string,
- *      labelStyle: StyleProp<TextStyle>,
- *      name: string,
- *      style: StyleProp<ViewStyle>,
- *      ...rest
- *  } - This is a props for functionality of the component
- * - controlStyle: The style of the control field
- * - icon: The icon to be displayed on the right side of the field
- * - inputStyle: The style of the input field
- * - label: The label of the field
- * - labelStyle: The style of the label
- * - name: The name of the field
- * - style: The style of the field
- * @return {JSX.Element} Returns the component to show the field
+ * @param {FormFieldProps} props
+ * @return {ReactNode} Returns the component to show the field
  */
 export const FormField: FC<FormFieldProps> = ({
     controlStyle,
@@ -45,26 +31,25 @@ export const FormField: FC<FormFieldProps> = ({
     style,
     value,
     ...rest
-}): JSX.Element => {
+}): ReactNode => {
     const [ isFocused, setIsFocused ] = useState<boolean>(false);
     const [ selection, setSelection ] = useState({
         start: value.length,
         end: value.length
     });
 
-    const textInputRef = useRef<TextInput>(null);
+    const textInputRef = useRef<TextInputInstance>(null);
 
-    const { state: { keyboard } } = useUI();
-    const { styles: themeStyles, theme: { colors } } = useStyles(themeStylesheet);
+    const { keyboard } = useUI();
 
     /**
      * Handles the focus event of the form field by setting the `isFocused` state
      * to `true`, calling the `onFocus` prop if it exists, and setting the focus
      * to the text input field if it has been assigned to the `textInputRef` ref.
-     * @param {NativeSyntheticEvent<TextInputFocusEventData>} e - The focus event
+     * @param {FocusEvent} e - The focus event
      * @return {void} - Returns nothing
      */
-    const handleFocus = (e: NativeSyntheticEvent<TextInputFocusEventData>): void => {
+    const handleFocus = (e: FocusEvent): void => {
         setIsFocused(true);
         rest.onFocus && rest.onFocus(e);
         textInputRef.current?.focus();
@@ -76,18 +61,18 @@ export const FormField: FC<FormFieldProps> = ({
      * sets the `touched` state to `true` if the field has not been touched
      * before.
      *
-     * @param {NativeSyntheticEvent<TextInputFocusEventData>} e - The event
+     * @param {FocusEvent} e - The event
      *  that triggered the blur
      * @return {void} This function does not return anything.
      */
-    const handleBlur = (e?: NativeSyntheticEvent<TextInputFocusEventData>): void => {
+    const handleBlur = (e?: FocusEvent): void => {
         setIsFocused(false);
         textInputRef.current?.blur();
         rest.onBlur && e && rest.onBlur(e);
     }
 
     useEffect(() => {
-        if (!keyboard.isVisible) handleBlur();
+        if (!keyboard.isVisible) textInputRef.current?.blur();
     }, [ keyboard.isVisible ]);
 
     return (
@@ -115,19 +100,21 @@ export const FormField: FC<FormFieldProps> = ({
                         { leftIcon }
 
                         {/* Text input */}
-                        <TextInput
+                        <UniTextInput
                             autoCorrect={ false }
-                            cursorColor={ colors.button }
                             onChangeText={ onChangeText }
                             onSelectionChange={ ({ nativeEvent }) => setSelection(nativeEvent.selection) }
-                            placeholderTextColor={ colors.icon }
                             selection={ selection }
-                            selectionColor={ colors.linkText }
                             style={[
                                 themeStyles.formInput,
                                 { textAlignVertical: (rest.multiline) ? 'top' : 'center' },
                                 inputStyle
                             ]}
+                            uniProps={ (theme) => ({
+                                cursorColor: theme.colors.button,
+                                placeholderTextColor: theme.colors.icon,
+                                selectionColor: theme.colors.linkText
+                            }) }
                             value={ value }
                             ref={ textInputRef }
                             { ...rest }

@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import { ReactNode, FC } from 'react'
 
 /* DI */
 import { themeService } from '@config/di';
@@ -20,9 +20,9 @@ import { ModalProps } from '@ui/interfaces';
  * This is a modal that allows the user to change the theme.
  *
  * @param {ModalProps} { isOpen, onClose }
- * @return {JSX.Element} Return jsx element to render modal of theme
+ * @return {ReactNode} Return jsx element to render modal of theme
  */
-const ThemeModal: FC<ModalProps> = ({ isOpen, onClose }): JSX.Element => {
+const ThemeModal: FC<ModalProps> = ({ isOpen, onClose }): ReactNode => {
     const THEME_OPTIONS = themeService.THEME_OPTIONS;
     const { state: { selectedTheme }, setTheme } = useTheme();
     const { translate } = useTranslation();

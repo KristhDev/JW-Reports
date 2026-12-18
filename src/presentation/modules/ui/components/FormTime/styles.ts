@@ -1,6 +1,6 @@
-import { createStyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from 'react-native-unistyles';
 
-export const stylesheet = createStyleSheet(({ colors, fontSizes, margins }) => ({
+export const styles = StyleSheet.create(({ colors, fontSizes, margins }) => ({
     timeContainer: {
         flexDirection: 'row',
         justifyContent: 'center',
@@ -33,5 +33,17 @@ export const stylesheet = createStyleSheet(({ colors, fontSizes, margins }) => (
         color: colors.inputText,
         fontSize: fontSizes.lg,
         fontWeight: 'bold'
+    },
+
+    modalLabelSpacing: {
+        marginBottom: margins.xl
+    },
+
+    controlGap: {
+        gap: (margins.xs + 4)
+    },
+
+    timeButtonPressable: {
+        marginLeft: margins.sm
     }
 }));

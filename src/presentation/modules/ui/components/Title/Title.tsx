@@ -1,12 +1,12 @@
-import React, { FC } from 'react';
+import { ReactNode, FC } from 'react'
 import { View, Text } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
+
 
 /* Interfaces */
 import { TitleProps } from './interfaces';
 
 /* Styles */
-import { stylesheet } from './styles';
+import { styles } from './styles';
 
 /**
  * This component is responsible for render a title for screens.\
@@ -16,11 +16,9 @@ import { stylesheet } from './styles';
  * - text: This is the text of the title
  * - containerStyle: This is the style of the container, default is `undefined`
  * - textStyle: This is the style of the text, default is `undefined`
- * @return {JSX.Element} Return jsx element to render title of screens
+ * @return {ReactNode} Return jsx element to render title of screens
  */
-export const Title: FC<TitleProps> = ({ text, containerStyle, textStyle }): JSX.Element => {
-    const { styles } = useStyles(stylesheet);
-
+export const Title: FC<TitleProps> = ({ text, containerStyle, textStyle }): ReactNode => {
     return (
         <View style={[ styles.titleContainer, containerStyle ]}>
             <Text

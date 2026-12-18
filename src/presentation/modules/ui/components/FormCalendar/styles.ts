@@ -1,6 +1,6 @@
-import { createStyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from 'react-native-unistyles';
 
-export const stylesheet = createStyleSheet(({ borderRadius, colors, fontSizes }) => ({
+export const styles = StyleSheet.create(({ borderRadius, colors, fontSizes, margins }) => ({
     buttonNext: {
         backgroundColor: colors.button,
         borderRadius: borderRadius.xs
@@ -90,5 +90,9 @@ export const stylesheet = createStyleSheet(({ borderRadius, colors, fontSizes })
         textTransform: 'capitalize',
         color: colors.text,
         fontSize: (fontSizes.sm + 4),
+    },
+
+    calendarButtonPressable: {
+        marginLeft: margins.sm
     }
 }));

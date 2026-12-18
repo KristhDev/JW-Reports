@@ -1,6 +1,6 @@
-import { createStyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from 'react-native-unistyles';
 
-export const stylesheet = createStyleSheet(({ borderRadius, colors, fontSizes, margins }) => ({
+export const styles = StyleSheet.create(({ borderRadius, colors, fontSizes, margins }) => ({
     reportModal: {
         backgroundColor: colors.modal,
         borderRadius: borderRadius.sm,
@@ -20,10 +20,44 @@ export const stylesheet = createStyleSheet(({ borderRadius, colors, fontSizes, m
         fontWeight: 'bold'
     },
 
-    reportText: (color: string) => ({
-        color,
+    reportSection: {
+        marginTop: margins.xl
+    },
+
+    reportText: {
+        color: colors.text,
         fontSize: (fontSizes.sm + 1),
-    }),
+    },
+
+    reportTextValue: {
+        color: colors.modalText,
+        fontSize: (fontSizes.sm + 1),
+    },
+
+    reportLabelSpacing: {
+        marginBottom: (margins.sm - 4)
+    },
+
+    ministryRow: {
+        flexDirection: 'row',
+        gap: margins.lg,
+        paddingVertical: margins.xs
+    },
+
+    hoursLdcContainer: {
+        flexDirection: 'column',
+        marginTop: (margins.sm - 4)
+    },
+
+    controlPadding: {
+        paddingVertical: margins.xs + 2
+    },
+
+    commentInput: {
+        maxHeight: fontSizes.xxl * 3,
+        minHeight: fontSizes.xxl * 2,
+        textAlignVertical: 'top'
+    },
 
     restMinsText: {
         color: colors.modalText,

@@ -1,6 +1,6 @@
-import { createStyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from 'react-native-unistyles';
 
-export const stylesheet = createStyleSheet(({ margins }) => ({
+export const styles = StyleSheet.create(({ margins }) => ({
     container: {
         alignItems: 'center',
         backgroundColor: 'rgba(0, 0, 0, 0.5)',

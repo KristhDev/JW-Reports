@@ -1,7 +1,8 @@
-import { UnistylesRegistry } from 'react-native-unistyles';
+import { StyleSheet } from 'react-native-unistyles';
 
 /* Theme */
-import { breakpoints, darkTheme, lightTheme } from '@theme/styles';
+import { breakpoints } from '@theme/styles/breakpoints';
+import { darkTheme, lightTheme } from '@theme/styles/themes';
 import { AppBreakpoints, AppThemes } from '@theme/interfaces';
 
 declare module 'react-native-unistyles' {
@@ -9,12 +10,13 @@ declare module 'react-native-unistyles' {
     export interface UnistylesThemes extends AppThemes {}
 }
 
-UnistylesRegistry
-    .addBreakpoints(breakpoints)
-    .addThemes({
+StyleSheet.configure({
+    themes: {
         dark: darkTheme,
         light: lightTheme
-    })
-    .addConfig({
+    },
+    breakpoints,
+    settings: {
         adaptiveThemes: true
-    });
+    }
+});

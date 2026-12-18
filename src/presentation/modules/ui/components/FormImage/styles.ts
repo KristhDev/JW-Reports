@@ -1,6 +1,6 @@
-import { createStyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from 'react-native-unistyles';
 
-export const stylesheet = createStyleSheet(({ margins }) => ({
+export const styles = StyleSheet.create(({ margins }) => ({
     image: (height: number) => ({
         borderRadius: 5,
         height,

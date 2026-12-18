@@ -1,15 +1,13 @@
-import React, { FC, JSX } from 'react';
-import { useStyles } from 'react-native-unistyles';
+import { FC, ReactNode } from 'react'
+import { Text } from 'react-native';
+
 import { Menu, MenuOption, MenuOptions, MenuTrigger } from 'react-native-popup-menu';
 
 import { DropdownMenuProps } from './interfaces';
 
-import { themeStylesheet } from '@theme/styles';
-import { Text } from 'react-native';
+import { themeStyles } from '@theme/styles';
 
-export const DropdownMenu: FC<DropdownMenuProps> = ({ items, onClose, open }): JSX.Element => {
-    const { styles: themeStyles } = useStyles(themeStylesheet);
-
+export const DropdownMenu: FC<DropdownMenuProps> = ({ items, onClose, open }): ReactNode => {
     return (
         <Menu
             onBackdropPress={ onClose }
@@ -20,7 +18,7 @@ export const DropdownMenu: FC<DropdownMenuProps> = ({ items, onClose, open }): J
 
             <MenuOptions optionsContainerStyle={ themeStyles.menuContainer(220) }>
                 { items.map((item, index) => (
-                    <MenuOption 
+                    <MenuOption
                         key={ `${ index }-${ item.label }` }
                         onSelect={ item.onPress }
                     >

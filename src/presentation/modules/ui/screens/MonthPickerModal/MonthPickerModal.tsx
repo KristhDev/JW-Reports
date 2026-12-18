@@ -1,7 +1,7 @@
-import React, { FC, useEffect, useState } from 'react';
+import { ReactNode, FC, useState } from 'react'
 import { Text, TextInput, View } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* DI */
 import { timeAdapter } from '@config/di';
@@ -11,7 +11,7 @@ import { Button, ModalActions } from '../../components';
 import { Modal } from '../Modal';
 
 /* Hooks */
-import { useTranslation, useUI } from '@ui/hooks';
+import { useTranslation } from '@ui/hooks';
 
 /* Interfaces */
 import { MonthPickerModalProps } from './interfaces';
@@ -20,8 +20,11 @@ import { MonthPickerModalProps } from './interfaces';
 import { Characters } from '@utils';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
-import { stylesheet } from './styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
+
+const UniIonicons = withUnistyles(Ionicons);
+const UniTextInput = withUnistyles(TextInput);
 
 /**
  * A modal component for selecting a month and year.
@@ -30,21 +33,15 @@ import { stylesheet } from './styles';
  * @param {string} monthDate - The initial month date.
  * @param {function} onClose - Callback function when the modal is closed.
  * @param {function} onConfirm - Callback function when the month and year are confirmed.
- * @return {JSX.Element} The modal component.
+ * @return {ReactNode} The modal component.
  */
-const MonthPickerModal: FC<MonthPickerModalProps> = ({ isOpen, monthDate, onClose, onConfirm }): JSX.Element => {
-    const { styles: themeStyles, theme: { colors, fontSizes } } = useStyles(themeStylesheet);
-    const { styles } = useStyles(stylesheet);
+const MonthPickerModal: FC<MonthPickerModalProps> = ({ isOpen, monthDate, onClose, onConfirm }): ReactNode => {
     const { translate } = useTranslation();
-    const { state: { userInterface } } = useUI();
-
-    const [ monthOfDate, setMonthOfDate ] = useState<{ label: string, value: number }>({
-        label: timeAdapter.getMonthName(timeAdapter.getMonthOfDate(monthDate)),
-        value: timeAdapter.getMonthOfDate(monthDate)
-    });
 
     const [ monthNumber, setMonthNumber ] = useState<number>(timeAdapter.getMonthOfDate(monthDate));
     const [ year, setYear ] = useState<number>(timeAdapter.getYearOfDate(monthDate));
+
+    const monthLabel = timeAdapter.getMonthName(monthNumber);
 
     /**
      * Handles the change in month number by adding the provided value and ensuring it stays within the valid range of 0-11.
@@ -77,30 +74,11 @@ const MonthPickerModal: FC<MonthPickerModalProps> = ({ isOpen, monthDate, onClos
      * @return {void} Nothing is returned, the state is updated internally.
      */
     const handleClose = (): void => {
-        setMonthOfDate({
-            label: timeAdapter.getMonthName(timeAdapter.getMonthOfDate(monthDate)),
-            value: timeAdapter.getMonthOfDate(monthDate)
-        });
-
         setYear(timeAdapter.getYearOfDate(monthDate));
         setMonthNumber(timeAdapter.getMonthOfDate(monthDate));
 
         onClose();
     }
-
-    useEffect(() => {
-        setMonthOfDate({
-            label: timeAdapter.getMonthName(monthNumber),
-            value: monthNumber
-        });
-    }, [ monthNumber ]);
-
-    useEffect(() => {
-        setMonthOfDate({
-            label: timeAdapter.getMonthName(timeAdapter.getMonthOfDate(monthDate)),
-            value: timeAdapter.getMonthOfDate(monthDate)
-        });
-    }, [ userInterface.language ])
 
     return (
         <Modal isOpen={ isOpen }>
@@ -110,69 +88,79 @@ const MonthPickerModal: FC<MonthPickerModalProps> = ({ isOpen, monthDate, onClos
                 </Text>
 
                 <View style={ styles.modalContent }>
-                    <View style={{ width: '50%', ...styles.modalInputContainer }}>
+                    <View style={[ { width: '50%' }, styles.modalInputContainer ]}>
                         <Button
                             containerStyle={ styles.modalButtonContainer }
                             icon={
-                                <Ionicons
-                                    color={ colors.contentHeader }
+                                <UniIonicons
                                     name="chevron-up-outline"
-                                    size={ (fontSizes.lg - 2) }
+                                    uniProps={ (theme) => ({
+                                        color: theme.colors.contentHeader,
+                                        size: (theme.fontSizes.lg - 2)
+                                    }) }
                                 />
                             }
                             onPress={ () => handleChangeMonthNumber(-1) }
                         />
 
                         <View style={[ themeStyles.formControl, styles.controlInput ]}>
-                            <TextInput
+                            <UniTextInput
                                 autoCorrect={ false }
-                                cursorColor={ colors.button }
                                 editable={ false }
-                                placeholderTextColor={ colors.icon }
-                                selectionColor={ colors.linkText }
                                 style={[ themeStyles.formInput, styles.modalInput ]}
                                 testID="form-time-text-input-hour"
-                                value={ Characters.capitalize(monthOfDate.label) }
+                                uniProps={ (theme) => ({
+                                    cursorColor: theme.colors.button,
+                                    placeholderTextColor: theme.colors.icon,
+                                    selectionColor: theme.colors.linkText
+                                }) }
+                                value={ Characters.capitalize(monthLabel) }
                             />
                         </View>
 
                         <Button
                             containerStyle={ styles.modalButtonContainer }
                             icon={
-                                <Ionicons
-                                    color={ colors.contentHeader }
+                                <UniIonicons
                                     name="chevron-down-outline"
-                                    size={ (fontSizes.lg - 2) }
+                                    uniProps={ (theme) => ({
+                                        color: theme.colors.contentHeader,
+                                        size: (theme.fontSizes.lg - 2)
+                                    }) }
                                 />
                             }
                             onPress={ () => handleChangeMonthNumber(+1) }
                         />
                     </View>
 
-                    <View style={{ width: '30%', ...styles.modalInputContainer }}>
+                    <View style={[ { width: '30%' }, styles.modalInputContainer ]}>
                         <Button
                             containerStyle={ styles.modalButtonContainer }
                             icon={
-                                <Ionicons
-                                    color={ colors.contentHeader }
+                                <UniIonicons
                                     name="chevron-up-outline"
-                                    size={ (fontSizes.lg - 2) }
+                                    uniProps={ (theme) => ({
+                                        color: theme.colors.contentHeader,
+                                        size: (theme.fontSizes.lg - 2)
+                                    }) }
                                 />
                             }
                             onPress={ () => setYear(year - 1) }
                         />
 
                         <View style={[ themeStyles.formControl, styles.controlInput ]}>
-                            <TextInput
+                            <UniTextInput
                                 autoCorrect={ false }
-                                cursorColor={ colors.button }
                                 keyboardType="numeric"
                                 maxLength={ 4 }
                                 onChangeText={ (text) => setYear(+text) }
-                                placeholderTextColor={ colors.icon }
-                                selectionColor={ colors.linkText }
                                 style={[ themeStyles.formInput, styles.modalInput ]}
                                 testID="form-time-text-input-hour"
+                                uniProps={ (theme) => ({
+                                    cursorColor: theme.colors.button,
+                                    placeholderTextColor: theme.colors.icon,
+                                    selectionColor: theme.colors.linkText
+                                }) }
                                 value={ year.toString() }
                             />
                         </View>
@@ -180,10 +168,12 @@ const MonthPickerModal: FC<MonthPickerModalProps> = ({ isOpen, monthDate, onClos
                         <Button
                             containerStyle={ styles.modalButtonContainer }
                             icon={
-                                <Ionicons
-                                    color={ colors.contentHeader }
+                                <UniIonicons
                                     name="chevron-down-outline"
-                                    size={ (fontSizes.lg - 2) }
+                                    uniProps={ (theme) => ({
+                                        color: theme.colors.contentHeader,
+                                        size: (theme.fontSizes.lg - 2)
+                                    }) }
                                 />
                             }
                             onPress={ () => setYear(year + 1) }

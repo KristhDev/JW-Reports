@@ -1,6 +1,6 @@
-import { createStyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from 'react-native-unistyles';
 
-export const stylesheet = createStyleSheet(({ borderRadius, fontSizes }) => ({
+export const styles = StyleSheet.create(({ borderRadius, fontSizes }) => ({
     fabView: {
         borderRadius: borderRadius.rounded,
         height: fontSizes.xxl,

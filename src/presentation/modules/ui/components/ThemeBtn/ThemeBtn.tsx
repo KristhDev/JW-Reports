@@ -1,6 +1,6 @@
-import React from 'react';
-import Ionicons from '@expo/vector-icons/Ionicons';
-import { useStyles } from 'react-native-unistyles';
+import { ReactNode } from 'react'
+import Ionicons from '@react-native-vector-icons/ionicons';
+import { withUnistyles } from 'react-native-unistyles';
 
 /* Components */
 import { Fab } from '../Fab';
@@ -8,30 +8,37 @@ import { Fab } from '../Fab';
 /* Hooks */
 import { useTheme } from '@theme/hooks';
 
+/* Styles */
+import { styles } from './styles';
+
+const UniFab = withUnistyles(Fab);
+const UniIonicons = withUnistyles(Ionicons);
+
 /**
  * This component is responsible for render button to change
  * app theme.
  *
- * @return {JSX.Element} Return jsx element to render a button of theme
+ * @return {ReactNode} Return jsx element to render a button of theme
  */
-export const ThemeBtn = (): JSX.Element => {
-    const { theme: { colors, fontSizes, margins } } = useStyles();
+export const ThemeBtn = (): ReactNode => {
     const { setTheme, state: { theme } } = useTheme();
 
     return (
-        <Fab
-            color={ colors.button }
+        <UniFab
             icon={
-                <Ionicons
-                    color={ colors.contentHeader }
+                <UniIonicons
                     name={ (theme === 'dark') ? 'sunny-outline' : 'moon-outline' }
-                    size={ (theme === 'dark') ? (fontSizes.lg + 3) : (fontSizes.icon + 5) }
                     style={{ marginLeft: (theme === 'dark') ? 0 : 1, marginBottom: 1 }}
+                    uniProps={ (unistylesTheme) => ({
+                        color: unistylesTheme.colors.contentHeader,
+                        size: (theme === 'dark') ? (unistylesTheme.fontSizes.lg + 3) : (unistylesTheme.fontSizes.icon + 5)
+                    }) }
                 />
             }
             onPress={ () => setTheme((theme === 'dark') ? 'light' : 'dark') }
-            style={{ top: margins.md, right: margins.md, position: 'absolute' }}
+            style={ styles.fabPosition }
             touchColor="rgba(0, 0, 0, 0.15)"
+            uniProps={ (unistylesTheme) => ({ color: unistylesTheme.colors.button }) }
         />
     );
 }

@@ -1,6 +1,5 @@
-import React, { Children, FC } from 'react';
+import { ReactNode, Children, FC } from 'react'
 import { View } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
 
 /* Screens */
 import { Modal } from '../Modal';
@@ -15,27 +14,17 @@ import { useTranslation } from '@ui/hooks';
 import { OptionsModalProps } from './interfaces';
 
 /* Styles */
-import { themeStylesheet } from '@theme/styles';
-import { stylesheet } from './styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
 
 /**
  * This modal is responsible for displaying various options with radio buttons
  * to select one and save it where needed.
  *
- * @param {OptionsModalProps} { isOpen: boolean, items: ItemOption[], onCancel: () => void, onChangeValue: (value: string) => void, title: string, value: string } This props
- * is for config modal.
- * - isOpen: Boolean to indicate if the modal is open or closed
- * - items: Array of items to display in the modal
- * - onCancel: Function to be called when the cancel button is pressed
- * - onChangeValue: Function to be called when the value is changed
- * - title: Title of the modal
- * - value: Default value or selected value of the modal
- * @return {JSX.Element} Returns the component to show the field with radio
+ * @param {OptionsModalProps} Props - This props is for config modal.
+ * @return {ReactNode} Returns the component to show the field with radio
  */
-const OptionsModal: FC<OptionsModalProps> = ({ isOpen, items, onCancel, onChangeValue, title, value }): JSX.Element => {
-    const { styles: themeStyles, theme: { margins } } = useStyles(themeStylesheet);
-    const { styles } = useStyles(stylesheet);
-
+const OptionsModal: FC<OptionsModalProps> = ({ isOpen, items, onCancel, onChangeValue, title, value }): ReactNode => {
     const { translate } = useTranslation();
 
     return (
@@ -47,14 +36,15 @@ const OptionsModal: FC<OptionsModalProps> = ({ isOpen, items, onCancel, onChange
                     containerStyle={ styles.modalTitleContainer }
                 />
 
-                <View style={{ gap: margins.xs }}>
-                    { Children.toArray(items.map(item => (
+                <View style={ styles.optionsContainer }>
+                    { items.map(item => (
                         <RadioBtn
+                            isSelected={ item.value === value }
+                            key={ item.label }
                             label={ item.label }
                             onPress={ () => onChangeValue(item.value) }
-                            isSelected={ item.value === value }
                         />
-                    ))) }
+                    )) }
                 </View>
 
                 <ModalActions

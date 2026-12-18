@@ -1,6 +1,6 @@
-import { createStyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from 'react-native-unistyles';
 
-export const stylesheet = createStyleSheet(({ colors, fontSizes, margins }) => ({
+export const styles = StyleSheet.create(({ colors, fontSizes, margins }) => ({
     container: {
         alignItems: 'center',
         flexDirection: 'row',
@@ -8,14 +8,16 @@ export const stylesheet = createStyleSheet(({ colors, fontSizes, margins }) => (
         width: '100%',
     },
 
-    checkbox: {
+    checkbox: (isChecked: boolean) => ({
         alignItems: 'center',
+        backgroundColor: (isChecked) ? colors.button : 'transparent',
+        borderColor: (isChecked) ? colors.button : colors.text,
         borderRadius: 4,
         borderWidth: 2,
         height: 20,
         justifyContent: 'center',
         width: 20
-    },
+    }),
 
     text: {
         color: colors.text,

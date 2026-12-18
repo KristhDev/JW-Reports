@@ -1,7 +1,7 @@
-import React, { FC } from 'react';
+import { ReactNode, FC } from 'react'
 import { TouchableOpacity } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* Interfaces */
 import { EyeBtnProps } from './interfaces';
@@ -14,21 +14,24 @@ import { EyeBtnProps } from './interfaces';
  * props for functionality of the component
  * - onToggle: This is a function to toggle the state of the value
  * - value: This is the current state of the value
- * @return {JSX.Element} Return jsx element to render eye button
+ * @return {ReactNode} Return jsx element to render eye button
  */
-export const EyeBtn: FC<EyeBtnProps> = ({ onToggle, value }): JSX.Element => {
-    const { theme: { colors, fontSizes } } = useStyles();
+const UniIonicons = withUnistyles(Ionicons);
 
+export const EyeBtn: FC<EyeBtnProps> = ({ onToggle, value }): ReactNode => {
+    
     return (
         <TouchableOpacity
             activeOpacity={ 0.75 }
             onPress={ () => onToggle(!value) }
             testID="eye-btn-touchable"
         >
-            <Ionicons
-                color={ colors.icon }
+            <UniIonicons
+                uniProps={ (theme) => ({
+                    color: theme.colors.icon,
+                    size: theme.fontSizes.icon
+                }) }
                 name={ (value) ? 'eye-off-outline' : 'eye-outline' }
-                size={ fontSizes.icon }
             />
         </TouchableOpacity>
     );

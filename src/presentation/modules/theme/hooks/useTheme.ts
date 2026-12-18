@@ -1,4 +1,4 @@
-import { useContext } from 'react';
+import { use } from 'react';
 
 /* Context */
 import { ThemeContext, ThemeContextProps } from '@application/context';
@@ -9,7 +9,7 @@ import { ThemeContext, ThemeContextProps } from '@application/context';
  * @return {ThemeContextProps} The current theme context.
  */
 const useTheme = (): ThemeContextProps => {
-    return useContext(ThemeContext);
+    return use(ThemeContext);
 }
 
 export default useTheme;

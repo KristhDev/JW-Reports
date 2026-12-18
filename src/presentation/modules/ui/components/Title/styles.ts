@@ -1,6 +1,6 @@
-import { createStyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from 'react-native-unistyles';
 
-export const stylesheet = createStyleSheet(({ colors, margins, fontSizes }) => ({
+export const styles = StyleSheet.create(({ colors, margins, fontSizes }) => ({
     titleContainer: {
         alignItems: 'flex-start',
         marginBottom: margins.xl,

@@ -1,14 +1,12 @@
-import React, { FC } from 'react';
+import { ReactNode, FC } from 'react'
 import { Text, TouchableOpacity } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
+
 
 import { LinkProps } from './interfaces';
 
-import { stylesheet } from './styles';
+import { styles } from './styles';
 
-export const Link: FC<LinkProps> = ({ textStyle, children, ...props }): JSX.Element => {
-    const { styles } = useStyles(stylesheet);
-
+export const Link: FC<LinkProps> = ({ textStyle, children, ...props }): ReactNode => {
     return (
         <TouchableOpacity
             activeOpacity={ 0.75 }

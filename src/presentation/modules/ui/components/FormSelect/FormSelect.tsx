@@ -1,7 +1,7 @@
-import React, { useState, FC  } from 'react';
+import { ReactNode, useState, FC } from 'react'
 import { View, Text, Pressable, TextInput } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* Screens */
 import { OptionsModal } from '../../screens';
@@ -10,35 +10,17 @@ import { OptionsModal } from '../../screens';
 import { FormSelectProps } from './interfaces';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+
+const UniIonicons = withUnistyles(Ionicons);
+const UniTextInput = withUnistyles(TextInput);
 
 /**
  * This component is responsible for displaying a field to select a value among
  * several through a modal and then displays the value in the input.
  *
- * @param {FormSelectProps} props {
- *      controlStyle: StyleProp<ViewStyle>,
- *      inputContainerStyle: StyleProp<ViewStyle>,
- *      inputTextStyle: StyleProp<TextStyle>,
- *      items: ItemOption[],
- *      label: string,
- *      labelStyle: StyleProp<TextStyle>,
- *      name: string,
- *      placeholder: string,
- *      style: StyleProp<ViewStyle>,
- *      title: string
- *  } - This is a props for functionality of the component
- * - controlStyle: The style of the control field
- * - inputContainerStyle: The style of the container of the input field
- * - inputTextStyle: The style of the input field
- * - items: The options of the field
- * - label: The label of the field
- * - labelStyle: The style of the label
- * - name: The name of the field
- * - placeholder: The placeholder of the field
- * - style: The style of the field
- * - title: The title of the field modal
- * @return {JSX.Element} Returns the component to show the field
+ * @param {FormSelectProps} props
+ * @return {ReactNode} Returns the component to show the field
  */
 export const FormSelect: FC<FormSelectProps> = ({
     controlStyle,
@@ -53,11 +35,9 @@ export const FormSelect: FC<FormSelectProps> = ({
     style,
     title,
     value
-}): JSX.Element => {
+}): ReactNode => {
     const [ isFocused, setIsFocused ] = useState<boolean>(false);
     const [ showModal, setShowModal ] = useState<boolean>(false);
-
-    const { styles: themeStyles, theme: { colors, fontSizes } } = useStyles(themeStylesheet);
 
     /**
      * When the user clicks on the button, the modal will show and the input will be focused.
@@ -122,20 +102,23 @@ export const FormSelect: FC<FormSelectProps> = ({
                             >
                                 <View style={[ themeStyles.formSelectPressableContainer, inputContainerStyle ]}>
                                     { icon }
-                                    <TextInput
+
+                                    <UniTextInput
                                         autoCorrect={ false }
                                         editable={ false }
                                         placeholder={ placeholder }
-                                        placeholderTextColor={ colors.icon }
                                         style={[ themeStyles.formInput, inputTextStyle ]}
                                         testID="form-select-input"
+                                        uniProps={ (theme) => ({ placeholderTextColor: theme.colors.icon }) }
                                         value={ String(items.find(i => i.value === value)?.label || '') }
                                     />
 
-                                    <Ionicons
+                                    <UniIonicons
                                         name="chevron-down-outline"
-                                        color={ colors.icon }
-                                        size={ fontSizes.icon }
+                                        uniProps={ (theme) => ({
+                                            color: theme.colors.icon,
+                                            size: theme.fontSizes.icon
+                                        }) }
                                     />
                                 </View>
                             </Pressable>

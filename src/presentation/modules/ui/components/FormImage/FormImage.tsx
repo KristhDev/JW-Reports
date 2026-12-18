@@ -1,7 +1,7 @@
-import React, { forwardRef, ForwardRefRenderFunction, useEffect, useImperativeHandle, useState } from 'react';
+import { ReactNode, forwardRef, ForwardRefRenderFunction, useEffect, useImperativeHandle, useState } from 'react'
 import { Image, Text, useWindowDimensions, View } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* Components */
 import { Button } from '../Button';
@@ -14,8 +14,10 @@ import { useTranslation } from '@ui/hooks';
 import { FormImageProps, FormImageRef } from './interfaces';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
-import { stylesheet } from './styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
+
+const UniIonicons = withUnistyles(Ionicons);
 
 /**
  * Renders a form image component with the ability to select an image from the gallery or camera.
@@ -29,7 +31,7 @@ import { stylesheet } from './styles';
  * @param {StyleProp<TextStyle>} props.labelStyle - The style to apply to the label.
  * @param {Function} props.onSelectImage - The callback function to call when an image is selected.
  * @param {StyleProp<ViewStyle>} props.style - The style to apply to the component container.
- * @return {JSX.Element} The rendered form image component.
+ * @return {ReactNode} The rendered form image component.
  */
 export const FormImageComponent: ForwardRefRenderFunction<FormImageRef, FormImageProps> = ({
     cameraButtonText,
@@ -44,14 +46,11 @@ export const FormImageComponent: ForwardRefRenderFunction<FormImageRef, FormImag
     showCameraButton,
     showGalleryButton,
     style,
-}, ref): JSX.Element => {
+}, ref): ReactNode => {
     const [ imageHeight, setImageHeight ] = useState<number>(0);
     const [ imageUri, setImageUri ] = useState<string>('https://local-image.com/images.jpg');
 
     const { width: windowWidth } = useWindowDimensions();
-
-    const { styles: themeStyles, theme: { colors, fontSizes } } = useStyles(themeStylesheet);
-    const { styles } = useStyles(stylesheet);
 
     const { image, clearImage, takeImageToGallery, takePhoto } = useImage();
     const { translate } = useTranslation();
@@ -69,10 +68,13 @@ export const FormImageComponent: ForwardRefRenderFunction<FormImageRef, FormImag
      */
     useEffect(() => {
         if (!imageUrl) {
-            const { height, width, uri } = Image.resolveAssetSource(defaultImage);
-            const h = windowWidth / width * height;
+            const asset = Image.resolveAssetSource(defaultImage);
+            if (!asset) return;
+            const h = windowWidth / (asset.width ?? windowWidth) * (asset.height ?? 200);
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setImageHeight(h);
-            setImageUri(uri);
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+            setImageUri(asset.uri);
         }
         else {
             Image.getSize(imageUrl, (width, height) => {
@@ -90,14 +92,19 @@ export const FormImageComponent: ForwardRefRenderFunction<FormImageRef, FormImag
     useEffect(() => {
         if (image?.path) {
             const h = windowWidth / (image?.width || windowWidth) * (image?.height || 200);
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setImageHeight(h);
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setImageUri(image.path);
         }
         else {
-            const { height, width, uri } = Image.resolveAssetSource(defaultImage);
-            const h = windowWidth / width * height;
+            const asset = Image.resolveAssetSource(defaultImage);
+            if (!asset) return;
+            const h = windowWidth / (asset.width ?? windowWidth) * (asset.height ?? 200);
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setImageHeight(h);
-            setImageUri(uri);
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+            setImageUri(asset.uri);
         }
     }, [ image ]);
 
@@ -128,10 +135,12 @@ export const FormImageComponent: ForwardRefRenderFunction<FormImageRef, FormImag
                         containerStyle={{ minWidth: 0 }}
                         disabled={ disabled }
                         icon={
-                            <Ionicons
-                                color={ colors.contentHeader }
+                            <UniIonicons
                                 name="image-outline"
-                                size={ fontSizes.icon }
+                                uniProps={ (theme) => ({
+                                    color: theme.colors.contentHeader,
+                                    size: theme.fontSizes.icon
+                                }) }
                             />
                         }
                         onPress={ takeImageToGallery }
@@ -146,10 +155,12 @@ export const FormImageComponent: ForwardRefRenderFunction<FormImageRef, FormImag
                         containerStyle={{ minWidth: 0 }}
                         disabled={ disabled }
                         icon={
-                            <Ionicons
-                                color={ colors.contentHeader }
+                            <UniIonicons
                                 name="camera-outline"
-                                size={ fontSizes.icon }
+                                uniProps={ (theme) => ({
+                                    color: theme.colors.contentHeader,
+                                    size: theme.fontSizes.icon
+                                }) }
                             />
                         }
                         onPress={ takePhoto }

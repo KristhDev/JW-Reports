@@ -1,9 +1,14 @@
-import { createStyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from 'react-native-unistyles';
 
-export const stylesheet = createStyleSheet(({ colors }) => ({
+export const styles = StyleSheet.create(({ colors }, { insets }) => ({
     container: {
-        alignItems: 'center',
         backgroundColor: colors.bottom,
+        paddingBottom: insets.bottom,
+        width: '100%'
+    },
+
+    tabs: {
+        alignItems: 'center',
         flexDirection: 'row',
         height: 60,
         overflow: 'hidden',

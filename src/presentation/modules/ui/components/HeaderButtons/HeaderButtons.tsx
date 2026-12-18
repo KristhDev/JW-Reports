@@ -1,8 +1,8 @@
-import React, { FC, useState } from 'react';
+import { ReactNode, FC, useState } from 'react'
 import { View } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
+import { withUnistyles } from 'react-native-unistyles';
 import { useRouter } from 'expo-router';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* DI */
 import { timeAdapter } from '@config/di';
@@ -20,26 +20,16 @@ import { usePreaching } from '@preaching/hooks';
 /* Interfaces */
 import { HeaderButtonsProps } from './interfaces';
 
+const UniFab = withUnistyles(Fab);
+const UniIonicons = withUnistyles(Ionicons);
+
 /**
  * This component is responsible for displaying various buttons that will be in the
  * headers of the screens, they are sent the condition with which they will appear
  * and the action that will be performed.
  *
- * @param {HeaderButtonsProps} props - {
- *      logoutButton: boolean,
- *      changeMonthButton: boolean,
- *      settingsButton: boolean,
- *      editButton: boolean,
- *      onPressEditButton: () => void,
- *      deleteButton: boolean,
- *      deleteModalText: string,
- *      isDeleteModalLoading: boolean,
- *      onCloseDeleteModal: () => void,
- *      onConfirmDeleteModal: () => void,
- *      onShowDeleteModal: () => void,
- *      showDeleteModal: boolean,
- *  }
- * @return {JSX.Element} Return jsx element to render header buttons
+ * @param {HeaderButtonsProps} props
+ * @return {ReactNode} Return jsx element to render header buttons
  */
 export const HeaderButtons: FC<HeaderButtonsProps> = ({
     logoutButton = false,
@@ -51,14 +41,13 @@ export const HeaderButtons: FC<HeaderButtonsProps> = ({
 
     deleteButton = false,
     onPressDeleteButton = () => {},
-}): JSX.Element => {
+}): ReactNode => {
     const [ showMonthPicker, setShowMonthPicker ] = useState<boolean>(false);
 
     const router = useRouter();
-    const { theme: { colors, fontSizes } } = useStyles();
 
     const { signOut } = useAuth();
-    const { setSelectedDate, state: { selectedDate } } = usePreaching();
+    const { setSelectedDate, selectedDate } = usePreaching();
 
     /**
      * Updates the selected date and hides the month picker based on the provided value.
@@ -77,78 +66,86 @@ export const HeaderButtons: FC<HeaderButtonsProps> = ({
         <>
             <View style={{ flexDirection: 'row', flex: 1, gap: 2, alignItems: 'center' }}>
                 { (logoutButton) && (
-                    <Fab
+                    <UniFab
                         color={ 'transparent' }
                         icon={
-                            <Ionicons
-                                color={ colors.button }
+                            <UniIonicons
                                 name="log-out-outline"
-                                size={ (fontSizes.lg + 2) }
+                                uniProps={ (theme) => ({
+                                    color: theme.colors.button,
+                                    size: (theme.fontSizes.lg + 2)
+                                }) }
                             />
                         }
                         onPress={ signOut }
-                        touchColor={ colors.buttonTransparent }
+                        uniProps={ (theme) => ({ touchColor: theme.colors.buttonTransparent }) }
                     />
                 ) }
 
                 { (changeMonthButton) && (
-                    <Fab
+                    <UniFab
                         color={ 'transparent' }
                         icon={
-                            <Ionicons
-                                color={ colors.button }
+                            <UniIonicons
                                 name="calendar-outline"
                                 size={ 28 }
                                 style={{ marginBottom: 2 }}
+                                uniProps={ (theme) => ({ color: theme.colors.button }) }
                             />
                         }
                         onPress={ () => setShowMonthPicker(true) }
-                        touchColor={ colors.buttonTransparent }
+                        uniProps={ (theme) => ({ touchColor: theme.colors.buttonTransparent }) }
                     />
                 ) }
 
                 { (settingsButtons) && (
-                    <Fab
+                    <UniFab
                         color={ 'transparent' }
                         icon={
-                            <Ionicons
-                                color={ colors.button }
+                            <UniIonicons
                                 name="settings-outline"
-                                size={ (fontSizes.lg - 2) }
+                                uniProps={ (theme) => ({
+                                    color: theme.colors.button,
+                                    size: (theme.fontSizes.lg - 2)
+                                }) }
                             />
                         }
                         onPress={ () => router.navigate('/(app)/settings') }
-                        touchColor={ colors.buttonTransparent }
+                        uniProps={ (theme) => ({ touchColor: theme.colors.buttonTransparent }) }
                     />
                 ) }
 
                 { (editButton) && (
-                    <Fab
+                    <UniFab
                         color={ 'transparent' }
                         icon={
-                            <Ionicons
-                                color={ colors.button }
+                            <UniIonicons
                                 name="pencil-outline"
-                                size={ (fontSizes.lg - 2) }
+                                uniProps={ (theme) => ({
+                                    color: theme.colors.button,
+                                    size: (theme.fontSizes.lg - 2)
+                                }) }
                             />
                         }
                         onPress={ onPressEditButton }
-                        touchColor={ colors.buttonTransparent }
+                        uniProps={ (theme) => ({ touchColor: theme.colors.buttonTransparent }) }
                     />
                 ) }
 
                 { (deleteButton) && (
-                    <Fab
+                    <UniFab
                         color={ 'transparent' }
                         icon={
-                            <Ionicons
-                                color={ colors.button }
+                            <UniIonicons
                                 name="trash-outline"
-                                size={ (fontSizes.lg - 2) }
+                                uniProps={ (theme) => ({
+                                    color: theme.colors.button,
+                                    size: (theme.fontSizes.lg - 2)
+                                }) }
                             />
                         }
                         onPress={ onPressDeleteButton }
-                        touchColor={ colors.buttonTransparent }
+                        uniProps={ (theme) => ({ touchColor: theme.colors.buttonTransparent }) }
                     />
                 ) }
             </View>

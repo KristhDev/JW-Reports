@@ -1,7 +1,7 @@
-import { FC, JSX } from 'react';
+import { FC, ReactNode } from 'react'
 import { Pressable, Text, useWindowDimensions, View } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* Components */
 import { Link } from '../Link';
@@ -10,51 +10,48 @@ import { Link } from '../Link';
 import { ToasterProps } from './interfaces';
 
 /* Styles */
-import { stylesheet } from './styles';
+import { styles } from './styles';
+
+const UniPressable = withUnistyles(Pressable);
+const UniIonicons = withUnistyles(Ionicons);
 
 /**
  * A functional component that displays a toaster notification with an optional message,
  * confirm action, and cancel action. The toaster animates its entrance and exit.
  *
  * @param {ToasterProps} props - The component props.
- * @param {ToastAction} [props.cancelAction] - The action to be performed when the cancel button is pressed.
- * @param {ToastAction} [props.confirmAction] - The action to be performed when the confirm button is pressed.
- * @param {string} props.message - The message to be displayed in the toaster.
- * @param {StyleProp<ViewStyle>} [props.style] - The style to be applied to the toaster container.
- * @param {StyleProp<TextStyle>} [props.textStyle] - The style to be applied to the toaster text.
- * @returns {JSX.Element} The rendered toaster component.
+ * @returns {ReactNode} The rendered toaster component.
  */
-export const Toaster: FC<ToasterProps> = ({ cancelAction, confirmAction, onClose, message, style, textStyle }): JSX.Element => {
+export const Toaster: FC<ToasterProps> = ({ cancelAction, confirmAction, onClose, message, style, textStyle }): ReactNode => {
     const { width } = useWindowDimensions();
-    const { styles, theme: { colors, fontSizes } } = useStyles(stylesheet);
 
     return (
-        <View 
-            style={[ styles.toasterContainer(width), style ]}
-        >
+        <View style={[ styles.toasterContainer(width), style ]}>
             <View style={[ styles.toasterContent ]}>
                 <Text style={[ styles.toasterText, textStyle ]}>
                     { message }
                 </Text>
 
                 <View style={[ styles.toasterCloseButton ]}>
-                    <Pressable
+                    <UniPressable
                         onPress={ onClose }
-                        android_ripple={{ color: colors.buttonTransparent }}
+                        uniProps={ (theme) => ({ android_ripple: { color: theme.colors.buttonTransparent } }) }
                     >
-                        <Ionicons 
-                            color={ colors.icon }
+                        <UniIonicons
                             name="close"
-                            size={ fontSizes.icon }
+                            uniProps={ (theme) => ({
+                                color: theme.colors.icon,
+                                size: theme.fontSizes.icon
+                            }) }
                         />
-                    </Pressable>
+                    </UniPressable>
                 </View>
             </View>
 
             { (!!confirmAction || !!cancelAction) && (
                 <View style={ styles.toasterActionsContainer }>
                     { (!!confirmAction) && (
-                        <Link 
+                        <Link
                             onPress={ confirmAction.onPress }
                             style={ confirmAction.touchableStyle }
                             textStyle={ confirmAction.textStyle }
@@ -64,7 +61,7 @@ export const Toaster: FC<ToasterProps> = ({ cancelAction, confirmAction, onClose
                     ) }
 
                     { (!!cancelAction) && (
-                        <Link 
+                        <Link
                             onPress={ cancelAction.onPress }
                             style={ cancelAction.touchableStyle }
                             textStyle={ cancelAction.textStyle }

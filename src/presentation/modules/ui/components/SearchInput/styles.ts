@@ -1,6 +1,6 @@
-import { createStyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from 'react-native-unistyles';
 
-export const stylesheet = createStyleSheet(({ colors, borderRadius, margins }) => ({
+export const styles = StyleSheet.create(({ colors, borderRadius, margins }) => ({
     searchInputContainer: {
         minWidth: '100%'
     },
@@ -10,5 +10,10 @@ export const stylesheet = createStyleSheet(({ colors, borderRadius, margins }) =
         borderRadius: borderRadius.rounded,
         justifyContent: 'center',
         padding: (margins.xs - 4)
+    },
+
+    cleanBtnWrapper: {
+        borderRadius: borderRadius.rounded,
+        overflow: 'hidden'
     }
 }));

@@ -1,12 +1,12 @@
-import React, { FC } from 'react';
+import { ReactNode, FC } from 'react'
 import { Text, Pressable, View } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
+
 
 /* Interfaces */
 import { ButtonProps } from './interfaces';
 
 /* Styles */
-import { stylesheet } from './styles';
+import { styles } from './styles';
 
 /**
  * This component is responsible for displaying a button with a
@@ -23,7 +23,7 @@ import { stylesheet } from './styles';
  * - text: This is the text of the button, default is `undefined`
  * - textStyle: This is the style of the text, default is `undefined`
  * - underlayColor: This is the color of the underlay, default is `rgba(0, 0, 0, 0.30)`
- * @return {JSX.Element} Return jsx element to render button
+ * @return {ReactNode} Return jsx element to render button
  */
 export const Button: FC<ButtonProps> = ({
     containerStyle,
@@ -35,9 +35,7 @@ export const Button: FC<ButtonProps> = ({
     text,
     textStyle,
     underlayColor = 'rgba(0, 0, 0, 0.30)'
-}): JSX.Element => {
-    const { styles } = useStyles(stylesheet);
-
+}): ReactNode => {
     return (
         <View style={[ styles.buttonContainer, style ]}>
             <Pressable

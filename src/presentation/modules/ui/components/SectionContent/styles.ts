@@ -1,6 +1,6 @@
-import { createStyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from 'react-native-unistyles';
 
-export const stylesheet = createStyleSheet(({ colors, fontSizes, margins }) => ({
+export const styles = StyleSheet.create(({ colors, fontSizes, margins }) => ({
     sectionContainer: {
         borderBottomColor: colors.header,
         borderBottomWidth: 1,
@@ -12,5 +12,10 @@ export const stylesheet = createStyleSheet(({ colors, fontSizes, margins }) => (
         fontSize: (fontSizes.sm - 1),
         fontWeight: 'bold',
         textAlign: 'left'
+    },
+
+    infoTextContainer: {
+        padding: margins.sm,
+        paddingTop: 0
     }
 }));

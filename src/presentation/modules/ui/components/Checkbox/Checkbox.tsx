@@ -1,13 +1,16 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { withUnistyles } from 'react-native-unistyles';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* Interfaces */
 import { CheckboxProps } from './interfaces';
 
 /* Styles */
-import { stylesheet } from './styles';
+import { styles } from './styles';
+
+const UniPressable = withUnistyles(Pressable);
+const UniIonicons = withUnistyles(Ionicons);
 
 /**
  * Renders a checkbox component with the specified props.
@@ -21,34 +24,32 @@ import { stylesheet } from './styles';
  * @returns {ReactElement} The rendered checkbox component.
  */
 export const Checkbox: FC<CheckboxProps> = ({ label, onPress, status, style, textStyle }) => {
-    const { styles, theme: { colors } } = useStyles(stylesheet);
+    const isChecked = (status === 'checked');
 
     return (
         <View style={[ styles.container, style ]}>
-            <Pressable
+            <UniPressable
                 onPress={ onPress }
-                android_ripple={{
-                    color: colors.button,
-                    borderless: true,
-                    radius: styles.checkbox.width - 2
-                }}
+                uniProps={ (theme) => ({
+                    android_ripple: {
+                        color: theme.colors.button,
+                        borderless: true,
+                        radius: 18
+                    }
+                }) }
                 testID="checkbox-pressable"
             >
-                <View
-                    style={{
-                        ...styles.checkbox,
-                        borderColor: (status === 'checked') ? colors.button : colors.text,
-                        backgroundColor: (status === 'checked') ? colors.button : 'transparent',
-                    }}
-                >
-                    <Ionicons
+                <View style={ styles.checkbox(isChecked) }>
+                    <UniIonicons
+                        uniProps={ (theme) => ({
+                            color: (isChecked) ? theme.colors.contentHeader : 'transparent'
+                        }) }
                         name="checkmark-sharp"
-                        color={ (status === 'checked') ? colors.contentHeader : 'transparent' }
                         size={ 20 }
                         style={{ marginLeft: -2, marginTop: -2 }}
                     />
                 </View>
-            </Pressable>
+            </UniPressable>
 
             <Text
                 style={[ styles.text, textStyle ]}

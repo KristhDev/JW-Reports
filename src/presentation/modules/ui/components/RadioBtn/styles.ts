@@ -1,6 +1,6 @@
-import { createStyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from 'react-native-unistyles';
 
-export const stylesheet = createStyleSheet(({ borderRadius, colors, margins, fontSizes }) => ({
+export const styles = StyleSheet.create(({ borderRadius, colors, margins, fontSizes }) => ({
     radioContainer: {
         alignItems: 'center',
         flexDirection: 'row',

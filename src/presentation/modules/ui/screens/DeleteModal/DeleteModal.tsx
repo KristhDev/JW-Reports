@@ -1,6 +1,6 @@
-import React, { FC } from 'react';
+import { ReactNode, FC } from 'react';
 import { ActivityIndicator, View, Text } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
+import { withUnistyles } from 'react-native-unistyles';
 
 /* Screens */
 import { Modal } from '..';
@@ -15,24 +15,18 @@ import { useTranslation } from '@ui/hooks';
 import { DeleteModalProps } from './interfaces';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+
+const UniActivityIndicator = withUnistyles(ActivityIndicator);
 
 /**
  * This modal is for removing resources of all kinds.
  *
- * @param {DeleteModalProps} { text: string, isLoading: boolean, isOpen: boolean, onClose: () => void, onConfirm: () => void } Props
- * for delete one resource.
- * - text: Text that informs about the deletion of a resource
- * - isLoading: Boolean to indicate if the removal process is loading
- * - isOpen: Boolean to show or not the modal
- * - onClose: Function to close the modal
- * - onConfirm: Function to confirm the deletion of a resource
- * @return {JSX.Element} rendered component to show delete modal
+ * @param {DeleteModalProps} Props for delete one resource.
+ * @return {ReactNode} rendered component to show delete modal
  */
-const DeleteModal: FC<DeleteModalProps> = ({ text, isLoading, isOpen, onClose, onConfirm }): JSX.Element => {
+const DeleteModal: FC<DeleteModalProps> = ({ text, isLoading, isOpen, onClose, onConfirm }): ReactNode => {
     const { translate } = useTranslation();
-
-    const { styles: themeStyles, theme: { colors, fontSizes } } = useStyles(themeStylesheet);
 
     return (
         <Modal isOpen={ isOpen }>
@@ -41,7 +35,7 @@ const DeleteModal: FC<DeleteModalProps> = ({ text, isLoading, isOpen, onClose, o
 
                     {/* Modal text */}
                     <Text
-                        style={{ ...themeStyles.modalText, marginBottom: 0 }}
+                        style={[ themeStyles.modalText, { marginBottom: 0 } ]}
                         testID="delete-modal-title"
                     >
                         { text }
@@ -58,10 +52,12 @@ const DeleteModal: FC<DeleteModalProps> = ({ text, isLoading, isOpen, onClose, o
                     />
                 </View>
             ) : (
-                <ActivityIndicator
-                    color={ colors.button }
-                    size={ fontSizes.xxl }
+                <UniActivityIndicator
                     testID="delete-modal-loading"
+                    uniProps={ (theme) => ({
+                        color: theme.colors.button,
+                        size: theme.fontSizes.xxl
+                    }) }
                 />
             ) }
         </Modal>

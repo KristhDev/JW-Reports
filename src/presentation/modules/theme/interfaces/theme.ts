@@ -1,4 +1,5 @@
-import { breakpoints, darkTheme, lightTheme } from '../styles';
+import { breakpoints } from '../styles/breakpoints';
+import { darkTheme, lightTheme } from '../styles/themes';
 
 /* Defining the interface for the Colors object. */
 export interface Colors {

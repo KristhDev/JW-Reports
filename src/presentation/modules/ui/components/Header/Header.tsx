@@ -1,7 +1,6 @@
-import React, { FC, PropsWithChildren } from 'react';
+import { ReactNode, FC, PropsWithChildren } from 'react';
 import { Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useStyles } from 'react-native-unistyles';
 
 /* Components */
 import { BackButton } from '../BackButton';
@@ -10,7 +9,7 @@ import { BackButton } from '../BackButton';
 import { HeaderProps } from './interfaces';
 
 /* Styles */
-import { stylesheet } from './styles';
+import { styles } from './styles';
 
 export const Header: FC<PropsWithChildren<HeaderProps>> = ({
     backButtonColor,
@@ -23,10 +22,8 @@ export const Header: FC<PropsWithChildren<HeaderProps>> = ({
     titleStyle,
     subtitle,
     subtitleStyle
-}): JSX.Element => {
+}): ReactNode => {
     const router = useRouter();
-    const { styles } = useStyles(stylesheet);
-
     const handleGoBack = (): void => {
         if (onBackButtonPress) onBackButtonPress();
         else router.back();
@@ -44,7 +41,7 @@ export const Header: FC<PropsWithChildren<HeaderProps>> = ({
 
                 { (showTitle) && (
                     <View style={ styles.headerTitleTextContainer }>
-                        <Text 
+                        <Text
                             numberOfLines={ 1 }
                             style={[ styles.headerTitle, titleStyle ]}
                         >

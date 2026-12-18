@@ -1,12 +1,12 @@
-import React, { FC } from 'react';
+import { ReactNode, FC } from 'react'
 import { Text, View } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
+
 
 /* Interfaces */
 import { TableCellProps } from './interfaces';
 
 /* Styles */
-import { stylesheet } from './styles';
+import { styles } from './styles';
 
 /**
  * This component is responsible for displaying a cell for the tables
@@ -15,11 +15,9 @@ import { stylesheet } from './styles';
  * for functionality of the component
  * - text: This is the text of the cell
  * - style: This is the style of the cell, default is `undefined`
- * @return {JSX.Element} Return jsx element to render cell of table
+ * @return {ReactNode} Return jsx element to render cell of table
  */
-export const TableCell: FC<TableCellProps> = ({ text, style }): JSX.Element => {
-    const { styles } = useStyles(stylesheet);
-
+export const TableCell: FC<TableCellProps> = ({ text, style }): ReactNode => {
     return (
         <View style={[ styles.tableCell, style ]}>
             <Text

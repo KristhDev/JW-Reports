@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import { ReactNode, FC } from 'react'
 import { useWindowDimensions } from 'react-native';
 
 /* Components */
@@ -15,9 +15,9 @@ import { ListEmptyComponentProps } from './interfaces';
  * for functionality of the component
  * - msg: This is the message that will be displayed
  * - showMsg: This is a boolean to determine whether the message should be shown or not
- * @return {JSX.Element} Return jsx element to render a list empty message
+ * @return {ReactNode} Return jsx element to render a list empty message
  */
-export const ListEmptyComponent: FC<ListEmptyComponentProps> = ({ msg, showMsg }): JSX.Element => {
+export const ListEmptyComponent: FC<ListEmptyComponentProps> = ({ msg, showMsg }): ReactNode => {
     const { height } = useWindowDimensions();
 
     return (

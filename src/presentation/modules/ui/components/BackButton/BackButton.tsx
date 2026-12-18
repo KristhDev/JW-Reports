@@ -1,35 +1,38 @@
-import React, { FC } from 'react';
-import Ionicons from '@expo/vector-icons/Ionicons';
-import { useStyles } from 'react-native-unistyles';
+import { ReactNode, FC } from 'react'
+import Ionicons from '@react-native-vector-icons/ionicons';
+import { withUnistyles } from 'react-native-unistyles';
 
 /* Components */
 import { Fab } from '../Fab';
+
+/* Interfaces */
+import { BackButtonProps } from './interfaces';
+
+const UniFab = withUnistyles(Fab);
+const UniIonicons = withUnistyles(Ionicons);
 
 /**
  * This component shows a custom button to navigate to the
  * previous screen
  *
- * @param {{ color?: string, onPress?: () => void }} props { color: string, onPress: () => void } - This is a props
- * to functionality of the component
- * - color: This is a color of the icon, default is `colors.button` for theme
- * - onPress: This is a function that is called when the button is pressed, default is `undefined`
- * @return {JSX.Element} Return jsx element to render back button
+ * @param {BackButtonProps} props - This is a props to functionality of the component
+ * @return {ReactNode} Return jsx element to render back button
  */
-export const BackButton: FC<{ color?: string, onPress?: () => void }> = ({ color, onPress }): JSX.Element => {
-    const { theme: { colors, fontSizes } } = useStyles();
-
+export const BackButton: FC<BackButtonProps> = ({ color, onPress }): ReactNode => {
     return (
-        <Fab
+        <UniFab
             color="transparent"
             icon={
-                <Ionicons
-                    color={ color ?? colors.button }
+                <UniIonicons
                     name="arrow-back-outline"
-                    size={ (fontSizes.lg - 2) }
+                    uniProps={ (theme) => ({
+                        color: color ?? theme.colors.button,
+                        size: (theme.fontSizes.lg - 2)
+                    }) }
                 />
             }
             onPress={ () => onPress && onPress() }
-            touchColor={ colors.buttonTransparent }
+            uniProps={ (theme) => ({ touchColor: theme.colors.buttonTransparent }) }
         />
     );
 }

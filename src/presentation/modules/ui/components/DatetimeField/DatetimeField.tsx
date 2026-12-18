@@ -1,7 +1,7 @@
-import React, { useState, FC } from 'react';
+import { ReactNode, useState, FC } from 'react';
 import { View, Text, TextInput } from 'react-native';
-import { useStyles } from 'react-native-unistyles';
-import DateTimePickerModal from 'react-native-modal-datetime-picker';
+import DateTimePicker from '@expo/ui/community/datetime-picker';
+import { withUnistyles } from 'react-native-unistyles';
 
 /* DI */
 import { timeAdapter } from '@config/di';
@@ -9,11 +9,18 @@ import { timeAdapter } from '@config/di';
 /* Components */
 import { Button } from '../Button';
 
+/* Hooks */
+import { useTranslation } from '@ui/hooks';
+
 /* Interfaces */
 import { DatetimeFieldProps } from './interfaces';
 
 /* Theme */
-import { themeStylesheet } from '@theme/styles';
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
+
+const UniTextInput = withUnistyles(TextInput);
+const UniDateTimePicker = withUnistyles(DateTimePicker);
 
 /**
  * This component is responsible for displaying a field to select a
@@ -41,7 +48,7 @@ import { themeStylesheet } from '@theme/styles';
  * - mode: The mode of the field
  * - name: The name of the field
  * - style: The style of the field
- * @return {JSX.Element} Returns the component to show the field to select a date
+ * @return {ReactNode} Returns the component to show the field to select a date
  */
 export const DatetimeField: FC<DatetimeFieldProps> = ({
     controlStyle,
@@ -56,27 +63,16 @@ export const DatetimeField: FC<DatetimeFieldProps> = ({
     style,
     value,
     ...rest
-}): JSX.Element => {
+}): ReactNode => {
     const [ open, setOpen ] = useState<boolean>(false);
-    const { styles: themeStyles, theme: { colors, margins } } = useStyles(themeStylesheet);
+    const { translate } = useTranslation();
 
-    /**
-     * The function handleConfirm takes a date as an argument and sets the state of open to false and
-     * sets the value of the date to the date that was passed in.
-     * @param {Date} date - The date that was selected
-     */
     const handleConfirm = (date: Date) => {
         onChangeDate(timeAdapter.toISOString(date));
         setOpen(false);
     }
 
-    /**
-     * When the user clicks the cancel button, the modal closes and the form field is no longer
-     * touched.
-     */
-    const handleCancel = (): void => {
-        setOpen(false);
-    }
+    const handleCancel = (): void => setOpen(false);
 
     return (
         <View style={[ themeStyles.formField, style ]}>
@@ -93,18 +89,21 @@ export const DatetimeField: FC<DatetimeFieldProps> = ({
             <View style={{ flexDirection: 'row', width: '100%', alignItems: 'center' }}>
                 <View
                     style={[
-                        { ...themeStyles.formControl, flex: 1 },
+                        themeStyles.formControl,
+                        { flex: 1 },
                         controlStyle
                     ]}
                 >
 
                     {/* Field input */}
-                    <TextInput
+                    <UniTextInput
                         autoCorrect={ false }
-                        placeholderTextColor={ colors.icon }
-                        selectionColor={ colors.linkText }
                         style={[ themeStyles.formInput, inputStyle ]}
                         testID="datetimefield-text-input"
+                        uniProps={ (theme) => ({
+                            placeholderTextColor: theme.colors.icon,
+                            selectionColor: theme.colors.linkText
+                        }) }
                         value={ timeAdapter.format(value, inputDateFormat) }
                         { ...rest }
                         editable={ false }
@@ -117,21 +116,26 @@ export const DatetimeField: FC<DatetimeFieldProps> = ({
                     containerStyle={ themeStyles.formInputBtn }
                     icon={ icon }
                     onPress={ () => setOpen(true) }
-                    pressableStyle={{ marginLeft: margins.sm }}
+                    pressableStyle={ styles.buttonPressable }
                 />
             </View>
 
             {/* Modal to pick datetime */}
-            <DateTimePickerModal
-                accentColor={ colors.button }
-                date={ timeAdapter.toDate(value) }
-                isVisible={ open }
-                mode={ mode }
-                negativeButton={{ textColor: colors.button, label: 'Cancelar' }}
-                onCancel={ handleCancel }
-                onConfirm={ handleConfirm }
-                positiveButton={{ textColor: colors.button, label: 'Seleccionar' }}
-            />
+            { (open) && (
+                <UniDateTimePicker
+                    mode={ mode }
+                    negativeButton={{ label: translate('forms.actions.cancel').toUpperCase() }}
+                    onDismiss={ handleCancel }
+                    onValueChange={ (_, date) => handleConfirm(date) }
+                    positiveButton={{ label: translate('forms.actions.select').toUpperCase() }}
+                    presentation="dialog"
+                    uniProps={ (theme, rt) => ({
+                        accentColor: theme.colors.button,
+                        themeVariant: rt.themeName
+                    }) }
+                    value={ timeAdapter.toDate(value) }
+                />
+            ) }
         </View>
     );
 }

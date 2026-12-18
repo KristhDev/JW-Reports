@@ -1,6 +1,6 @@
-import { createStyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from 'react-native-unistyles';
 
-export const stylesheet = createStyleSheet(({ borderRadius, colors, fontSizes, margins }) =>({
+export const styles = StyleSheet.create(({ borderRadius, colors, fontSizes, margins }) =>({
     buttonContainer: {
         borderRadius: (borderRadius.xs + 2),
         overflow: 'hidden'
