@@ -1,4 +1,9 @@
-import { ExpoConfig, ConfigContext } from 'expo/config';
+import { ExpoConfig } from 'expo/config';
+import { withSentry } from '@sentry/react-native/expo';
+import withBuildProperties from 'expo-build-properties/plugin';
+import withNavigationBar from 'expo-navigation-bar/plugin';
+import withOneSignal from 'onesignal-expo-plugin/plugin';
+import withSplashScreen from 'expo-splash-screen/plugin';
 
 /* Package */
 import { version } from './package.json';
@@ -13,38 +18,23 @@ const colors = {
     darkSplashScreenBGColor: '#121212'
 }
 
-const expoBuildPropertiesConfig = {
-    android: (isWindows) ? { cmakeVersion: '3.31.6' } : {},
-}
+const buildPropertiesConfig = withBuildProperties({ android: (isWindows) ? { cmakeVersion: '3.31.6' } : {}, });
+const navigationBarConfig = withNavigationBar({ enforceContrast: false });
 
-const expoNavigationBarConfig = {
-    enforceContrast: false
-}
-
-const expoSplashScreenConfig = {
+const splashScreenConfig = withSplashScreen({
     backgroundColor: colors.lightSplashScreenBGColor,
+    dark: { backgroundColor: colors.darkSplashScreenBGColor },
     image: './assets/images/splash-icon.png',
-    imageWidth: 200,
-    dark: {
-        backgroundColor: colors.darkSplashScreenBGColor
-    }
-}
+    imageWidth: 200
+});
 
-const oneSignalConfig = {
+const oneSignalConfig = withOneSignal({
     mode: 'development',
     smallIcons: [ './assets/notifications/ic_stat_onesignal_default.png' ],
-    largeIcons: [ './assets/notifications/ic_onesignal_large_icon_default.png' ],
-}
+    largeIcons: [ './assets/notifications/ic_onesignal_large_icon_default.png' ]
+});
 
-const sentryExpoConfig = {
-    authToken: process.env.EXPO_PUBLIC_SENTRY_AUTH_TOKEN,
-    organization: process.env.EXPO_PUBLIC_SENTRY_ORGANIZATION,
-    project: process.env.EXPO_PUBLIC_SENTRY_PROJECT,
-    url: 'https://sentry.io/'
-}
-
-const config = ({ config }: ConfigContext): ExpoConfig => ({
-    ...config,
+const baseConfig: ExpoConfig = {
     name: 'JW Reports',
     slug: 'jw-reports',
     owner: 'kristhdev',
@@ -70,6 +60,10 @@ const config = ({ config }: ConfigContext): ExpoConfig => ({
         favicon: './assets/images/favicon.png'
     },
     plugins: [
+        oneSignalConfig,
+        buildPropertiesConfig,
+        navigationBarConfig,
+        splashScreenConfig,
         '@react-native-vector-icons/ionicons',
         'expo-font',
         'expo-localization',
@@ -77,12 +71,7 @@ const config = ({ config }: ConfigContext): ExpoConfig => ({
         'expo-speech-recognition',
         'expo-sqlite',
         'expo-status-bar',
-        'expo-web-browser',
-        [ 'expo-build-properties', expoBuildPropertiesConfig ],
-        [ 'expo-navigation-bar', expoNavigationBarConfig ],
-        [ 'expo-splash-screen', expoSplashScreenConfig ],
-        [ 'onesignal-expo-plugin', oneSignalConfig ],
-        [ '@sentry/react-native/expo', sentryExpoConfig ],
+        'expo-web-browser'
     ],
     extra: {
         eas: {
@@ -93,6 +82,13 @@ const config = ({ config }: ConfigContext): ExpoConfig => ({
         typedRoutes: true,
         reactCompiler: true
     }
+}
+
+const config = withSentry(baseConfig, {
+    authToken: process.env.EXPO_PUBLIC_SENTRY_AUTH_TOKEN,
+    organization: process.env.EXPO_PUBLIC_SENTRY_ORGANIZATION,
+    project: process.env.EXPO_PUBLIC_SENTRY_PROJECT,
+    url: 'https://sentry.io/'
 });
 
 export default config;
