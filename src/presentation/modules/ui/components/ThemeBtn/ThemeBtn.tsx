@@ -2,6 +2,9 @@ import { ReactNode } from 'react';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import { withUnistyles } from 'react-native-unistyles';
 
+/* Constants */
+import { themes } from '@domain/constants';
+
 /* Components */
 import { Fab } from '../Fab';
 
@@ -27,15 +30,15 @@ export const ThemeBtn = (): ReactNode => {
         <UniFab
             icon={
                 <UniIonicons
-                    name={ (theme === 'dark') ? 'sunny-outline' : 'moon-outline' }
-                    style={{ marginLeft: (theme === 'dark') ? 0 : 1, marginBottom: 1 }}
+                    name={ (theme === themes.DARK) ? 'sunny-outline' : 'moon-outline' }
+                    style={{ marginLeft: (theme === themes.DARK) ? 0 : 1, marginBottom: 1 }}
                     uniProps={ (unistylesTheme) => ({
                         color: unistylesTheme.colors.contentHeader,
-                        size: (theme === 'dark') ? (unistylesTheme.fontSizes.lg + 3) : (unistylesTheme.fontSizes.icon + 5)
+                        size: (theme === themes.DARK) ? (unistylesTheme.fontSizes.lg + 3) : (unistylesTheme.fontSizes.icon + 5)
                     }) }
                 />
             }
-            onPress={ () => setTheme((theme === 'dark') ? 'light' : 'dark') }
+            onPress={ () => setTheme((theme === themes.DARK) ? themes.LIGHT : themes.DARK) }
             style={ styles.fabPosition }
             touchColor="rgba(0, 0, 0, 0.15)"
             uniProps={ (unistylesTheme) => ({ color: unistylesTheme.colors.button }) }

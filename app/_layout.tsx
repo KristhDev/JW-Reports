@@ -9,6 +9,9 @@ import '@config/unistyles';
 /* Config */
 import { emailService, loggerService, notificationsService } from '@config/di';
 
+/* Constants */
+import { themes } from '@domain/constants';
+
 /* Providers */
 import { Provider } from '@providers';
 
@@ -93,7 +96,7 @@ const Navigation = (): ReactNode => {
         headerShown: false,
         statusBarAnimation: 'fade',
         statusBarBackgroundColor: theme.colors.contentHeader,
-        statusBarStyle: (rt.themeName === 'dark') ? 'light' : 'dark',
+        statusBarStyle: (rt.themeName === themes.DARK) ? themes.LIGHT : themes.DARK,
       }}
     >
       <Stack.Screen name="(app)" options={{ headerShown: false }} />

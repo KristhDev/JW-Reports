@@ -5,6 +5,9 @@ import { useUnistyles } from 'react-native-unistyles';
 /* Config */
 import { notificationsService } from '@config/di';
 
+/* Constants */
+import { themes } from '@domain/constants';
+
 /* Hooks */
 import { useAuth } from '@auth/hooks';
 import { usePermissions } from '@shared/hooks';
@@ -40,7 +43,7 @@ export default function AppLayout(): ReactNode {
                 headerShown: false,
                 statusBarAnimation: 'fade',
                 statusBarBackgroundColor: theme.colors.header,
-                statusBarStyle: (rt.themeName === 'dark') ? 'light' : 'dark',
+                statusBarStyle: (rt.themeName === themes.DARK) ? themes.LIGHT : themes.DARK,
             }}
         >
             <Stack.Screen name="(tabs)" />

@@ -2,6 +2,9 @@ import { ReactNode } from 'react';
 import { Redirect, Stack } from 'expo-router';
 import { useUnistyles } from 'react-native-unistyles';
 
+/* Constants */
+import { themes } from '@domain/constants';
+
 /* Modules */
 import { useAuth } from '@auth/hooks';
 
@@ -24,7 +27,7 @@ export default function AuthLayout(): ReactNode {
                 headerShown: false,
                 statusBarAnimation: 'fade',
                 statusBarBackgroundColor: theme.colors.contentHeader,
-                statusBarStyle: (rt.themeName === 'dark') ? 'light' : 'dark',
+                statusBarStyle: (rt.themeName === themes.DARK) ? themes.LIGHT : themes.DARK,
             }}
         >
             <Stack.Screen name="login" />

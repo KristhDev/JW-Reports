@@ -39,7 +39,7 @@ const ThemeProvider: FC<PropsWithChildren> = ({ children }) => {
         let userTheme = theme;
         if (userTheme === themes.DEFAULT) {
             UnistylesRuntime.setAdaptiveThemes(true);
-            userTheme = (UnistylesRuntime.colorScheme === 'dark' ? 'dark' : 'light') as Theme;
+            userTheme = (UnistylesRuntime.colorScheme === themes.DARK ? themes.DARK : themes.LIGHT) as Theme;
         } else {
             UnistylesRuntime.setAdaptiveThemes(false);
             UnistylesRuntime.setTheme(userTheme as Theme);
@@ -47,7 +47,7 @@ const ThemeProvider: FC<PropsWithChildren> = ({ children }) => {
 
         setThemeState(userTheme as Theme);
         setSelectedTheme(theme);
-        NavigationBar.setStyle(userTheme === 'dark' ? 'light' : 'dark');
+        NavigationBar.setStyle(userTheme === themes.DARK ? themes.LIGHT : themes.DARK);
 
         storageAdapter.setItem(storageKeys.THEME, theme);
     }

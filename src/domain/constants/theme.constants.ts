@@ -1,7 +1,5 @@
-import type { Theme } from '../types';
-
-export const themes: Record<Uppercase<Theme | 'default'>, Theme | 'default'> = {
+export const themes = {
     DARK: 'dark',
     DEFAULT: 'default',
     LIGHT: 'light'
-}
+} as const;
