@@ -8,14 +8,12 @@ import { notificationsService } from '@config/di';
 /* Hooks */
 import { useAuth } from '@auth/hooks';
 import { usePermissions } from '@shared/hooks';
-import { useTheme } from '@theme/hooks';
 
 export default function AppLayout(): ReactNode {
-    const { colors } = useUnistyles().theme;
+    const { theme, rt } = useUnistyles();
 
     const { isAuthenticated, user } = useAuth();
     const { isPermissionsRequested, checkPermissions, isNotificationsGranted, requestPermissions } = usePermissions();
-    const { state: { theme } } = useTheme();
 
     /**
      * Effect to check or request permissions.
@@ -38,11 +36,11 @@ export default function AppLayout(): ReactNode {
     return (
         <Stack
             screenOptions={{
-                contentStyle: { backgroundColor: colors.background },
+                contentStyle: { backgroundColor: theme.colors.background },
                 headerShown: false,
                 statusBarAnimation: 'fade',
-                statusBarBackgroundColor: colors.header,
-                statusBarStyle: (theme === 'dark') ? 'light' : 'dark',
+                statusBarBackgroundColor: theme.colors.header,
+                statusBarStyle: (rt.themeName === 'dark') ? 'light' : 'dark',
             }}
         >
             <Stack.Screen name="(tabs)" />

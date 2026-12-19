@@ -4,25 +4,23 @@ import { useUnistyles } from 'react-native-unistyles';
 
 /* Modules */
 import { useAuth } from '@auth/hooks';
-import { useTheme } from '@theme/hooks';
 
 export default function AuthLayout(): ReactNode {
-    const { colors } = useUnistyles().theme;
+    const { theme, rt } = useUnistyles();
 
     const { isAuthenticated } = useAuth();
-    const { state: { theme } } = useTheme();
 
-    if (isAuthenticated) return (<Redirect href="/(app)/(tabs)/preaching" />)
+    if (isAuthenticated) return (<Redirect href="/(app)/(tabs)/preaching" />);
 
     return (
         <Stack
             screenOptions={{
                 animation: 'slide_from_right',
-                contentStyle: { backgroundColor: colors.contentHeader },
+                contentStyle: { backgroundColor: theme.colors.contentHeader },
                 headerShown: false,
                 statusBarAnimation: 'fade',
-                statusBarBackgroundColor: colors.contentHeader,
-                statusBarStyle: (theme === 'dark') ? 'light' : 'dark',
+                statusBarBackgroundColor: theme.colors.contentHeader,
+                statusBarStyle: (rt.themeName === 'dark') ? 'light' : 'dark',
             }}
         >
             <Stack.Screen name="login" />

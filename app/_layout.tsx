@@ -22,13 +22,12 @@ import { useLessons } from '@lessons/hooks';
 import { usePreaching } from '@preaching/hooks';
 import { useRevisits } from '@revisits/hooks';
 import { useNetwork, usePermissions } from '@shared/hooks';
-import { useTheme } from '@theme/hooks';
 import { useUI } from '@ui/hooks';
 
 if (__DEV__) require('../ReactotronConfig');
 
 const Navigation = (): ReactNode => {
-  const { colors } = useUnistyles().theme;
+  const { theme, rt } = useUnistyles();
 
   const { isAuthLoading, isAuthenticated, refreshAuth } = useAuth();
   const { clearCourses } = useCourses();
@@ -36,7 +35,6 @@ const Navigation = (): ReactNode => {
   const { listenCheckPermissions } = usePermissions();
   const { clearPreaching } = usePreaching();
   const { clearRevisits } = useRevisits();
-  const { state: { theme } } = useTheme();
   const { wifi } = useNetwork();
   const { isAppReady, listenHideKeyboard, listenShowKeyboard, loadSettings } = useUI();
 
@@ -91,11 +89,11 @@ const Navigation = (): ReactNode => {
     <Stack
       screenOptions={{
         animation: 'fade_from_bottom',
-        contentStyle: { backgroundColor: colors.background },
+        contentStyle: { backgroundColor: theme.colors.background },
         headerShown: false,
         statusBarAnimation: 'fade',
-        statusBarBackgroundColor: colors.contentHeader,
-        statusBarStyle: (theme === 'dark') ? 'light' : 'dark',
+        statusBarBackgroundColor: theme.colors.contentHeader,
+        statusBarStyle: (rt.themeName === 'dark') ? 'light' : 'dark',
       }}
     >
       <Stack.Screen name="(app)" options={{ headerShown: false }} />
@@ -107,7 +105,7 @@ const Navigation = (): ReactNode => {
           animation: 'fade',
           contentStyle: { backgroundColor: 'transparent' },
           presentation: 'transparentModal',
-          statusBarBackgroundColor: (isAuthenticated) ? colors.header : colors.contentHeader
+          statusBarBackgroundColor: (isAuthenticated) ? theme.colors.header : theme.colors.contentHeader
         }}
       />
     </Stack>
