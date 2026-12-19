@@ -64,7 +64,6 @@ export const TabBar: FC<BottomTabBarProps> = ({ state, descriptors, emitter, nav
                         onLongPress={ () => handleLongPress(route.key) }
                         onPress={ () => navigateToTab(route.key) }
                         title={ descriptors[route.key]?.options.title || '' }
-                        totalTabs={ state.routes.length }
                     />
                 )) }
             </View>

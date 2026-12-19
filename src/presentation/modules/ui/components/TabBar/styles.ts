@@ -10,7 +10,7 @@ export const styles = StyleSheet.create(({ colors }, { insets }) => ({
     tabs: {
         alignItems: 'center',
         flexDirection: 'row',
-        height: 60,
+        height: 64,
         overflow: 'hidden',
         width: '100%'
     }

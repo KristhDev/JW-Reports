@@ -6,5 +6,4 @@ export interface TabBarBtnProps {
     onLongPress: () => void;
     onPress: () => void;
     title: string;
-    totalTabs: number;
 }
