@@ -1,12 +1,12 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-export const styles = StyleSheet.create(({ margins }) => ({
+export const styles = StyleSheet.create(({ margins, sizes }) => ({
     containerSpacing: {
         paddingBottom: margins.xl
     },
 
     descriptionInput: {
-        minHeight: margins.sm * 9
+        minHeight: sizes.sm * 9
     },
 
     multilineControl: {

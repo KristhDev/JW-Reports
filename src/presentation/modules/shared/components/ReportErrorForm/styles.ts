@@ -1,12 +1,12 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-export const styles = StyleSheet.create(({ margins }) => ({
+export const styles = StyleSheet.create(({ margins, sizes }) => ({
     formControlPadding: {
         paddingVertical: (margins.xs + 2)
     },
 
     messageInput: {
-        minHeight: (margins.sm * 8)
+        minHeight: (sizes.sm * 8)
     },
 
     formSpacing: {

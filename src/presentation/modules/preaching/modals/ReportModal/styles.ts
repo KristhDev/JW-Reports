@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-export const styles = StyleSheet.create(({ borderRadius, colors, fontSizes, margins }) => ({
+export const styles = StyleSheet.create(({ borderRadius, colors, fontSizes, margins, sizes }) => ({
     reportModal: {
         backgroundColor: colors.modal,
         borderRadius: borderRadius.sm,
@@ -54,8 +54,8 @@ export const styles = StyleSheet.create(({ borderRadius, colors, fontSizes, marg
     },
 
     commentInput: {
-        maxHeight: fontSizes.xxl * 3,
-        minHeight: fontSizes.xxl * 2,
+        maxHeight: sizes.xxl * 3,
+        minHeight: sizes.xxl * 2,
         textAlignVertical: 'top'
     },
 

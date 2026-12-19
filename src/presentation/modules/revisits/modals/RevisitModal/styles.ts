@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-export const styles = StyleSheet.create(({ margins }) => ({
+export const styles = StyleSheet.create(({ margins, sizes }) => ({
     aboutInput: {
-        minHeight: margins.sm * 10
+        minHeight: sizes.sm * 10
     },
 
     controlPadding: {

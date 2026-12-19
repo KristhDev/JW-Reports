@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-export const styles = StyleSheet.create(({ margins }) => ({
+export const styles = StyleSheet.create(({ margins, sizes }) => ({
     itemContainer: {
         marginHorizontal: margins.xs
     },
@@ -10,6 +10,6 @@ export const styles = StyleSheet.create(({ margins }) => ({
     },
 
     separator: {
-        height: margins.xs - 4
+        height: sizes.xs - 4
     }
 }));

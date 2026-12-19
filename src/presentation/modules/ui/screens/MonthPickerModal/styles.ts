@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-export const styles = StyleSheet.create(({ colors, fontSizes, margins }) => ({
+export const styles = StyleSheet.create(({ colors, fontSizes, margins, sizes }) => ({
     modalTitle: {
         color: colors.text,
         fontSize: (fontSizes.sm + 2),
@@ -32,10 +32,10 @@ export const styles = StyleSheet.create(({ colors, fontSizes, margins }) => ({
     },
 
     modalButtonContainer: {
-        height: fontSizes.xl,
+        height: sizes.xl,
         minWidth: 0,
         paddingHorizontal: 0,
         paddingVertical: 0,
-        width: fontSizes.xl
+        width: sizes.xl
     }
 }));

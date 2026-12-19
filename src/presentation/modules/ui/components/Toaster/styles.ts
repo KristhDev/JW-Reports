@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-export const styles = StyleSheet.create(({ borderRadius, colors, fontSizes, margins }) => ({
+export const styles = StyleSheet.create(({ borderRadius, colors, fontSizes, margins, sizes }) => ({
     toasterContainer: (width: number) => ({
         alignItems: 'center',
         backgroundColor: colors.contentHeader,
@@ -8,10 +8,10 @@ export const styles = StyleSheet.create(({ borderRadius, colors, fontSizes, marg
         gap: margins.xs,
         justifyContent: 'center',
         marginHorizontal: margins.xs,
-        minHeight: fontSizes.lg * 2,
+        minHeight: sizes.lg * 2,
         paddingHorizontal: margins.sm,
         paddingVertical: margins.xs + 4,
-        width: width - margins.sm,
+        width: width - sizes.sm,
         zIndex: 9999,
     }),
 
