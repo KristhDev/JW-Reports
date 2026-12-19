@@ -16,7 +16,11 @@ export default function AuthLayout(): ReactNode {
         <Stack
             screenOptions={{
                 animation: 'slide_from_right',
-                contentStyle: { backgroundColor: theme.colors.contentHeader },
+                contentStyle: {
+                    backgroundColor: theme.colors.contentHeader,
+                    paddingTop: rt.insets.top,
+                    paddingBottom: rt.insets.bottom
+                },
                 headerShown: false,
                 statusBarAnimation: 'fade',
                 statusBarBackgroundColor: theme.colors.contentHeader,

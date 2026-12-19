@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-
 import { Stack } from 'expo-router';
 import { useUnistyles } from 'react-native-unistyles';
 
@@ -15,7 +14,10 @@ export default function SettingsLayout(): ReactNode {
         <Stack
             screenOptions={{
                 animation: 'ios_from_right',
-                contentStyle: { backgroundColor: theme.colors.background, marginBottom: rt.insets.bottom },
+                contentStyle: {
+                    backgroundColor: theme.colors.background,
+                    paddingBottom: rt.insets.bottom
+                },
                 header: ({ options }) => (
                     <Header
                         backButtonColor={ theme.colors.icon }
