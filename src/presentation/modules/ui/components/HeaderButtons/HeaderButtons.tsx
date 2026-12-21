@@ -120,7 +120,7 @@ export const HeaderButtons: FC<HeaderButtonsProps> = ({
                         color={ 'transparent' }
                         icon={
                             <UniIonicons
-                                name="pencil-outline"
+                                name="create-outline"
                                 uniProps={ (theme) => ({
                                     color: theme.colors.button,
                                     size: (theme.fontSizes.lg - 2)
