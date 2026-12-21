@@ -1,20 +1,20 @@
-import { RevisitFilter } from './filters.types';
+import { ReturnVisitFilter } from './filters.types';
 
 /**
- * Defining the structure of the Revisit Endpoint object.
+ * Defining the structure of the Return visit Endpoint object.
  *
- * @property {string} id - This is the id of the revisit.
+ * @property {string} id - This is the id of the return visit.
  * @property {string} user_id - This is the id of the user.
  * @property {string} person_name - This is the name of the person.
  * @property {string} about - This is the about of the person.
  * @property {string} address - This is the address of the person.
  * @property {string | undefined} photo - This is the photo to more information.
  * @property {string} next_visit - This is the next visit of the person.
- * @property {boolean} done - This indicates whether the revisit is done.
- * @property {string} created_at - This is the created at of the revisit.
- * @property {string} updated_at - This is the updated at of the revisit.
+ * @property {boolean} done - This indicates whether the return visit is done.
+ * @property {string} created_at - This is the created at of the return visit.
+ * @property {string} updated_at - This is the updated at of the return visit.
  */
-export interface RevisitEndpoint {
+export interface ReturnVisitEndpoint {
     id: string;
     user_id: string;
     person_name: string;
@@ -27,7 +27,7 @@ export interface RevisitEndpoint {
     updated_at: string;
 }
 
-export interface RevisitsMessages {
+export interface ReturnVisitsMessages {
     ABOUT_MIN_LENGTH: string;
     ABOUT_REQUIRED: string;
     ADDED_SUCCESS: string;
@@ -45,14 +45,14 @@ export interface RevisitsMessages {
     UPDATED_SUCCESS: string;
 }
 
-export interface RevisitsPlaceholders {
+export interface ReturnVisitsPlaceholders {
     ABOUT: string;
     ADDRESS: string;
     NEXT_VISIT: string;
     PERSON_NAME: string;
 }
 
-export interface RevisitFilterItem {
+export interface ReturnVisitFilterItem {
     label: string;
-    value: RevisitFilter;
+    value: ReturnVisitFilter;
 }

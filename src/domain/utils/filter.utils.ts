@@ -1,6 +1,6 @@
-import { CourseEntity, RevisitEntity } from '@domain/entities';
+import { CourseEntity, ReturnVisitEntity } from '@domain/entities';
 
-import { CourseFilter, RevisitFilter } from '@domain/types';
+import { CourseFilter, ReturnVisitFilter } from '@domain/types';
 
 export class FilterUtil {
     public static filterCoursesBy(courses: CourseEntity[], filter: CourseFilter): CourseEntity[] {
@@ -14,13 +14,13 @@ export class FilterUtil {
         return coursesFiltereds[filter]();
     }
 
-    public static filterRevisitsBy(revisits: RevisitEntity[], filter: RevisitFilter): RevisitEntity[] {
-        const revisitsFiltereds = {
-            all: () => revisits,
-            unvisited: () => revisits.filter(c => !c.done),
-            visited: () => revisits.filter(c => c.done),
+    public static filterReturnVisitsBy(returnVisits: ReturnVisitEntity[], filter: ReturnVisitFilter): ReturnVisitEntity[] {
+        const returnVisitsFiltereds = {
+            all: () => returnVisits,
+            unvisited: () => returnVisits.filter(c => !c.done),
+            visited: () => returnVisits.filter(c => c.done),
         }
 
-        return revisitsFiltereds[filter]();
+        return returnVisitsFiltereds[filter]();
     }
 }

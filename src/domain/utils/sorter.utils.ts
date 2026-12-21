@@ -1,4 +1,4 @@
-import { CourseEntity, LessonEntity, PreachingEntity, RevisitEntity } from '@domain/entities';
+import { CourseEntity, LessonEntity, PreachingEntity, ReturnVisitEntity } from '@domain/entities';
 
 export class SorterUtil {
     public static sortCoursesByCreatedAt(courses: CourseEntity[]): CourseEntity[] {
@@ -19,8 +19,8 @@ export class SorterUtil {
         );
     }
 
-    public static sortRevisitsByNextVisit(revisits: RevisitEntity[]): RevisitEntity[] {
-        return revisits.sort(
+    public static sortReturnVisitsByNextVisit(returnVisits: ReturnVisitEntity[]): ReturnVisitEntity[] {
+        return returnVisits.sort(
             (a, b) => new Date(b.nextVisit).getTime() - new Date(a.nextVisit).getTime()
         );
     }

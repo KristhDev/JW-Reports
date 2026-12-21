@@ -1,4 +1,4 @@
-export interface RevisitEntity {
+export interface ReturnVisitEntity {
     id: string;
     userId: string;
     personName: string;

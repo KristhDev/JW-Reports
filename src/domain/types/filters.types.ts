@@ -1,3 +1,3 @@
 export type CourseFilter = 'all' | 'active' | 'suspended' | 'finished';
 
-export type RevisitFilter = 'all' | 'visited' | 'unvisited';
+export type ReturnVisitFilter = 'all' | 'visited' | 'unvisited';

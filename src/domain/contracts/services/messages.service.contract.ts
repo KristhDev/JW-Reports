@@ -9,7 +9,7 @@ import {
     PermissionsMessages,
     PreachingMessages,
     PionerMessages,
-    RevisitsMessages,
+    ReturnVisitsMessages,
     SupabaseMessages
 } from '@domain/types';
 
@@ -24,6 +24,6 @@ export abstract class MessagesServiceContract {
     public abstract get permissionsMessages(): PermissionsMessages;
     public abstract get preachingMessages(): PreachingMessages;
     public abstract get pionerMessages(): PionerMessages;
-    public abstract get revisitsMessages(): RevisitsMessages;
+    public abstract get returnVisitsMessages(): ReturnVisitsMessages;
     public abstract get supabaseMessages(): SupabaseMessages;
 }

@@ -18,7 +18,7 @@ export interface PreachingFormValues {
     finalHour: Date;
 }
 
-export interface RevisitFormValues {
+export interface ReturnVisitFormValues {
     personName: string;
     about: string;
     address: string;

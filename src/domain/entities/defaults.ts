@@ -1,6 +1,6 @@
 import { CourseEntity } from './course.entity';
 import { LessonEntity } from './lesson.entity';
-import { RevisitEntity } from './revisit.entity';
+import { ReturnVisitEntity } from './return-visit.entity';
 
 /* Initial course */
 export const INIT_COURSE: CourseEntity = {
@@ -28,8 +28,8 @@ export const INIT_LESSON: LessonEntity = {
     updatedAt: new Date().toISOString(),
 }
 
-/* Initial revisit */
-export const INIT_REVISIT: RevisitEntity = {
+/* Initial return visit */
+export const INIT_RETURN_VISIT: ReturnVisitEntity = {
     id: '',
     userId: '',
     personName: '',

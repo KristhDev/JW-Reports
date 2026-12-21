@@ -4,7 +4,7 @@ export * from './courses.interfaces';
 export * from './images.interfaces';
 export * from './lessons.interfaces';
 export * from './preaching.interfaces';
-export * from './revisits.interfaces';
+export * from './return-visits.interfaces';
 export * from './services.interfaces';
 export * from './shared.interfaces';
 export * from './templates.interfaces';

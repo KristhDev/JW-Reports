@@ -1,5 +1,5 @@
 import { PreachingReportModel } from '@domain/models';
-import { RevisitEntity, CourseWithLessonsEntity } from '@domain/entities';
+import { ReturnVisitEntity, CourseWithLessonsEntity } from '@domain/entities';
 
 export interface CoursesTemplateOptions {
     fullName: string;
@@ -11,7 +11,7 @@ export interface PreachingsTemplateOptions {
     reports: PreachingReportModel[];
 }
 
-export interface RevisitsTemplateOptions {
+export interface ReturnVisitsTemplateOptions {
     fullName: string;
-    revisits: RevisitEntity[];
+    returnVisits: ReturnVisitEntity[];
 }

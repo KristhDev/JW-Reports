@@ -2,13 +2,13 @@
 import { toSqlDateTime } from '@domain/utils';
 
 /* Interfaces */
-import { RevisitFormValues } from '@domain/types';
+import { ReturnVisitFormValues } from '@domain/types';
 
-export interface UpdateRevisitDtoValues extends RevisitFormValues {
+export interface UpdateReturnVisitDtoValues extends ReturnVisitFormValues {
     photo?: string;
 }
 
-export class UpdateRevisitDto {
+export class UpdateReturnVisitDto {
     private constructor(
         public readonly person_name: string,
         public readonly about: string,
@@ -19,13 +19,13 @@ export class UpdateRevisitDto {
     ) {}
 
     /**
-     * Creates an UpdateRevisitDto from the given UpdateRevisitDtoValues.
+     * Creates an UpdateReturnVisitDto from the given UpdateReturnVisitDtoValues.
      *
-     * @param {UpdateRevisitDtoValues} values - The values to create the UpdateRevisitDto from.
-     * @return {UpdateRevisitDto} The created UpdateRevisitDto.
+     * @param {UpdateReturnVisitDtoValues} values - The values to create the UpdateReturnVisitDto from.
+     * @return {UpdateReturnVisitDto} The created UpdateReturnVisitDto.
      */
-    public static create(values: UpdateRevisitDtoValues): UpdateRevisitDto {
-        return new UpdateRevisitDto(
+    public static create(values: UpdateReturnVisitDtoValues): UpdateReturnVisitDto {
+        return new UpdateReturnVisitDto(
             values.personName,
             values.about,
             values.address,
