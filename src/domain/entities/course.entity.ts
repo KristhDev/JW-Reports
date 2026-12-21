@@ -1,6 +1,9 @@
 /* Entities */
 import { LessonEntity } from './lesson.entity';
 
+/* Types */
+import { CourseState } from '@domain/types';
+
 export interface CourseEntity {
     id: string;
     userId: string;
@@ -9,8 +12,7 @@ export interface CourseEntity {
     personAddress: string;
     publication: string;
     lastLesson?: LessonEntity;
-    suspended: boolean;
-    finished: boolean;
+    state: CourseState;
     createdAt: string;
     updatedAt: string;
 }

@@ -6,8 +6,8 @@ import { CourseEndpoint } from '@domain/types';
 
 export class CourseMapper {
     public static toEntity(course: CourseEndpoint): CourseEntity {
-        const lastLesson = course.lessons && course.lessons.length > 0 
-            ? LessonMapper.toEntity(course.lessons[0]) 
+        const lastLesson = course.lessons && course.lessons.length > 0
+            ? LessonMapper.toEntity(course.lessons[0])
             : undefined;
 
         return {
@@ -17,9 +17,8 @@ export class CourseMapper {
             personAbout: course.person_about,
             personAddress: course.person_address,
             publication: course.publication,
+            state: course.state,
             lastLesson,
-            suspended: course.suspended,
-            finished: course.finished,
             createdAt: course.created_at,
             updatedAt: course.updated_at
         };

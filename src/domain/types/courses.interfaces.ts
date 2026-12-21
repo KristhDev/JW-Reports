@@ -2,6 +2,11 @@ import { CourseFilter } from './filters.types';
 import { LessonEndpoint } from './lessons.interfaces';
 
 /**
+ * The possible states of a course.
+ */
+export type CourseState = 'active' | 'suspended' | 'finished';
+
+/**
  * Defining the structure of the Course Endpoint object.
  *
  * @property {string} id - The id of the course
@@ -10,9 +15,8 @@ import { LessonEndpoint } from './lessons.interfaces';
  * @property {string} person_about - The about of the person
  * @property {string} person_address - The address of the person
  * @property {string} publication - The publication of the course
+ * @property {CourseState} state - The state of the course
  * @property {LessonEndpoint[] | undefined} lessons - The lessons of the course
- * @property {boolean} suspended - Whether the course is suspended
- * @property {boolean} finished - Whether the course is finished
  * @property {string} created_at - The created at of the course
  * @property {string} updated_at - The updated at of the course
  */
@@ -23,9 +27,8 @@ export interface CourseEndpoint {
     person_about: string;
     person_address: string;
     publication: string;
+    state: CourseState;
     lessons?: LessonEndpoint[];
-    suspended: boolean;
-    finished: boolean;
     created_at: string;
     updated_at: string;
 }
@@ -39,9 +42,8 @@ export interface CourseEndpoint {
  * @property {string} person_about - The about of the person
  * @property {string} person_address - The address of the person
  * @property {string} publication - The publication of the course
+ * @property {CourseState} state - The state of the course
  * @property {LessonEndpoint[] | undefined} lessons - The lessons of the course
- * @property {boolean} suspended - Whether the course is suspended
- * @property {boolean} finished - Whether the course is finished
  * @property {string} created_at - The created at of the course
  * @property {string} updated_at - The updated at of the course
  */
@@ -52,9 +54,8 @@ export interface CourseWithLessonsEndpoint {
     person_about: string;
     person_address: string;
     publication: string;
+    state: CourseState;
     lessons: LessonEndpoint[];
-    suspended: boolean;
-    finished: boolean;
     created_at: string;
     updated_at: string;
 }
@@ -69,7 +70,7 @@ export interface CoursesMessages {
     PERSON_ADDRESS_MIN_LENGTH: string;
     PUBLICATION_REQUIRED: string;
     PUBLICATION_MIN_LENGTH: string;
-    UNSELECTED: string; 
+    UNSELECTED: string;
     UNSUSPENDED_FINISH_OR_START: string;
     UNSELECTED_DELETE: string;
     UNSELECTED_UPDATE: string;

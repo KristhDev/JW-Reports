@@ -1,3 +1,4 @@
+import { courseStates } from '@domain/constants';
 import { CourseEntity, ReturnVisitEntity } from '@domain/entities';
 
 import { CourseFilter, ReturnVisitFilter } from '@domain/types';
@@ -5,10 +6,10 @@ import { CourseFilter, ReturnVisitFilter } from '@domain/types';
 export class FilterUtil {
     public static filterCoursesBy(courses: CourseEntity[], filter: CourseFilter): CourseEntity[] {
         const coursesFiltereds = {
-            active: () => courses.filter(c => !c.suspended && !c.finished),
+            active: () => courses.filter(c => c.state === courseStates.ACTIVE),
             all: () => courses,
-            finished: () => courses.filter(c => !c.suspended && c.finished),
-            suspended: () => courses.filter(c => c.suspended && !c.finished)
+            finished: () => courses.filter(c => c.state === courseStates.FINISHED),
+            suspended: () => courses.filter(c => c.state === courseStates.SUSPENDED)
         }
 
         return coursesFiltereds[filter]();

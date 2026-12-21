@@ -14,8 +14,7 @@ export class CourseWithLessonsMapper {
             personAddress: course.person_address,
             publication: course.publication,
             lessons: (course?.lessons) ? course.lessons.map(LessonMapper.toEntity) : [],
-            suspended: course.suspended,
-            finished: course.finished,
+            state: course.state,
             createdAt: course.created_at,
             updatedAt: course.updated_at
         }

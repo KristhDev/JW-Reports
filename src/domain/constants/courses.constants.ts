@@ -6,3 +6,9 @@ export const coursesFilters: Record<Uppercase<CourseFilter>, CourseFilter> = {
     FINISHED: 'finished',
     SUSPENDED: 'suspended',
 }
+
+export const courseStates = {
+    ACTIVE: 'active',
+    FINISHED: 'finished',
+    SUSPENDED: 'suspended'
+} as const

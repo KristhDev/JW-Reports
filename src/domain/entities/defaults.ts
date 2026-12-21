@@ -1,3 +1,5 @@
+import { courseStates } from '@domain/constants';
+
 import { CourseEntity } from './course.entity';
 import { LessonEntity } from './lesson.entity';
 import { ReturnVisitEntity } from './return-visit.entity';
@@ -10,9 +12,8 @@ export const INIT_COURSE: CourseEntity = {
     personAbout: '',
     personAddress: '',
     publication: '',
+    state: courseStates.ACTIVE,
     lastLesson: undefined,
-    suspended: false,
-    finished: false,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString()
 }
