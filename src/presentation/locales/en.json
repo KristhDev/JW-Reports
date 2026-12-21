@@ -238,9 +238,9 @@
         },
 
         "courses": {
-            "status": {
+            "state": {
+                "active": "In course",
                 "finished": "Finished",
-                "inCourse": "In course",
                 "suspended": "Suspended"
             },
 

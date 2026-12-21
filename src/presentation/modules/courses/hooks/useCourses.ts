@@ -10,16 +10,16 @@ import {
 } from '@config/di';
 
 /* Constants */
-import { pioners } from '@domain/constants';
+import { courseStates, pioners } from '@domain/constants';
 
 /* Stores */
 import { INIT_COURSE, useStore } from '@application/stores';
 
 /* DTOs */
-import { ActiveOrSuspendCourseDto, CreateCourseDto, FinishOrStartCourseDto, UpdateCourseDto } from '@domain/dtos';
+import { CreateCourseDto, UpdateCourseDto, UpdateCourseStateDto } from '@domain/dtos';
 
 /* Types */
-import type { CourseFormValues } from '@domain/types';
+import type { CourseState } from '@domain/types';
 
 /* Hooks */
 import { useAuth } from '@auth/hooks';
@@ -93,7 +93,7 @@ const useCourses = () => {
         }
 
         /* If the selectedCourse is finished it should not be updated */
-        if (selectedCourse.finished) {
+        if (selectedCourse.state === courseStates.FINISHED) {
             onError && onError();
             toasterAdapter.showToast(coursesMessages.FINISHED);
 
@@ -103,77 +103,7 @@ const useCourses = () => {
         return true;
     }
 
-    /**
-     * Check if the selected course can be suspended or not.
-     * It will check if the selected course is empty or suspended.
-     * If the course is empty or suspended, it will return true and
-     * set the status with the appropiate message.
-     * If the course can not be suspended, it will return false.
-     *
-     * @param {string} unSelectedMsg - The message to be displayed if the course is not selected.
-     * @param {string} suspendMsg - The message to be displayed if the course is suspended.
-     * @param {() => void} [onError] - The function to be called when the course can not be suspended.
-     * @returns {boolean} - If the course can be suspended or not.
-     */
-    const isSelectedCourseSuspended = (unSelectedMsg: string, suspendMsg: string, onError?: () => void): boolean => {
-        if (selectedCourse.id === '') {
-            onError && onError();
-            toasterAdapter.showToast(unSelectedMsg);
-
-            return true;
-        }
-
-        if (selectedCourse.suspended) {
-            onError && onError();
-            toasterAdapter.showToast(suspendMsg);
-
-            return true;
-        }
-
-        return false;
-    }
-
-    /**
-     * This function is responsible for activating or suspending a course.
-     *
-     * @param {UtilFunctions} [utils] - Optional callbacks: `onSuccess` on success,
-     * `onError` on failure and `onFinish` when the process finishes.
-     * @return {Promise<void>} This function does not return anything.
-     */
-    const activeOrSuspendCourse = async (utils?: UtilFunctions): Promise<void> => {
-        const wifiConnectionAvailable = hasWifiConnection();
-        if (!wifiConnectionAvailable) return;
-
-        const isAuth = isAuthenticated(utils?.onFinish);
-        if (!isAuth) return;
-
-        const canAlterate = canAlterateCourse(coursesMessages.UNSELECTED, utils?.onFinish);
-        if (!canAlterate) return;
-
-        try {
-            const activeOrSuspendDto = ActiveOrSuspendCourseDto.create(!selectedCourse.suspended);
-            const course = await coursesService.activeOrSuspend(selectedCourse.id, user.id, activeOrSuspendDto);
-
-            const message = (course.suspended) ? coursesMessages.SUSPENDED_SUCCESS : coursesMessages.RENEW_SUCCESS;
-            updateCourseActionState(course);
-
-            if (instPioner && lastLesson.courseId === selectedCourse.id) setLastLesson({ ...lastLesson, course });
-
-            toasterAdapter.showToast(message);
-            utils?.onSuccess?.();
-        }
-        catch (error) {
-            toasterAdapter.showError(error);
-            utils?.onError?.();
-        }
-        finally {
-            utils?.onFinish?.();
-        }
-    }
-
-    const clearSelectedCourse = (): void => {
-        setSelectedCourse({ ...INIT_COURSE });
-    }
+    const clearSelectedCourse = (): void => setSelectedCourse({ ...INIT_COURSE });
 
     /**
      * It deletes a course and all its lessons from the database.
@@ -196,9 +126,7 @@ const useCourses = () => {
             await lessonsService.deleteLessonsByCourseId(selectedCourse.id);
             await coursesService.delete(selectedCourse.id, user.id);
 
-            if (instPioner && lastLesson.courseId === selectedCourse.id) {
-                await loadLastLesson();
-            }
+            if (instPioner && lastLesson.courseId === selectedCourse.id) await loadLastLesson();
 
             removeCourse(selectedCourse.id);
             clearSelectedCourse();
@@ -254,49 +182,6 @@ const useCourses = () => {
         }
         finally {
             setIsCoursesExporting(false);
-        }
-    }
-
-    /**
-     * This function is to finish or start a course again.
-     *
-     * @param {UtilFunctions} [utils] - Optional callbacks: `onSuccess` on success,
-     * `onError` on failure and `onFinish` when the process finishes.
-     * @return {Promise<void>} This function does not return anything.
-     */
-    const finishOrStartCourse = async (utils?: UtilFunctions): Promise<void> => {
-        const wifiConnectionAvailable = hasWifiConnection();
-        if (!wifiConnectionAvailable) return;
-
-        const isAuth = isAuthenticated(utils?.onFinish);
-        if (!isAuth) return;
-
-        const courseSuspended = isSelectedCourseSuspended(
-            coursesMessages.UNSELECTED,
-            coursesMessages.UNSUSPENDED_FINISH_OR_START,
-            utils?.onFinish
-        );
-
-        if (courseSuspended) return;
-
-        try {
-            const finishOrStartDto = FinishOrStartCourseDto.create(!selectedCourse.finished);
-            const course = await coursesService.finishOrStart(selectedCourse.id, user.id, finishOrStartDto);
-
-            const message = (course.finished) ? coursesMessages.FINISHED_SUCCESS : coursesMessages.RESTARTED_SUCCESS;
-            updateCourseActionState(course);
-
-            if (instPioner && lastLesson.courseId === selectedCourse.id) setLastLesson({ ...lastLesson, course });
-
-            toasterAdapter.showToast(message);
-            utils?.onSuccess?.();
-        }
-        catch (error) {
-            toasterAdapter.showError(error);
-            utils?.onError?.();
-        }
-        finally {
-            utils?.onFinish?.();
         }
     }
 
@@ -409,18 +294,78 @@ const useCourses = () => {
 
             updateCourseActionState(course);
             if (course.id === selectedCourse.id) setSelectedCourse(course);
-
-            const instPioner = (user.pioner === pioners.NINGUNO);
-
-            if (instPioner && lastLesson.courseId === selectedCourse.id) {
-                setLastLesson({ ...lastLesson, course });
-            }
+            if (instPioner && lastLesson.courseId === selectedCourse.id) setLastLesson({ ...lastLesson, course });
 
             utils?.onSuccess?.();
             toasterAdapter.showToast(coursesMessages.UPDATED_SUCCESS);
         }
         catch (error) {
             toasterAdapter.showError(error);
+        }
+        finally {
+            utils?.onFinish?.();
+        }
+    }
+
+    /**
+     * This function is responsible for updating the state of the selected course.
+     * A course can always go back to `active`; from `active` it can be suspended
+     * or finished. Any other transition is rejected with a status message.
+     *
+     * @param {CourseState} state - The new state to set for the selected course.
+     * @param {UtilFunctions} [utils] - Optional callbacks: `onSuccess` on success,
+     * `onError` on failure and `onFinish` when the process finishes.
+     * @return {Promise<void>} This function does not return anything.
+     */
+    const updateCourseState = async (state: CourseState, utils?: UtilFunctions): Promise<void> => {
+        const wifiConnectionAvailable = hasWifiConnection();
+        if (!wifiConnectionAvailable) return;
+
+        const isAuth = isAuthenticated(utils?.onFinish);
+        if (!isAuth) return;
+
+        if (selectedCourse.id === '') {
+            utils?.onFinish?.();
+            toasterAdapter.showToast(coursesMessages.UNSELECTED);
+
+            return;
+        }
+
+        const canTransit = (selectedCourse.state === courseStates.ACTIVE) || (state === courseStates.ACTIVE);
+
+        if (!canTransit) {
+            utils?.onFinish?.();
+            toasterAdapter.showToast(
+                (state === courseStates.FINISHED)
+                    ? coursesMessages.UNSUSPENDED_FINISH_OR_START
+                    : coursesMessages.FINISHED
+            );
+
+            return;
+        }
+
+        try {
+            const updateStateDto = UpdateCourseStateDto.create(state);
+            const course = await coursesService.updateState(selectedCourse.id, user.id, updateStateDto);
+
+            const message = (course.state === courseStates.SUSPENDED)
+                ? coursesMessages.SUSPENDED_SUCCESS
+                : (course.state === courseStates.FINISHED)
+                    ? coursesMessages.FINISHED_SUCCESS
+                    : (selectedCourse.state === courseStates.SUSPENDED)
+                        ? coursesMessages.RENEW_SUCCESS
+                        : coursesMessages.RESTARTED_SUCCESS;
+
+            updateCourseActionState(course);
+
+            if (instPioner && lastLesson.courseId === selectedCourse.id) setLastLesson({ ...lastLesson, course });
+
+            toasterAdapter.showToast(message);
+            utils?.onSuccess?.();
+        }
+        catch (error) {
+            toasterAdapter.showError(error);
+            utils?.onError?.();
         }
         finally {
             utils?.onFinish?.();
@@ -446,14 +391,13 @@ const useCourses = () => {
         setSelectedCourse,
 
         // Functions
-        activeOrSuspendCourse,
         clearSelectedCourse,
         deleteCourse,
         exportCourses,
-        finishOrStartCourse,
         loadCourses,
         saveCourse,
-        updateCourse
+        updateCourse,
+        updateCourseState
     }
 }
 

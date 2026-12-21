@@ -4,6 +4,9 @@ import { useRouter } from 'expo-router';
 import { withUnistyles } from 'react-native-unistyles';
 import Ionicons from '@react-native-vector-icons/ionicons';
 
+/* Constants */
+import { courseStates } from '@domain/constants';
+
 /* Components */
 import { DropdownMenu, DropdownMenuItem, Fab } from '@ui/components';
 
@@ -32,12 +35,12 @@ const UniPressable = withUnistyles(Pressable);
  *
  * @param {CourseCardProps} props The props to functionality of the component
  * @param {Course} props.course The course object that render in the card
- * @param {() => void} props.onActiveOrSuspend The function to active or suspend the course
  * @param {() => void} props.onDelete The function to delete the course
- * @param {() => void} props.onFinishOrStart The function to finish or start again the course
+ * @param {() => void} props.onFinishOrRestart The function to finish or restart the course
+ * @param {() => void} props.onSuspendOrContinue The function to suspend or continue the course
  * @return {ReactNode} The JSX element representing the course card
  */
-const CourseCardComponent: FC<CourseCardProps> = ({ course, onActiveOrSuspend, onDelete, onFinishOrStart }): ReactNode => {
+const CourseCardComponent: FC<CourseCardProps> = ({ course, onDelete, onFinishOrRestart, onSuspendOrContinue }): ReactNode => {
     const [ isOpen, setIsOpen ] = useState<boolean>(false);
 
     const router = useRouter();
@@ -46,11 +49,11 @@ const CourseCardComponent: FC<CourseCardProps> = ({ course, onActiveOrSuspend, o
     const { clearSelectedLesson } = useLessons();
     const { translate } = useTranslation();
 
-    const continueOrSuspendLabel = (course.suspended)
+    const continueOrSuspendLabel = (course.state === courseStates.SUSPENDED)
         ?  translate('cards.courses.actions.continue')
         : translate('cards.courses.actions.suspended');
 
-    const startOrFinishLabel = (course.finished)
+    const startOrFinishLabel = (course.state === courseStates.FINISHED)
         ? translate('cards.courses.actions.startAgain')
         : translate('cards.courses.actions.finish')
 
@@ -119,19 +122,19 @@ const CourseCardComponent: FC<CourseCardProps> = ({ course, onActiveOrSuspend, o
     const generateMenuItems = (): DropdownMenuItem[] => {
         let items: DropdownMenuItem[] = [];
 
-        if (!course.finished) {
+        if (course.state !== courseStates.FINISHED) {
             items.push(
                 { label: translate('forms.actions.edit'), onPress: handleEdit },
-                { label: continueOrSuspendLabel, onPress: () => handleSelect(onActiveOrSuspend) }
+                { label: continueOrSuspendLabel, onPress: () => handleSelect(onSuspendOrContinue) }
             );
         }
 
         items.push({ label: translate('cards.courses.actions.lessons'), onPress: handleLessonList });
 
-        if (!course.suspended) {
+        if (course.state !== courseStates.SUSPENDED) {
             items.push(
                 { label: translate('cards.courses.actions.addLesson'), onPress: handleAddLesson },
-                { label: startOrFinishLabel, onPress: () => handleSelect(onFinishOrStart) }
+                { label: startOrFinishLabel, onPress: () => handleSelect(onFinishOrRestart) }
             );
         }
 
@@ -159,12 +162,7 @@ const CourseCardComponent: FC<CourseCardProps> = ({ course, onActiveOrSuspend, o
                     style={ styles.textStatus }
                     testID="course-card-status-text"
                 >
-                    { (course.finished)
-                        ? translate('cards.courses.status.finished')
-                        : (course.suspended)
-                            ? translate('cards.courses.status.suspended')
-                            : translate('cards.courses.status.inCourse')
-                    }
+                    { translate(`cards.courses.state.${ course.state }`) }
                 </Text>
 
                 {/* Name of person and study publication */}

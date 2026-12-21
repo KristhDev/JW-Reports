@@ -97,17 +97,17 @@ export const CoursesList = (): ReactNode => {
     ), [ courses.length, isCoursesLoading ]);
 
     const renderCourseItem = useCallback(({ item }: { item: CourseEntity }) => {
-        const handleActiveOrSuspend = () => handleShowModal(item, '/(app)/(tabs)/courses/active-or-suspend-course-modal');
+        const handleSuspendOrContinue = () => handleShowModal(item, '/(app)/(tabs)/courses/suspend-or-continue-course-modal');
         const handleDelete = () => handleShowModal(item, '/(app)/(tabs)/courses/delete-course-modal');
-        const handleFinishOrStart = () => handleShowModal(item, '/(app)/(tabs)/courses/finish-or-start-course-modal');
+        const handleFinishOrRestart = () => handleShowModal(item, '/(app)/(tabs)/courses/finish-or-restart-course-modal');
 
         return (
             <View style={ styles.itemContainer }>
                 <CourseCard
                     course={ item }
-                    onActiveOrSuspend={ handleActiveOrSuspend }
+                    onSuspendOrContinue={ handleSuspendOrContinue }
                     onDelete={ handleDelete }
-                    onFinishOrStart={ handleFinishOrStart }
+                    onFinishOrRestart={ handleFinishOrRestart }
                 />
             </View>
         );

@@ -1,13 +1,15 @@
 import type { ReactNode } from 'react';
-
 import { ScrollView, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 
 /* DI */
 import { timeAdapter } from '@config/di';
 
-/* Features */
+/* Stores */
 import { INIT_LESSON } from '@application/stores';
+
+/* Constants */
+import { courseStates } from '@domain/constants';
 
 /* Components */
 import { InfoText, Link, Title } from '@ui/components';
@@ -34,11 +36,7 @@ const CourseDetail = (): ReactNode => {
     const { setSelectedLesson } = useLessons();
     const { translate } = useTranslation();
 
-    const statusCourseText = (selectedCourse.finished)
-        ? translate('cards.courses.status.finished')
-        : (selectedCourse.suspended)
-            ? translate('cards.courses.status.suspended')
-            : translate('cards.courses.status.inCourse');
+    const statusCourseText = translate(`cards.courses.state.${ selectedCourse.state }`);
 
     const courseState = translate('screens.courses.labels.stateOfCourse', {
         state: statusCourseText
@@ -48,7 +46,7 @@ const CourseDetail = (): ReactNode => {
         person: selectedCourse.personName
     });
 
-    const continueOrSuspendCourseText = (selectedCourse.suspended)
+    const continueOrSuspendCourseText = (selectedCourse.state === courseStates.SUSPENDED)
         ? translate('screens.courses.questions.continue')
         : translate('screens.courses.questions.suspend');
 
@@ -111,9 +109,9 @@ const CourseDetail = (): ReactNode => {
                     { courseState }
                 </Text>
 
-                { (!selectedCourse.finished) ? (
+                { (selectedCourse.state !== courseStates.FINISHED) ? (
                     <Link
-                        onPress={ () => router.navigate('/(app)/(tabs)/courses/active-or-suspend-course-modal') }
+                        onPress={ () => router.navigate('/(app)/(tabs)/courses/suspend-or-continue-course-modal') }
                         testID="course-detail-status-touchable"
                         textStyle={ themeStyles.sectionTextSize }
                     >
@@ -121,7 +119,7 @@ const CourseDetail = (): ReactNode => {
                     </Link>
                 ) : (
                     <Link
-                        onPress={ () => router.navigate('/(app)/(tabs)/courses/finish-or-start-course-modal') }
+                        onPress={ () => router.navigate('/(app)/(tabs)/courses/finish-or-restart-course-modal') }
                         testID="course-detail-status-touchable"
                         textStyle={ themeStyles.sectionTextSize }
                     >

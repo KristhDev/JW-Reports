@@ -2,16 +2,13 @@
 import { coursesService, lessonsService, messagesService, toasterAdapter } from '@config/di';
 
 /* Constants */
-import { pioners } from '@domain/constants';
+import { courseStates, pioners } from '@domain/constants';
 
 /* Stores */
 import { INIT_LESSON, useStore } from '@application/stores';
 
 /* DTOs */
 import { CreateLessonDto, FinishOrStartLessonDto, UpdateLessonDto } from '@domain/dtos';
-
-/* Types */
-import type { LessonFormValues } from '@domain/types';
 
 /* Hooks */
 import { useAuth } from '@auth/hooks';
@@ -99,7 +96,7 @@ const useLessons = () => {
      * @return {boolean} Returns true if the course is suspended or finished, false otherwise.
      */
     const isSelectedCourseSuspendedOrFinished = (onError?: () => void): boolean => {
-        if (selectedCourse.suspended || selectedCourse.finished) {
+        if (selectedCourse.state !== courseStates.ACTIVE) {
             onError && onError();
             toasterAdapter.showToast(lessonsMessages.SUSPENDED_OR_FINISHED);
 

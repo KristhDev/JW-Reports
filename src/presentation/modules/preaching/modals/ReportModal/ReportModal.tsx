@@ -6,7 +6,7 @@ import { withUnistyles } from 'react-native-unistyles';
 import { timeAdapter, placeholdersService, preachingReportService, publisherService } from '@config/di';
 
 /* Constants */
-import { pioners } from '@domain/constants';
+import { courseStates, pioners } from '@domain/constants';
 
 /* Interfaces */
 import { ParticipateInMinistry } from '@domain/types';
@@ -64,7 +64,7 @@ const ReportModal: FC<ReportModalProps> = ({ isOpen, month, onClose }): ReactNod
 
     const username = `${ user.name } ${ user.surname }`;
     const totalHours = timeAdapter.sumHours(preachings.map(p => ({ init: p.initHour, finish: p.finalHour })));
-    const totalCourses = courses.filter(c => !c.suspended && !c.finished)?.length;
+    const totalCourses = courses.filter(c => c.state === courseStates.ACTIVE)?.length;
     const restMins = timeAdapter.getRestMins(preachings.map(p => ({ init: p.initHour, finish: p.finalHour })));
 
     /**

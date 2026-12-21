@@ -2,6 +2,9 @@ import { ReactNode, FC } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 import { withUnistyles } from 'react-native-unistyles';
 
+/* Constants */
+import { courseStates } from '@domain/constants';
+
 /* Screens */
 import { Modal } from '@ui/screens';
 
@@ -13,49 +16,63 @@ import { useCourses } from '../../hooks';
 import { useAsyncAction, useTranslation } from '@ui/hooks';
 
 /* Interfaces */
-import { ModalProps } from '@ui/interfaces';
+import { CourseStateModalProps } from './interfaces';
 
 /* Styles */
 import { themeStyles } from '@theme/styles';
 
 const UniActivityIndicator = withUnistyles(ActivityIndicator);
 
+const STATE_TEXT_KEYS = {
+    [courseStates.SUSPENDED]: {
+        blockedQuestion: 'modals.titles.continueAsk',
+        question: 'modals.titles.suspendAsk',
+        blockedAction: 'forms.actions.accept',
+        action: 'forms.actions.suspend'
+    },
+    [courseStates.FINISHED]: {
+        blockedQuestion: 'modals.titles.startAgainAsk',
+        question: 'modals.titles.finishAsk',
+        blockedAction: 'forms.actions.start',
+        action: 'forms.actions.finish'
+    }
+} as const;
+
 /**
- * This modal is responsible for grouping the components to finish
- * or start a course again.
+ * This modal asks to confirm a course state transition: it allows suspending
+ * an active course or continuing a suspended one, and finishing an active
+ * course or starting a finished one again.
  *
- * @param {ModalProps} { isOpen: boolean, onClose: () => void }
+ * @param {CourseStateModalProps} { isOpen: boolean, onClose: () => void, state }
  * @return {ReactNode} rendered component to show modal
  */
-const FinishOrStartCourseModal: FC<ModalProps> = ({ isOpen, onClose }): ReactNode => {
-    const { selectedCourse, finishOrStartCourse } = useCourses();
-    const { isLoading, executeAsyncAction } = useAsyncAction(finishOrStartCourse);
+const CourseStateModal: FC<CourseStateModalProps> = ({ isOpen, onClose, state }): ReactNode => {
+    const { selectedCourse, updateCourseState } = useCourses();
+    const { isLoading, executeAsyncAction } = useAsyncAction(updateCourseState);
     const { translate } = useTranslation();
 
-    const startAgainCourseQuestion = translate('modals.titles.startAgainAsk', {
+    const isBlocked = (selectedCourse.state === state);
+    const nextState = isBlocked ? courseStates.ACTIVE : state;
+
+    const textKeys = STATE_TEXT_KEYS[state];
+    const questionKey = isBlocked ? textKeys.blockedQuestion : textKeys.question;
+    const actionKey = isBlocked ? textKeys.blockedAction : textKeys.action;
+
+    const modalMessage = translate(questionKey, {
         article: 'este',
         attribute: translate('entities.course')
     });
 
-    const finishCourseQuestion = translate('modals.titles.finishAsk', {
-        article: 'este',
-        attribute: translate('entities.course')
-    });
-
-    const modalMessage = (selectedCourse.finished) ? startAgainCourseQuestion : finishCourseQuestion;
-
-    const confirmTextButton = (selectedCourse.finished)
-        ? translate('forms.actions.start').toUpperCase()
-        : translate('forms.actions.finish').toUpperCase();
+    const confirmTextButton = translate(actionKey).toUpperCase();
 
     /**
-     * HandleConfirm() is a function that calls the finishOrStartCourse() function and passes the
-     * onClose() function as an argument.
+     * HandleConfirm() is a function that calls the updateCourseState() function with the
+     * next state and passes the onClose() function as an argument.
      *
      * @return {void} This function does not return anything.
      */
     const handleConfirm = (): void => {
-        executeAsyncAction({ onFinish: onClose });
+        executeAsyncAction(nextState, { onFinish: onClose });
     }
 
     return (
@@ -91,4 +108,4 @@ const FinishOrStartCourseModal: FC<ModalProps> = ({ isOpen, onClose }): ReactNod
     );
 }
 
-export default FinishOrStartCourseModal;
+export default CourseStateModal;
