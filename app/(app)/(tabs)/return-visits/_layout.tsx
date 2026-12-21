@@ -12,7 +12,7 @@ import { useTranslation } from '@ui/hooks';
 
 export default function ReturnVisitsLayout(): ReactNode {
     const router = useRouter();
-    
+
     const { colors } = useUnistyles().theme;
 
     const { selectedReturnVisit } = useReturnVisits();
@@ -97,7 +97,7 @@ export default function ReturnVisitsLayout(): ReactNode {
                 }}
             />
 
-            <Stack.Screen 
+            <Stack.Screen
                 name="return-visit-modal"
                 options={{
                     animation: 'fade',
@@ -107,7 +107,7 @@ export default function ReturnVisitsLayout(): ReactNode {
                 }}
             />
 
-            <Stack.Screen 
+            <Stack.Screen
                 name="pass-to-course-modal"
                 options={{
                     animation: 'fade',
@@ -117,7 +117,7 @@ export default function ReturnVisitsLayout(): ReactNode {
                 }}
             />
 
-            <Stack.Screen 
+            <Stack.Screen
                 name="delete-return-visit-modal"
                 options={{
                     animation: 'fade',

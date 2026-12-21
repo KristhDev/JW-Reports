@@ -1,7 +1,3 @@
-import { ReactNode } from 'react';
+import { AddOrEditPreachingScreen } from '@preaching/screens';
 
-import { AddOrEditPreaching } from '@preaching/screens';
-
-export default function AddOrEditPreachingScreen(): ReactNode {
-    return (<AddOrEditPreaching />);
-}
+export default AddOrEditPreachingScreen;

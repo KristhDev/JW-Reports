@@ -14,9 +14,7 @@ export default function ReportModalScreen(): ReactNode {
 
     const month = timeAdapter.format(selectedDate, timeAdapter.formats.MONTH_NAME).toUpperCase();
 
-    const handleHideModal = () => {
-        router.dismiss();
-    }
+    const handleHideModal = (): void => router.dismiss();
 
     return (
         <ReportModal

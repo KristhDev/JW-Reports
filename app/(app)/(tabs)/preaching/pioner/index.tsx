@@ -1,7 +1,3 @@
-import { ReactNode } from 'react';
+import { PionerHomeScreen } from '@preaching/screens';
 
-import { PionerHome } from '@preaching/screens';
-
-export default function PionerScreen(): ReactNode {
-    return (<PionerHome />);
-}
+export default PionerHomeScreen;

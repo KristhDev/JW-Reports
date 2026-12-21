@@ -1,7 +1,3 @@
-import type { ReactNode } from 'react';
+import { SettingsScreen } from '@shared/screens';
 
-import { Settings } from '@shared/screens';
-
-export default function SettingsScreen(): ReactNode {
-    return (<Settings />);
-}
+export default SettingsScreen;

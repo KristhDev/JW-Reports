@@ -6,9 +6,7 @@ import { ThemeModal } from '@theme/modals';
 export default function ThemeModalScreen(): ReactNode {
     const router = useRouter();
 
-    const handleHideModal = (): void => {
-        router.dismiss();
-    }
+    const handleHideModal = (): void => router.dismiss();
 
     return (
         <ThemeModal

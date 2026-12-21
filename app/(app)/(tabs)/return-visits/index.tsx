@@ -1,7 +1,3 @@
-import type { ReactNode } from 'react';
+import { ReturnVisitsScreen } from '@return-visits/screens';
 
-import { ReturnVisits } from '@return-visits/screens';
-
-export default function ReturnVisitsScreen(): ReactNode {
-    return (<ReturnVisits />);
-}
+export default ReturnVisitsScreen;

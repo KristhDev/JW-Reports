@@ -1,8 +1,3 @@
-import type { ReactNode } from 'react';
+import { RegisterScreen } from '@auth/screens';
 
-/* Auth */
-import { Register } from '@auth/screens';
-
-export default function RegisterScreen(): ReactNode {
-    return (<Register />);
-}
+export default RegisterScreen;

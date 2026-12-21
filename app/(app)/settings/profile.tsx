@@ -1,7 +1,3 @@
-import type { ReactNode } from 'react';
+import { ProfileScreen } from '@auth/screens';
 
-import { Profile } from '@auth/screens';
-
-export default function ProfileScreen(): ReactNode {
-    return (<Profile />);
-}
+export default ProfileScreen;

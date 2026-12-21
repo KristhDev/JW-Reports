@@ -1,7 +1,3 @@
-import type { ReactNode } from 'react';
+import { CoursesScreen } from '@courses/screens';
 
-import { Courses } from '@courses/screens';
-
-export default function CoursesScreen(): ReactNode {
-    return (<Courses />);
-}
+export default CoursesScreen;

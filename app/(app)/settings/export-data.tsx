@@ -1,7 +1,3 @@
-import type { ReactNode } from 'react';
+import { ExportDataScreen } from '@shared/screens';
 
-import { ExportData } from '@shared/screens';
-
-export default function ExportDataScreen(): ReactNode {
-    return (<ExportData />);
-}
+export default ExportDataScreen;

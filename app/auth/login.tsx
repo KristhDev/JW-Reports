@@ -1,7 +1,3 @@
-import type { ReactNode } from 'react';
+import { LoginScreen } from '@auth/screens';
 
-import { Login } from '@auth/screens';
-
-export default function LoginScreen(): ReactNode {
-    return (<Login />);
-}
+export default LoginScreen;

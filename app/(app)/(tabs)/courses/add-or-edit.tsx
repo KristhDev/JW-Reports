@@ -1,7 +1,3 @@
-import type { ReactNode } from 'react';
+import { AddOrEditCourseScreen } from '@courses/screens';
 
-import { AddOrEditCourse } from '@courses/screens';
-
-export default function AddOrEditCourseScreen(): ReactNode {
-    return (<AddOrEditCourse />);
-}
+export default AddOrEditCourseScreen;

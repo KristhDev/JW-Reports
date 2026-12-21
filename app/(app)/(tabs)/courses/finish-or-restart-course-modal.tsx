@@ -8,9 +8,7 @@ import { CourseStateModal } from '@courses/modals';
 export default function FinishOrRestartCourseModalScreen(): ReactNode {
     const router = useRouter();
 
-    const handleHideModal = () => {
-        router.dismiss();
-    }
+    const handleHideModal = (): void => router.dismiss();
 
     return (
         <CourseStateModal

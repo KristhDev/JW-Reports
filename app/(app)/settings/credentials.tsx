@@ -1,7 +1,3 @@
-import type { ReactNode } from 'react';
+import { CredentialsScreen } from '@auth/screens';
 
-import { Credentials } from '@auth/screens';
-
-export default function CredentialsScreen(): ReactNode {
-    return (<Credentials/>);
-}
+export default CredentialsScreen;

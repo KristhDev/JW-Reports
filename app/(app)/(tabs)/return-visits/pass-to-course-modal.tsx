@@ -10,7 +10,7 @@ export default function PassToCourseModalScreen(): ReactNode {
 
     const { clearSelectedReturnVisit } = useReturnVisits();
 
-    const handleHideModal = () => {
+    const handleHideModal = (): void => {
         router.dismiss();
         clearSelectedReturnVisit();
     }

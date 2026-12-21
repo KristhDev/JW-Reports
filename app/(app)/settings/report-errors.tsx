@@ -1,7 +1,3 @@
-import type { ReactNode } from 'react';
+import { ReportErrorScreen } from '@shared/screens';
 
-import { ReportError } from '@shared/screens';
-
-export default function ReportErrorScreen(): ReactNode {
-    return (<ReportError />);
-}
+export default ReportErrorScreen;

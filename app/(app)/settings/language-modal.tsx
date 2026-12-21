@@ -6,12 +6,10 @@ import { LanguageModal } from '@shared/modals';
 export default function LanguageModalScreen(): ReactNode {
     const router = useRouter();
 
-    const handleHideModal = (): void => {
-        router.dismiss();
-    }
+    const handleHideModal = (): void => router.dismiss();
 
     return (
-        <LanguageModal 
+        <LanguageModal
             isOpen
             onClose={ handleHideModal }
         />

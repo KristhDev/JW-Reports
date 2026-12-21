@@ -1,7 +1,3 @@
-import type { ReactNode } from 'react';
+import { FeedbackScreen } from '@shared/screens';
 
-import { Feedback } from '@shared/screens';
-
-export default function FeedbackScreen(): ReactNode {
-    return (<Feedback />);
-}
+export default FeedbackScreen;

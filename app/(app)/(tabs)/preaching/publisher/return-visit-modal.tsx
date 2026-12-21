@@ -6,9 +6,7 @@ import { ReturnVisitModal } from '@return-visits/modals';
 export default function ReturnVisitModalScreen(): ReactNode {
     const router = useRouter();
 
-    const handleHideModal = () => {
-        router.dismiss();
-    }
+    const handleHideModal = (): void => router.dismiss();
 
     return (
         <ReturnVisitModal

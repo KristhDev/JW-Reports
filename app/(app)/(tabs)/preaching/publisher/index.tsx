@@ -1,7 +1,3 @@
-import type { ReactNode } from 'react';
+import { PublisherHomeScreen } from '@preaching/screens';
 
-import { PublisherHome } from '@preaching/screens';
-
-export default function PublisherScreen(): ReactNode {
-    return (<PublisherHome />);
-}
+export default PublisherHomeScreen;

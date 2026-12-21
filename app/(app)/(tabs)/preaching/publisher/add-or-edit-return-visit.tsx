@@ -1,7 +1,3 @@
-import type { ReactNode } from 'react';
+import { AddOrEditReturnVisitScreen } from '@return-visits/screens';
 
-import { AddOrEditReturnVisit } from '@return-visits/screens';
-
-export default function AddOrEditReturnVisitScreen(): ReactNode {
-    return (<AddOrEditReturnVisit />);
-}
+export default AddOrEditReturnVisitScreen;

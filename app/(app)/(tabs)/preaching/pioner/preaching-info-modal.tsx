@@ -6,9 +6,7 @@ import { PreachingInfoModal } from '@preaching/modals';
 export default function PreachingInfoModalScreen(): ReactNode {
     const router = useRouter();
 
-    const handleHideModal = () => {
-        router.dismiss();
-    }
+    const handleHideModal = (): void => router.dismiss();
 
     return (
         <PreachingInfoModal
