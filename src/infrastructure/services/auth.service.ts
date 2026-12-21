@@ -197,7 +197,7 @@ export class AuthService implements AuthServiceContract {
      * @return {Promise<UserEntity>} A promise that resolves with the user response.
      */
     public async updateProfile(dto: UpdateProfileDto): Promise<UserEntity> {
-        const result = await supabase.auth.updateUser({ data: dto });
+        const result = await supabase.auth.updateUser({ data: dto.toPayload() });
 
         if (result.error) {
             throw new RequestError(

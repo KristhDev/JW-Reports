@@ -57,7 +57,7 @@ export class ReturnVisitsService implements ReturnVisitsServiceContract {
      */
     public async complete(id: string, userId: string, dto: CompleteReturnVisitDto): Promise<ReturnVisitEntity> {
         const result = await supabase.from('return_visits')
-            .update(dto)
+            .update(dto.toPayload())
             .eq('id', id)
             .eq('user_id', userId)
             .select<'*', ReturnVisitEndpoint>()
@@ -82,7 +82,7 @@ export class ReturnVisitsService implements ReturnVisitsServiceContract {
      */
     public async create(dto: CreateReturnVisitDto): Promise<ReturnVisitEntity> {
         const result = await supabase.from('return_visits')
-            .insert(dto)
+            .insert(dto.toPayload())
             .select<'*', ReturnVisitEndpoint>()
             .single();
 
@@ -226,7 +226,7 @@ export class ReturnVisitsService implements ReturnVisitsServiceContract {
      */
     public async update(id: string, userId: string, dto: UpdateReturnVisitDto): Promise<ReturnVisitEntity> {
         const result = await supabase.from('return_visits')
-            .update(dto)
+            .update(dto.toPayload())
             .eq('id', id)
             .eq('user_id', userId)
             .select<'*', ReturnVisitEndpoint>()

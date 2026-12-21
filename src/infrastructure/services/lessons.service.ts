@@ -30,7 +30,7 @@ export class LessonsService implements LessonsServiceContract {
      */
     public async create(dto: CreateLessonDto): Promise<LessonEntity> {
         const result = await supabase.from('lessons')
-            .insert(dto)
+            .insert(dto.toPayload())
             .select<'*', LessonEndpoint>()
             .single();
 
@@ -92,7 +92,7 @@ export class LessonsService implements LessonsServiceContract {
      */
     public async finishOrStart(id: string, courseId: string, dto: FinishOrStartLessonDto): Promise<LessonEntity> {
         const result = await supabase.from('lessons')
-            .update(dto)
+            .update(dto.toPayload())
             .eq('id', id)
             .eq('course_id', courseId)
             .select<'*', LessonEndpoint>()
@@ -174,7 +174,7 @@ export class LessonsService implements LessonsServiceContract {
      */
     public async update(id: string, courseId: string, dto: UpdateLessonDto): Promise<LessonEntity> {
         const result = await supabase.from('lessons')
-            .update(dto)
+            .update(dto.toPayload())
             .eq('id', id)
             .eq('course_id', courseId)
             .select<'*', LessonEndpoint>()

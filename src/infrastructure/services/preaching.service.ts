@@ -34,7 +34,7 @@ export class PreachingService implements PreachingServiceContract {
      */
     public async create(dto: CreatePreachingDto): Promise<PreachingEntity> {
         const result = await supabase.from('preachings')
-            .insert(dto)
+            .insert(dto.toPayload())
             .select<'*', PreachingEndpoint>()
             .single();
 
@@ -139,7 +139,7 @@ export class PreachingService implements PreachingServiceContract {
      */
     public async update(id: string, userId: string, dto: UpdatePreachingDto): Promise<PreachingEntity> {
         const result = await supabase.from('preachings')
-            .update(dto)
+            .update(dto.toPayload())
             .eq('id', id)
             .eq('user_id', userId)
             .select<'*', PreachingEndpoint>()
