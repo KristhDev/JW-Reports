@@ -3,8 +3,8 @@
 <br>
 
 <p align="center">
-    <img 
-        alt="App Logo" 
+    <img
+        alt="App Logo"
         src="./docs/JWReports-logo.jpg"
         width="350"
     />
@@ -12,15 +12,15 @@
 
 <br>
 
-Esta aplicación es para **gestionar los informes de predicación, revisitas y cursos de los Testigos de Jehová.** Muchos hermanos 
-que saben desarrollar aplicaciones han hecho aplicaciones de este tipo, así que también **me he motivado a hacerlo con el fin 
-de ayudar a los hermanos y mejorar mis habilidades** con React Native y usar el servicio de Supabase. Cabe aclarar que está **no 
+Esta aplicación es para **gestionar los informes de predicación, revisitas y cursos de los Testigos de Jehová.** Muchos hermanos
+que saben desarrollar aplicaciones han hecho aplicaciones de este tipo, así que también **me he motivado a hacerlo con el fin
+de ayudar a los hermanos y mejorar mis habilidades** con React Native y usar el servicio de Supabase. Cabe aclarar que está **no
 es una aplicación oficial de Watch Tower Bible and Tract Society of Pennsylvania.**
 
 También he decidido dejar el **código al público** para que se vea el funcionamiento de la aplicación y más hermanos que tengan
 los conocimientos debidos puedan, si ellos lo quieren, **hacer su propia implementación.**
 
-Este documento explica las tecnologías utilizadas, el entorno de desarrollo, arquitectura, la base de datos, cómo crear su 
+Este documento explica las tecnologías utilizadas, el entorno de desarrollo, arquitectura, la base de datos, cómo crear su
 implementación propia, el testing, etc.
 
 Le dejo el link para que puedas descargarla y probarla, has click [aquí](https://www.mediafire.com/file/z0f0hl04azi4mal/JW_Reports_2.3.0.apk/file).
@@ -30,31 +30,31 @@ Le dejo el link para que puedas descargarla y probarla, has click [aquí](https:
 ## 1. Tecnologías
 
 ### 1.1. React Native
-Es un **marco de desarrollo de aplicaciones móviles** que permite a los desarrolladores crear aplicaciones para iOS y Android 
+Es un **marco de desarrollo de aplicaciones móviles** que permite a los desarrolladores crear aplicaciones para iOS y Android
 utilizando la misma **base de código en JavaScript y React.**
 
-**Utiliza una arquitectura de componentes,** lo que significa que las aplicaciones se construyen a partir de **componentes 
-reutilizables** que se pueden combinar para crear interfaces de usuario complejas. Estos componentes se pueden personalizar con CSS 
+**Utiliza una arquitectura de componentes,** lo que significa que las aplicaciones se construyen a partir de **componentes
+reutilizables** que se pueden combinar para crear interfaces de usuario complejas. Estos componentes se pueden personalizar con CSS
 y JavaScript, lo que permite a los desarrolladores **crear aplicaciones móviles personalizadas y únicas.**
 
-Proporciona una **experiencia de desarrollo más rápida** al permitir a los desarrolladores **escribir una vez y ejecutar en 
-múltiples plataformas.** Además, utiliza un **enfoque de renderizado nativo,** lo que significa que las aplicaciones se ejecutan 
-de manera más eficiente y tienen un mejor rendimiento que las aplicaciones web empaquetadas en una vista web dentro de 
+Proporciona una **experiencia de desarrollo más rápida** al permitir a los desarrolladores **escribir una vez y ejecutar en
+múltiples plataformas.** Además, utiliza un **enfoque de renderizado nativo,** lo que significa que las aplicaciones se ejecutan
+de manera más eficiente y tienen un mejor rendimiento que las aplicaciones web empaquetadas en una vista web dentro de
 una aplicación nativa.
 
 ### 1.2. Expo
-Una **plataforma de desarrollo** que simplifica la creación de aplicaciones móviles con React Native. Proporciona **herramientas, 
-bibliotecas y servicios preconfigurados** para que los desarrolladores puedan crear, probar y desplegar aplicaciones móviles sin 
+Una **plataforma de desarrollo** que simplifica la creación de aplicaciones móviles con React Native. Proporciona **herramientas,
+bibliotecas y servicios preconfigurados** para que los desarrolladores puedan crear, probar y desplegar aplicaciones móviles sin
 preocuparse por la configuración compleja del entorno o la gestión de dependencias nativas.
 
 ### 1.3. Typescript
-Lenguaje de programación de **código abierto** desarrollado por Microsoft que **amplía la sintaxis de JavaScript** con la adición de 
-tipos estáticos opcionales. Se puede considerar como una **capa de abstracción sobre JavaScript** que proporciona una mayor 
+Lenguaje de programación de **código abierto** desarrollado por Microsoft que **amplía la sintaxis de JavaScript** con la adición de
+tipos estáticos opcionales. Se puede considerar como una **capa de abstracción sobre JavaScript** que proporciona una mayor
 seguridad y escalabilidad al código.
 
-Los desarrolladores pueden **especificar tipos de datos para variables, funciones y otros elementos del código,** lo que permite 
-**detectar errores de manera más temprana** durante la fase de desarrollo. Además, TypeScript permite a los desarrolladores 
-**aprovechar las características avanzadas de ECMAScript, como clases, interfaces y decoradores,** mientras proporciona una 
+Los desarrolladores pueden **especificar tipos de datos para variables, funciones y otros elementos del código,** lo que permite
+**detectar errores de manera más temprana** durante la fase de desarrollo. Además, TypeScript permite a los desarrolladores
+**aprovechar las características avanzadas de ECMAScript, como clases, interfaces y decoradores,** mientras proporciona una
 compatibilidad con versiones anteriores de JavaScript.
 
 ### 1.4. Supabase
@@ -66,8 +66,8 @@ Supabase es una opción popular para desarrolladores y empresas que buscan una s
 sus aplicaciones y proyectos.
 
 ### 1.5. EmailJS
-Un servicio que permite enviar correos electrónicos directamente desde aplicaciones web sin necesidad de configurar un servidor 
-backend. Utiliza servicios como Gmail, Outlook o servicios personalizados de SMTP para enviar correos electrónicos a través de una 
+Un servicio que permite enviar correos electrónicos directamente desde aplicaciones web sin necesidad de configurar un servidor
+backend. Utiliza servicios como Gmail, Outlook o servicios personalizados de SMTP para enviar correos electrónicos a través de una
 API.
 
 ### 1.6. OneSignal
@@ -86,10 +86,10 @@ podemos conseguir una cobertura de tests con la que podemos confirmar que estamo
 cualquier tamaño.
 
 ### 1.9. Enlaces
- * [React Native](https://reactnative.dev)  
+ * [React Native](https://reactnative.dev)
  * [Expo](https://expo.dev)
- * [TypeScript](https://www.typescriptlang.org)  
- * [Supabase](https://supabase.com)  
+ * [TypeScript](https://www.typescriptlang.org)
+ * [Supabase](https://supabase.com)
  * [EmailJS](https://emailjs.com)
  * [OneSignal](https://onesignal.com)
  * [Jest](https://jestjs.io)
@@ -101,13 +101,13 @@ cualquier tamaño.
 Para montar el entorno de desarrollo y correr la aplicación se necesitan los siguientes programas:
 
 ### 2.1. Node.js
-Es un **entorno en tiempo de ejecución multiplataforma para la capa del servidor** (en el lado del servidor) basado en 
-JavaScript. Controlado por eventos, diseñado para crear aplicaciones escalables, permitiéndote establecer y gestionar 
-múltiples conexiones al mismo tiempo. Gracias a esta característica, no tienes que preocuparte con el bloqueo de procesos, 
+Es un **entorno en tiempo de ejecución multiplataforma para la capa del servidor** (en el lado del servidor) basado en
+JavaScript. Controlado por eventos, diseñado para crear aplicaciones escalables, permitiéndote establecer y gestionar
+múltiples conexiones al mismo tiempo. Gracias a esta característica, no tienes que preocuparte con el bloqueo de procesos,
 pues no hay bloqueos.
 
-Node.js está **basado en el motor V8 de Google**, uno de los intérpretes de lenguaje de programación que existen. Este 
-motor se encarga de compilar el código JavaScript en código de máquina, un código de nivel más bajo que no hace falta 
+Node.js está **basado en el motor V8 de Google**, uno de los intérpretes de lenguaje de programación que existen. Este
+motor se encarga de compilar el código JavaScript en código de máquina, un código de nivel más bajo que no hace falta
 que sea interpretado por el navegador.
 
 ### 2.2. Yarn (opcional)
@@ -129,13 +129,13 @@ permite, incluso, tener compatibilidades con otros sistemas o plataformas.
 
 ### 2.4. Reactotron
 Un potente depurador para aplicaciones React y React Native. **Proporciona una interfaz fácil** de usar para que los
-desarrolladores supervisen el **estado de sus aplicaciones**, las solicitudes de red y las **métricas de rendimiento** y se 
-puede utilizar para proyectos de cualquier tamaño, desde pequeñas aplicaciones personales hasta aplicaciones empresariales 
+desarrolladores supervisen el **estado de sus aplicaciones**, las solicitudes de red y las **métricas de rendimiento** y se
+puede utilizar para proyectos de cualquier tamaño, desde pequeñas aplicaciones personales hasta aplicaciones empresariales
 de gran escala.
 
 ### 2.5. Bugfender
-Es un servicio de **almacenamiento de registros para desarrolladores de aplicaciones**. Bugfender recopila todo lo que sucede 
-en la aplicación, incluso si no falla, para **reproducir y resolver errores** de manera más efectiva y brindar una mejor 
+Es un servicio de **almacenamiento de registros para desarrolladores de aplicaciones**. Bugfender recopila todo lo que sucede
+en la aplicación, incluso si no falla, para **reproducir y resolver errores** de manera más efectiva y brindar una mejor
 atención al cliente.
 
 ### 2.6. Enlaces
@@ -148,15 +148,15 @@ atención al cliente.
 <br>
 
 ## 3. Arquitectura
-Con **arquitectura** nos referimos a las **aplicaciones que en conjunto permiten el correcto funcionamiento de JW Reports.** 
+Con **arquitectura** nos referimos a las **aplicaciones que en conjunto permiten el correcto funcionamiento de JW Reports.**
 En total podemos **identificar 4 aplicaciones** para este proyecto: Aplicación Móvil, Proyecto de Supabase, Sitio Web de
-verificación de correos y Servidor de Notificaciones. Cada una con un propósito. 
+verificación de correos y Servidor de Notificaciones. Cada una con un propósito.
 
 Al final de esta sección encontrará unos enlaces para ver el código del server y sitio web. Aquí una pequeña explicación
 del propósito de cada uno de ellos:
 
 ### 3.1. Aplicación Móvil
-Es la aplicación con la que al final los usuarios **van a interactuar más y es la que tiene el foco principal de desarrollo.** 
+Es la aplicación con la que al final los usuarios **van a interactuar más y es la que tiene el foco principal de desarrollo.**
 Las otras aplicacione y servicios son para **complementar funcionalidades de la aplicación móvil,** como la verificación de
 correos y envió de notificaciones.
 
@@ -169,9 +169,9 @@ de datos, etc.
 Es el sitio web de **verificación de correos y procesos relacionados con la autenticación** de usuarios, como el cambio de
 contraseñas solicitadas por correo.
 
-### 3.4. Servidor de Notificaciones 
+### 3.4. Servidor de Notificaciones
 Es el **servidor de notificaciones** que permite **enviar recordatorios a los usuarios de la aplicación.** Hace una verificación
-de los datos y envía la notificación al usuario. Para esto se realiza una **petición HTTP que debe ser validada.** Mediante un 
+de los datos y envía la notificación al usuario. Para esto se realiza una **petición HTTP que debe ser validada.** Mediante un
 cron que ofrecen algunos servicios en la nube se realiza la petición para enviar las notificaciones.
 
 ### 3.5. Enlaces
@@ -187,15 +187,15 @@ se obtiene el siguiente esquema de base de datos:
 <br>
 
 <p align="center">
-    <img 
-    alt="DB Schema" 
+    <img
+    alt="DB Schema"
     src="./docs/JWReportsDB.jpg"
     />
 </p>
 
 <br>
 
-Como habrá notado hay 5 tablas: ```courses```, ```lessons```, ```preachings```, ```revisits``` y ```users``` que son las
+Como habrá notado hay 5 tablas: ```courses```, ```lessons```, ```preachings```, ```return_visits``` y ```users``` que son las
 necesarias para el correcto funcionamiento del proyecto.
 
 Algo que **aclarar** es que la tabla de ```users``` no existe como tal, solo es una **representación de los campos que componen
@@ -208,26 +208,26 @@ En esta sección se explicará cómo crear su **propia implementación de la apl
 sus **datos en su proyecto de Supabase** o para aprender más de este servicio.
 
 ### 5.1. Proyecto de Supabase
-Lo primero es crear un proyecto de Supabase, para ello debe tener una **cuenta en su sitio oficial**, puede acceder 
-[aquí](https://supabase.com). Cuando ya tenga la cuenta va a **crear un nuevo proyecto** y llene los campos que se le pidan. 
+Lo primero es crear un proyecto de Supabase, para ello debe tener una **cuenta en su sitio oficial**, puede acceder
+[aquí](https://supabase.com). Cuando ya tenga la cuenta va a **crear un nuevo proyecto** y llene los campos que se le pidan.
 Ahora aparecerá en el Dashboard de administración de su proyecto.
 
 ### 5.2. Proveedor de autenticación
-Estando en su proyecto de Supabase dirijase a la pestaña de **Authentication** y luego en configuración seleccione **providers**. 
+Estando en su proyecto de Supabase dirijase a la pestaña de **Authentication** y luego en configuración seleccione **providers**.
 Le saldrá una **lista de proveedores de authenticación** (Email, Google, Facebook, Twitter, Slack, Github, etc). Para este caso
 habilite el **proveedor de Email** e inhabilite el resto de funciones de este proveedor (más adelante habilitaremos algunas).
 
-La aplicación hace uso del **envio de correos** a los usuarios para ciertas funcionalidades. Pero la **configuración por defecto** 
-que nos ofrece Supabase en su plan gratuito es **limitada**. Por lo que puede optar por usar su **propio servicio SMTP** para 
+La aplicación hace uso del **envio de correos** a los usuarios para ciertas funcionalidades. Pero la **configuración por defecto**
+que nos ofrece Supabase en su plan gratuito es **limitada**. Por lo que puede optar por usar su **propio servicio SMTP** para
 enviar correos.
 
-Para eso, vaya a la configuración del proyecto, a la izquierda busque **Authentication** y precionelo, ahora se encontrará 
-la pestaña de configuración de autenticación. Busque la sección **SMTP Settings** y luego habilite la opción **Enable Custom SMTP**, 
+Para eso, vaya a la configuración del proyecto, a la izquierda busque **Authentication** y precionelo, ahora se encontrará
+la pestaña de configuración de autenticación. Busque la sección **SMTP Settings** y luego habilite la opción **Enable Custom SMTP**,
 después de eso llene los campos que se le solicitan y guarde los cambios.
 
 ### 5.3. Base de datos
 Lo siguiente será crear las tablas que conforman la base de datos, para eso vaya a la pestaña de **Database** de su proyecto y
-seleccione Tables, asegúrese de que el **Schema** seleccionado sea **public**. Le dejo unas tablas con los tipos de datos y 
+seleccione Tables, asegúrese de que el **Schema** seleccionado sea **public**. Le dejo unas tablas con los tipos de datos y
 configuraciones de cada tabla:
 
 <table>
@@ -451,7 +451,7 @@ configuraciones de cada tabla:
 
 <table>
     <thead>
-        <th colspan="5">Revisits</th>
+        <th colspan="5">Return visits</th>
     </thead>
     <tbody>
         <tr>
@@ -538,7 +538,7 @@ configuraciones de cada tabla:
 Supabase por defecto tiene habilitado el uso de **row level security** para proteger las tablas de tu base de datos. Por lo que
 hay que configurar algunas **policies** para dar acceso a las acciones de las tablas (SELECT, INSERT, UPDATE, DELETE).
 
-Para crearlas vaya a la pestaña de **Authentication** y luego a **Policies**, verá las tablas de su base de datos y puede 
+Para crearlas vaya a la pestaña de **Authentication** y luego a **Policies**, verá las tablas de su base de datos y puede
 configurarla de forma individual para cada tabla..
 
 Esas **policies** quedan a su criterio personal siguiendo la documentación oficial, le dejo el enlace [aquí](https://supabase.com/docs/guides/auth/row-level-security).
@@ -546,25 +546,25 @@ Esas **policies** quedan a su criterio personal siguiendo la documentación ofic
 ### 5.5. Bucket
 Supabase tiene una nueva opción para crear **buckets**, que permiten almacenar archivos en distintos directorios. Para crear uno
 vaya a la pestaña de **Storage** y presione el botón "New bucket" y pongale el nombre de **jw-reports**, lo deja como public y lo
-crea, después de esto, cree dos carpetas dentro del **bucket** que se llame **revisits** y otro **errors** o cómo desee llamarlos, 
+crea, después de esto, cree dos carpetas dentro del **bucket** que se llame **return-visits** y otro **errors** o cómo desee llamarlos,
 al final esos nombres los debe poner en el archivo **.env**.
 
 Para más información vaya a la documentación oficial [aquí](https://supabase.com/docs/guides/storage).
 
 ### 5.6. EmailJS
-Para realizar el envío de recomendaciones y reporte de errores se usa el servicio de EmailJS. Luego de crear su cuenta, se 
-necesita crear un servicio de correo. Para ello, presione el botón "Add New Service", seleccione un proveedor de correo y 
-vincúlelo con la cuenta que tiene con ese proveedor. Al final tendrá unas credenciales para usar el servicio, esas se deben 
+Para realizar el envío de recomendaciones y reporte de errores se usa el servicio de EmailJS. Luego de crear su cuenta, se
+necesita crear un servicio de correo. Para ello, presione el botón "Add New Service", seleccione un proveedor de correo y
+vincúlelo con la cuenta que tiene con ese proveedor. Al final tendrá unas credenciales para usar el servicio, esas se deben
 escribir en el archivo .env.
 
-Ahora se necesitan unas plantillas para los correos, una para las recomendaciones y otra para el reporte de errores. Para crear 
-plantilla, diríjase a la pestaña Email Templates y presioné el botón "Create New Template". Cuando termine de crear el diseño de su 
+Ahora se necesitan unas plantillas para los correos, una para las recomendaciones y otra para el reporte de errores. Para crear
+plantilla, diríjase a la pestaña Email Templates y presioné el botón "Create New Template". Cuando termine de crear el diseño de su
 plantilla, tendrá que definir algunas variables que usará la plantilla. Esas variables se envían desde la aplicación móvil.
 
-La plantilla de recomendaciones espera las variables email y message, y la plantilla de reporte de errores espera las variables 
+La plantilla de recomendaciones espera las variables email y message, y la plantilla de reporte de errores espera las variables
 email, imageUrl y message. Para este caso, imageUrl es opcional.
 
-Cuando ya haya terminado de crear sus plantillas, copie los ids y los coloca en el archivo .env. Le dejo la documentación oficial 
+Cuando ya haya terminado de crear sus plantillas, copie los ids y los coloca en el archivo .env. Le dejo la documentación oficial
 [aquí](https://www.emailjs.com/docs/).
 
 ### 5.7. Clonar repositorio
@@ -592,10 +592,10 @@ en algún servicio.
 
 Aunque si despliega ambas partes tendrá una mejor experiencia de usuario. Solo recuerde que el servicio donde suba el
 servidor de notificaciones debe tener la opción de **crons o tareas programadas** mediante peticiones HTTP y llamar al endpoint
-respectivo. 
+respectivo.
 
-Una vez desplegado el sitio vaya al dashboard de administración de su proyecto de Supabase, dirijase a la pestaña de 
-**Authentication** y luego **Providers**, ahí está el provider de **Email** y active las opciones de **Confirm email** y 
+Una vez desplegado el sitio vaya al dashboard de administración de su proyecto de Supabase, dirijase a la pestaña de
+**Authentication** y luego **Providers**, ahí está el provider de **Email** y active las opciones de **Confirm email** y
 **Secure email change**.
 
 Luego vaya a la pestaña **URL Configuration** de **Authentication** y digite la url del sitio que desplego, esto servirá para
@@ -613,28 +613,28 @@ Para el envío de notificaciones se usa el **servicio OneSignal**, que es el má
 usarlo **cree una cuenta** y luego presione el botón que dice "New App/Website". Luego llene los campos que le diga y seleccione
 la opción de **Google Android (FCM)**.
 
-Lo siguiente que le pedirá es un archivo **Service Account JSON** de Firebase, ese archivo tiene unas credenciales de acceso. 
-Cree una cuenta en Firebase y luego un **nuevo proyecto**, llene los campos que le pidan y entrará al Dashboard de administración 
+Lo siguiente que le pedirá es un archivo **Service Account JSON** de Firebase, ese archivo tiene unas credenciales de acceso.
+Cree una cuenta en Firebase y luego un **nuevo proyecto**, llene los campos que le pidan y entrará al Dashboard de administración
 de su proyecto. Le dejo el link de Firebase [aquí](https://console.firebase.google.com).
 
-Ahora dirijase a la **configuración de su proyecto de Firebase** y seleccione la pestaña de **Cloud Messaging**. Asegurese de que 
-este activado y luego vaya a la pestaña **Service Accounts** y precione el botón que dice "Generate new private key". Luego de 
+Ahora dirijase a la **configuración de su proyecto de Firebase** y seleccione la pestaña de **Cloud Messaging**. Asegurese de que
+este activado y luego vaya a la pestaña **Service Accounts** y precione el botón que dice "Generate new private key". Luego de
 aceptar se descargará el archivo JSON que se necesita.
 
-Ahora solo importe ese archivo, siga los pasos que le diga y **cree la aplicación de OneSignal**. Una vez creada y estando el 
+Ahora solo importe ese archivo, siga los pasos que le diga y **cree la aplicación de OneSignal**. Una vez creada y estando el
 Dashboard vaya a la pestaña de **Keys & IDs** y copie el valor OneSignal App ID, este nos servirá para recibir las notificaciones.
 
 ### 5.11. Bugfender
-Como se vio, se usa bugfender para el registro de logs de la aplicación. Para usarlo hay que **crear una cuenta** en Bugfender y 
-luego un aplicación, solamente llene los campos que se le soliciten, cuando ya se haya creado la aplicación dirijase a la pestaña 
+Como se vio, se usa bugfender para el registro de logs de la aplicación. Para usarlo hay que **crear una cuenta** en Bugfender y
+luego un aplicación, solamente llene los campos que se le soliciten, cuando ya se haya creado la aplicación dirijase a la pestaña
 de **configuración** y copie el valor de su API Key. Le dejo el link de Bugfender [aquí](https://bugfender.com).
 
 Cuando este corriendo la aplicación y surja algún error interno puede ver los logs en el **dashboard de Bugfender**.
 
 ### 5.12. Variables de entorno
-En la raíz del proyecto encontrará un archivo ```.env.example``` que contiene todas las variables de entorno necesarias para el 
-proyecto, la única que tiene un valor es **EXPO_PUBLIC_REPOSITORY_URL** que es este mismo repositorio, renombre el archivo a ```.env.``` Si 
-ha seguido todos los pasos ya tiene todos los valores, simplemente **escribalos en el archivo .env**. A continuación le dejo una 
+En la raíz del proyecto encontrará un archivo ```.env.example``` que contiene todas las variables de entorno necesarias para el
+proyecto, la única que tiene un valor es **EXPO_PUBLIC_REPOSITORY_URL** que es este mismo repositorio, renombre el archivo a ```.env.``` Si
+ha seguido todos los pasos ya tiene todos los valores, simplemente **escribalos en el archivo .env**. A continuación le dejo una
 tabla con la explicación de cada una de las variables:
 
 | Variable                         | Explicación                                                   |
@@ -649,18 +649,18 @@ tabla con la explicación de cada una de las variables:
 | EXPO_PUBLIC_SUPABASE_APY_KEY                 | Clave de aplicación de Supabase                               |
 | EXPO_PUBLIC_SUPABASE_BUCKET                  | Nombre del bucket para la subida de archivos                  |
 | EXPO_PUBLIC_SUPABASE_ERRORS_FOLDER           | Nombre del directorio de errores                              |
-| EXPO_PUBLIC_SUPABASE_REVISITS_FOLDER         | Nombre del directorio de revisits                             |
+| EXPO_PUBLIC_SUPABASE_RETURN_VISITS_FOLDER         | Nombre del directorio de return-visits                            |
 | EXPO_PUBLIC_SUPABASE_URL                     | URL del proyecto de Supabase                                  |
 | EXPO_PUBLIC_SUPABASE_SERVICE_ROLE_KEY        | Clave de rol para el servicio de Supabase (solo para testing) |
 | EXPO_PUBLIC_ONESIGNAL_APP_ID                 | ID de la aplicación de OneSignal                              |
 
 ### 5.13. Correr aplicación
 Para esto necesita tener una **máquina virtual de Android Studio** ejecutándose, use la versión del **SDK de Android** más
-reciente y estable disponible, en la documentación oficial de Reacts Native le dice los pasos para este entorno, 
+reciente y estable disponible, en la documentación oficial de Reacts Native le dice los pasos para este entorno,
 clic [aquí](https://reactnative.dev/docs/set-up-your-environment).
 
 Luego de tener su **máquina virtual** ejecutándose, se debe generar la carpeta ```android```, este proyecto requiere
-de los modulos nativos para ejecutarse, se necesita hacer una pre-construcción(prebuild) para funcionar, eso se logra 
+de los modulos nativos para ejecutarse, se necesita hacer una pre-construcción(prebuild) para funcionar, eso se logra
 con el siguiente comando:
 
 ```bash
@@ -676,19 +676,19 @@ yarn android
 Después de eso empezará a **compilar la aplicación** y todos los paquetes para poder ejecutarla. Cuando termine se abrirá
 automáticamente y ya podrá comenzar a usarla.
 
-Si su equipo **no soporta tener ejecutándose máquinas virtuales**, puede usar tu dispositivo android físico, mediante la 
-**depuración USB**. Solo encárgase de activar el **modo desarrollador** en su dispositivo, conecte el cable y ejecute el comando 
+Si su equipo **no soporta tener ejecutándose máquinas virtuales**, puede usar tu dispositivo android físico, mediante la
+**depuración USB**. Solo encárgase de activar el **modo desarrollador** en su dispositivo, conecte el cable y ejecute el comando
 anterior. Para más información le dejo la documentación [aquí](https://reactnative.dev/docs/running-on-device).
 
 <br>
 
 ## 6. Generar APK
-Como se está usando Expo la forma de generar el APK es diferente a la anterior, que era más manual. El proyecto ya está 
-configurado para generar el archivo APK,  solo hay que seguir los siguientes pasos; en este caso, la construcción está en 
+Como se está usando Expo la forma de generar el APK es diferente a la anterior, que era más manual. El proyecto ya está
+configurado para generar el archivo APK,  solo hay que seguir los siguientes pasos; en este caso, la construcción está en
 todas las ramas.
 
 ### 6.1. EAS
-Antes de empezar, se necesita tener una cuenta en EAS. Puedes crear una [aquí](https://expo.dev/signup), además de tener el 
+Antes de empezar, se necesita tener una cuenta en EAS. Puedes crear una [aquí](https://expo.dev/signup), además de tener el
 cli de EAS instalado en su máquina.
 
 ```bash
@@ -702,7 +702,7 @@ eas login
 
 ### 6.2. Proyecto de EAS
 En el menú lateral de su Dashboard de EAS busqué la opción **Projects**, presiónela y de clic en el botón de **Create Project**.
-Llene los campos que le pidan y, cuando se cree el proyecto, copie el ID que está en el último comando que se le muestra, 
+Llene los campos que le pidan y, cuando se cree el proyecto, copie el ID que está en el último comando que se le muestra,
 ese debe ser:
 
 ```bash
@@ -720,9 +720,9 @@ eas init
 Cuando termine el proyecto de su máquina, ya estará vinculado con EAS.
 
 ### 6.4. Variables de entorno
-Cuando entre en su Dashboard de EAS encontrará el proyecto de la aplicación, seleccione el proyecto y diríjase a la pestaña 
-```configuration```, luego a ```Environment Variables``` y presione el botón que dice ```Add Variables```. Ahora suba el 
-archivo ```.env``` a la plataforma, ya aquí puede configurar esas variables a su gusto, haciendo que estén disponibles en 
+Cuando entre en su Dashboard de EAS encontrará el proyecto de la aplicación, seleccione el proyecto y diríjase a la pestaña
+```configuration```, luego a ```Environment Variables``` y presione el botón que dice ```Add Variables```. Ahora suba el
+archivo ```.env``` a la plataforma, ya aquí puede configurar esas variables a su gusto, haciendo que estén disponibles en
 diferentes entornos.
 
 ### 6.5. Generar archivo APK
@@ -742,7 +742,7 @@ Para más información, le dejo la documentación oficial acerca de este punto [
 ## 7. Testing
 Es la práctica de **probar el software** para detectar posibles errores o problemas antes de que se lance al mercado o se entregue
 al cliente. El objetivo del testing es **asegurar que el software funcione correctamente**, cumpla con los requisitos del usuario
-y esté **libre de errores y fallos** que puedan afectar su funcionalidad y usabilidad. 
+y esté **libre de errores y fallos** que puedan afectar su funcionalidad y usabilidad.
 
 Pensando en esto, se dará una explicación de cómo ejecutarlo.
 
@@ -767,7 +767,7 @@ variable más, esa es ```EXPO_PUBLIC_SUPABASE_SERVICE_ROLE_KEY```. Es una key qu
 vaya a su proyecto de Supabase, busque ese valor, cópielo y pégelo en sus variables de entorno.
 
 ### 7.4. Correr test
-Dispone de **seis comandos** para ejecutar los tests, cada uno con propositos diferentes, tome en cuenta que están configurados 
+Dispone de **seis comandos** para ejecutar los tests, cada uno con propositos diferentes, tome en cuenta que están configurados
 para detenerse en caso de que uno falle, todos se ejecutan en la terminal:
 
 #### 7.4.1. Test unitario
@@ -812,8 +812,8 @@ Luego al finalizar la ejecución de los tests verá los resultados en su termina
 
 ## 8. Debugging
 Para depurar la aplicación se usa el programa de **Reactotron** que nos da una **serie de herramientas** para hacerlo, al depurar
-un programa vemos el **flujo de los datos y páralela en el tiempo**, lo que nos permite encontrar errores con facilidad. En la raíz 
-del proyecto se encuentra en archivo ```ReactotronConfig.js``` que contiene la configuración de Reactotron, se conforma de la 
+un programa vemos el **flujo de los datos y páralela en el tiempo**, lo que nos permite encontrar errores con facilidad. En la raíz
+del proyecto se encuentra en archivo ```ReactotronConfig.js``` que contiene la configuración de Reactotron, se conforma de la
 configuración que trae por defecto para React Native, aparte de la integración con Async Storage, Open Editor y Redux DevTools.
 
 ### 8.1. Instalar dependencias
@@ -835,8 +835,8 @@ yarn android
 ```
 
 ### 8.4. Reactotron
-Ya habiendo seguido todos los pasos con éxito solo nos queda **abrir el programa de Reactotron**, cuando lo abra espere que 
-detecte la aplicación que ya está corriendo. En caso de que no funcione se puede asegurar la conexión, ejecute el siguiente 
+Ya habiendo seguido todos los pasos con éxito solo nos queda **abrir el programa de Reactotron**, cuando lo abra espere que
+detecte la aplicación que ya está corriendo. En caso de que no funcione se puede asegurar la conexión, ejecute el siguiente
 comando en la raíz del proyecto:
 
 ```bash
