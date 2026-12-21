@@ -15,7 +15,7 @@ import { Header, HeaderButtons } from '@ui/components';
 import { useAuth } from '@auth/hooks';
 import { useCourses } from '@courses/hooks';
 import { useLessons } from '@lessons/hooks';
-import { useRevisits } from '@revisits/hooks';
+import { useReturnVisits } from '@return-visits/hooks';
 import { useNetwork } from '@shared/hooks';
 import { useTranslation } from '@ui/hooks';
 
@@ -27,7 +27,7 @@ export default function PublisherLayout(): ReactNode {
     const { user } = useAuth();
     const { selectedCourse } = useCourses();
     const { selectedLesson, loadLastLesson } = useLessons();
-    const { selectedRevisit, loadLastRevisit } = useRevisits();
+    const { selectedReturnVisit, loadLastReturnVisit } = useReturnVisits();
     const { wifi } = useNetwork();
     const { translate } = useTranslation();
 
@@ -37,8 +37,8 @@ export default function PublisherLayout(): ReactNode {
             : translate('forms.actions.add')
     });
 
-    const addOrEditRevisitTitleNavigation = translate('navigation.titles.revisit', {
-        action: (selectedRevisit.id !== '')
+    const addOrEditReturnVisitTitleNavigation = translate('navigation.titles.returnVisit', {
+        action: (selectedReturnVisit.id !== '')
             ? translate('forms.actions.edit')
             : translate('forms.actions.add')
     });
@@ -47,8 +47,8 @@ export default function PublisherLayout(): ReactNode {
         name: selectedCourse.personName
     });
 
-    const revisitDetailModalTitle = translate('navigation.titles.revisitTo', {
-        name: selectedRevisit.personName
+    const returnVisitDetailModalTitle = translate('navigation.titles.returnVisitTo', {
+        name: selectedReturnVisit.personName
     });
 
     /**
@@ -69,7 +69,7 @@ export default function PublisherLayout(): ReactNode {
         }
 
         loadLastLesson();
-        loadLastRevisit();
+        loadLastReturnVisit();
     }, []);
 
     if (user.pioner !== pioners.NINGUNO) return (<Redirect href="/(app)/(tabs)/preaching/pioner" />);
@@ -149,7 +149,7 @@ export default function PublisherLayout(): ReactNode {
             />
 
             <Stack.Screen
-                name="add-or-edit-revisit"
+                name="add-or-edit-return-visit"
                 options={{
                     header: ({ options }) => (
                         <Header
@@ -160,17 +160,17 @@ export default function PublisherLayout(): ReactNode {
                         >
                             <HeaderButtons
                                 editButton={ false }
-                                deleteButton={ selectedRevisit.id !== '' }
-                                onPressDeleteButton={ () => handleGoTo('/(app)/(tabs)/preaching/publisher/delete-revisit-modal') }
+                                deleteButton={ selectedReturnVisit.id !== '' }
+                                onPressDeleteButton={ () => handleGoTo('/(app)/(tabs)/preaching/publisher/delete-return-visit-modal') }
                             />
                         </Header>
                     ),
-                    title: addOrEditRevisitTitleNavigation
+                    title: addOrEditReturnVisitTitleNavigation
                 }}
             />
 
             <Stack.Screen
-                name="revisit-detail"
+                name="return-visit-detail"
                 options={{
                     header: ({ options }) => (
                         <Header
@@ -181,14 +181,14 @@ export default function PublisherLayout(): ReactNode {
                         >
                             <HeaderButtons
                                 deleteButton={ true }
-                                onPressDeleteButton={ () => handleGoTo('/(app)/(tabs)/preaching/publisher/delete-revisit-modal') }
+                                onPressDeleteButton={ () => handleGoTo('/(app)/(tabs)/preaching/publisher/delete-return-visit-modal') }
 
                                 editButton={ true }
-                                onPressEditButton={ () => handleGoTo('/(app)/(tabs)/preaching/publisher/add-or-edit-revisit') }
+                                onPressEditButton={ () => handleGoTo('/(app)/(tabs)/preaching/publisher/add-or-edit-return-visit') }
                             />
                         </Header>
                     ),
-                    title: revisitDetailModalTitle
+                    title: returnVisitDetailModalTitle
                 }}
             />
 
@@ -223,7 +223,7 @@ export default function PublisherLayout(): ReactNode {
             />
 
             <Stack.Screen
-                name="revisit-modal"
+                name="return-visit-modal"
                 options={{
                     animation: 'fade',
                     contentStyle: { backgroundColor: 'transparent' },
@@ -243,7 +243,7 @@ export default function PublisherLayout(): ReactNode {
             />
 
             <Stack.Screen
-                name="delete-revisit-modal"
+                name="delete-return-visit-modal"
                 options={{
                     animation: 'fade',
                     contentStyle: { backgroundColor: 'transparent' },

@@ -7,24 +7,24 @@ import { useUnistyles } from 'react-native-unistyles';
 import { Header, HeaderButtons } from '@ui/components';
 
 /* Hooks */
-import { useRevisits } from '@revisits/hooks';
+import { useReturnVisits } from '@return-visits/hooks';
 import { useTranslation } from '@ui/hooks';
 
-export default function RevisitsLayout(): ReactNode {
+export default function ReturnVisitsLayout(): ReactNode {
     const router = useRouter();
     
     const { colors } = useUnistyles().theme;
 
-    const { selectedRevisit } = useRevisits();
+    const { selectedReturnVisit } = useReturnVisits();
     const { translate } = useTranslation();
 
-    const addOrEditRevisitTitleNavigation = translate('navigation.titles.revisit', {
-        action: (selectedRevisit.id !== '')
+    const addOrEditReturnVisitTitleNavigation = translate('navigation.titles.returnVisit', {
+        action: (selectedReturnVisit.id !== '')
             ? translate('forms.actions.edit')
             : translate('forms.actions.add')
     });
 
-    const revisitDetailTitle = translate('navigation.titles.revisitTo', { name: selectedRevisit.personName });
+    const returnVisitDetailTitle = translate('navigation.titles.returnVisitTo', { name: selectedReturnVisit.personName });
 
     /**
      * Navigate to the route specified by the href parameter.
@@ -49,7 +49,7 @@ export default function RevisitsLayout(): ReactNode {
         >
             <Stack.Screen
                 name="index"
-                options={{ title: translate('navigation.titles.revisits') }}
+                options={{ title: translate('navigation.titles.returnVisits') }}
             />
 
             <Stack.Screen
@@ -64,14 +64,14 @@ export default function RevisitsLayout(): ReactNode {
                         >
                             <HeaderButtons
                                 deleteButton={ true }
-                                onPressDeleteButton={ () => handleGoTo('/(app)/(tabs)/revisits/delete-revisit-modal') }
+                                onPressDeleteButton={ () => handleGoTo('/(app)/(tabs)/return-visits/delete-return-visit-modal') }
 
                                 editButton={ true }
-                                onPressEditButton={ () => handleGoTo('/(app)/(tabs)/revisits/add-or-edit') }
+                                onPressEditButton={ () => handleGoTo('/(app)/(tabs)/return-visits/add-or-edit') }
                             />
                         </Header>
                     ),
-                    title: revisitDetailTitle
+                    title: returnVisitDetailTitle
                 }}
             />
 
@@ -86,19 +86,19 @@ export default function RevisitsLayout(): ReactNode {
                             title={ options.title }
                         >
                             <HeaderButtons
-                                deleteButton={ selectedRevisit.id !== '' }
-                                onPressDeleteButton={ () => handleGoTo('/(app)/(tabs)/revisits/delete-revisit-modal') }
+                                deleteButton={ selectedReturnVisit.id !== '' }
+                                onPressDeleteButton={ () => handleGoTo('/(app)/(tabs)/return-visits/delete-return-visit-modal') }
 
                                 editButton={ false }
                             />
                         </Header>
                     ),
-                    title: addOrEditRevisitTitleNavigation
+                    title: addOrEditReturnVisitTitleNavigation
                 }}
             />
 
             <Stack.Screen 
-                name="revisit-modal"
+                name="return-visit-modal"
                 options={{
                     animation: 'fade',
                     contentStyle: { backgroundColor: 'transparent' },
@@ -118,7 +118,7 @@ export default function RevisitsLayout(): ReactNode {
             />
 
             <Stack.Screen 
-                name="delete-revisit-modal"
+                name="delete-return-visit-modal"
                 options={{
                     animation: 'fade',
                     contentStyle: { backgroundColor: 'transparent' },

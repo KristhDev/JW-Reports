@@ -23,7 +23,7 @@ import { useAuth } from '@auth/hooks';
 import { useCourses } from '@courses/hooks';
 import { useLessons } from '@lessons/hooks';
 import { usePreaching } from '@preaching/hooks';
-import { useRevisits } from '@revisits/hooks';
+import { useReturnVisits } from '@return-visits/hooks';
 import { useNetwork, usePermissions } from '@shared/hooks';
 import { useUI } from '@ui/hooks';
 
@@ -37,7 +37,7 @@ const Navigation = (): ReactNode => {
   const { clearLessons } = useLessons();
   const { listenCheckPermissions } = usePermissions();
   const { clearPreaching } = usePreaching();
-  const { clearRevisits } = useRevisits();
+  const { clearReturnVisits } = useReturnVisits();
   const { wifi } = useNetwork();
   const { isAppReady, listenHideKeyboard, listenShowKeyboard, loadSettings } = useUI();
 
@@ -51,7 +51,7 @@ const Navigation = (): ReactNode => {
       clearCourses();
       clearLessons();
       clearPreaching();
-      clearRevisits();
+      clearReturnVisits();
     }
   }, []);
 

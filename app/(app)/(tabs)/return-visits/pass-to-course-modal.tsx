@@ -3,16 +3,16 @@ import { useRouter } from 'expo-router';
 
 import { PassToCourseModal } from '@courses/modals';
 
-import { useRevisits } from '@revisits/hooks';
+import { useReturnVisits } from '@return-visits/hooks';
 
 export default function PassToCourseModalScreen(): ReactNode {
     const router = useRouter();
 
-    const { clearSelectedRevisit } = useRevisits();
+    const { clearSelectedReturnVisit } = useReturnVisits();
 
     const handleHideModal = () => {
         router.dismiss();
-        clearSelectedRevisit();
+        clearSelectedReturnVisit();
     }
 
     return (

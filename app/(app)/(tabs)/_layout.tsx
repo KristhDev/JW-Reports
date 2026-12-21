@@ -32,8 +32,8 @@ export default function MianTabsLayout(): ReactNode {
             />
 
             <Tabs.Screen
-                name="revisits"
-                options={{ title: translate('navigation.titles.revisits') }}
+                name="return-visits"
+                options={{ title: translate('navigation.titles.returnVisits') }}
             />
 
             <Tabs.Screen

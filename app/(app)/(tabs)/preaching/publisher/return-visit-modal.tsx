@@ -1,9 +1,9 @@
 import { ReactNode } from 'react';
 import { useRouter } from 'expo-router';
 
-import { RevisitModal } from '@revisits/modals';
+import { ReturnVisitModal } from '@return-visits/modals';
 
-export default function RevisitModalScreen(): ReactNode {
+export default function ReturnVisitModalScreen(): ReactNode {
     const router = useRouter();
 
     const handleHideModal = () => {
@@ -11,7 +11,7 @@ export default function RevisitModalScreen(): ReactNode {
     }
 
     return (
-        <RevisitModal
+        <ReturnVisitModal
             isOpen
             onClose={ handleHideModal }
         />
