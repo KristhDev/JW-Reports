@@ -2,6 +2,7 @@ import { PersistStorage, StorageValue } from 'zustand/middleware';
 
 import { storageAdapter } from '@config/di';
 import { storageKeys } from '@application/constants';
+import { courseStates } from '@domain/constants';
 
 /*
  * Slices persisted by the previous redux-persist implementation, mapped to
@@ -53,6 +54,20 @@ const flattenState = (raw: Record<string, any>): Record<string, any> => {
 
     return flat;
 };
+
+/*
+ * Migration of persisted courses from the legacy `suspended`/`finished`
+ * boolean pair to the single `state` field.
+ */
+const migrateCourseState = (course: any): any => {
+    if (!isPlainObject(course) || course.state !== undefined) return course;
+
+    const { suspended, finished, ...rest } = course;
+    return {
+        ...rest,
+        state: finished ? courseStates.FINISHED : suspended ? courseStates.SUSPENDED : courseStates.ACTIVE
+    };
+}
 
 const readJson = (key: string): any => {
     const raw = storageAdapter.getItem(key);
@@ -109,6 +124,18 @@ export const storePersistor: PersistStorage<any> = {
             state.lastReturnVisit = state.lastRevisit;
         }
         delete state.lastRevisit;
+
+        /* Courses persisted before the `state` field: derive it from the
+         * legacy `suspended`/`finished` booleans. */
+        if (Array.isArray(state.courses)) {
+            state.courses = state.courses.map(migrateCourseState);
+        }
+        if (isPlainObject(state.selectedCourse)) {
+            state.selectedCourse = migrateCourseState(state.selectedCourse);
+        }
+        if (isPlainObject(state.lastLesson?.course)) {
+            state.lastLesson.course = migrateCourseState(state.lastLesson.course);
+        }
 
         return Object.keys(state).length > 0 ? { state, version: 0 } : null;
     },
