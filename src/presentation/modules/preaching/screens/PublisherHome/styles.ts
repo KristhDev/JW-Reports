@@ -10,7 +10,7 @@ export const styles = StyleSheet.create(({ margins }) => ({
         paddingHorizontal: (margins.xs - 4)
     },
 
-    revisitTitleContainer: {
+    returnVisitTitleContainer: {
         marginBottom: margins.sm,
         paddingHorizontal: (margins.xs - 4),
         paddingTop: margins.lg

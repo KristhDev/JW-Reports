@@ -15,7 +15,7 @@
       "@package": [ "./package.json" ],
       "@preaching/*": [ "./src/presentation/modules/preaching/*" ],
       "@providers": [ "./src/providers" ],
-      "@revisits/*": [ "./src/presentation/modules/revisits/*" ],
+      "@return-visits/*": [ "./src/presentation/modules/return-visits/*" ],
       "@services": [ "./src/presentation/services" ],
       "@services/*": [ "./src/presentation/services/*" ],
       "@shared/*": [ "./src/presentation/modules/shared/*" ],

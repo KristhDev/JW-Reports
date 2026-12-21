@@ -14,7 +14,7 @@ import { FormField, ModalActions } from '@ui/components';
 
 /* Hooks */
 import { useCourses } from '../../hooks';
-import { useRevisits } from '@revisits/hooks';
+import { useReturnVisits } from '@return-visits/hooks';
 import { useAppForm, useAsyncAction, useTranslation } from '@ui/hooks';
 
 /* Interfaces */
@@ -28,7 +28,7 @@ const UniIonicons = withUnistyles(Ionicons);
 
 /**
  * This modal is responsible for grouping the components to
- * revisit a course.
+ * return visit a course.
  *
  * @param {ModalProps} { isOpen: boolean, onClose: () => void }
  * @return {ReactNode} rendered component to show modal
@@ -38,12 +38,12 @@ const PassToCourseModal: FC<ModalProps> = ({ isOpen, onClose }): ReactNode => {
     const coursesPlaceholders = placeholdersService.coursesPlaceholders;
     const [ startCourse, setStartCourse ] = useState<boolean>(false);
 
-    const { selectedRevisit } = useRevisits();
+    const { selectedReturnVisit } = useReturnVisits();
     const { saveCourse } = useCourses();
     const { isLoading, executeAsyncAction } = useAsyncAction(saveCourse);
     const { translate } = useTranslation();
 
-    const startCourseTitle = translate('modals.courses.titles.startCourse', { person: selectedRevisit.personName });
+    const startCourseTitle = translate('modals.courses.titles.startCourse', { person: selectedReturnVisit.personName });
 
     /**
      * This is the confirmation function of the modal that executes one or another function
@@ -67,9 +67,9 @@ const PassToCourseModal: FC<ModalProps> = ({ isOpen, onClose }): ReactNode => {
         }
 
         const data = {
-            personName: selectedRevisit.personName,
-            personAbout: selectedRevisit.about,
-            personAddress: selectedRevisit.address,
+            personName: selectedReturnVisit.personName,
+            personAbout: selectedReturnVisit.about,
+            personAddress: selectedReturnVisit.address,
             publication: values?.publication!
         }
 

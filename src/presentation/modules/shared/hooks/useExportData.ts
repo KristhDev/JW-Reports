@@ -4,7 +4,7 @@ import { messagesService, toasterAdapter } from '@config/di';
 /* Hooks */
 import { useCourses } from '@courses/hooks';
 import { usePreaching } from '@preaching/hooks';
-import { useRevisits } from '@revisits/hooks';
+import { useReturnVisits } from '@return-visits/hooks';
 import { useUI } from '@ui/hooks';
 
 const useExportData = () => {
@@ -12,7 +12,7 @@ const useExportData = () => {
 
     const { isCoursesExporting, exportCourses } = useCourses();
     const { isPreachingsExporting, exportPreachings } = usePreaching();
-    const { isRevisitsExporting, exportRevisits } = useRevisits();
+    const { isReturnVisitsExporting, exportReturnVisits } = useReturnVisits();
     const { isDataExporting, setIsDataExporting } = useUI();
 
     /**
@@ -25,7 +25,7 @@ const useExportData = () => {
 
         try {
             await exportPreachings(false);
-            await exportRevisits(false);
+            await exportReturnVisits(false);
             await exportCourses(false);
 
             toasterAdapter.showToast(appMessages.DATA_EXPORTED_SUCCESS);
@@ -42,12 +42,12 @@ const useExportData = () => {
         isCoursesExporting,
         isDataExporting,
         isPreachingsExporting,
-        isRevisitsExporting,
+        isReturnVisitsExporting,
 
         exportAllData,
         exportCourses,
         exportPreachings,
-        exportRevisits
+        exportReturnVisits
     }
 }
 

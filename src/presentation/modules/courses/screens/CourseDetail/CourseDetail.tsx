@@ -44,7 +44,7 @@ const CourseDetail = (): ReactNode => {
         state: statusCourseText
     });
 
-    const aboutPersonText = translate('screens.revisits.labels.about', {
+    const aboutPersonText = translate('screens.returnVisits.labels.about', {
         person: selectedCourse.personName
     });
 
@@ -150,7 +150,7 @@ const CourseDetail = (): ReactNode => {
             {/* Text person address */}
             <View style={ themeStyles.detailSection }>
                 <Text style={[ themeStyles.detailSubTitle, styles.sectionTextColor ]}>
-                    { translate('screens.revisits.labels.address') }
+                    { translate('screens.returnVisits.labels.address') }
                 </Text>
 
                 <Text

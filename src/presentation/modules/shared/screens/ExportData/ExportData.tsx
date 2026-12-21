@@ -25,11 +25,11 @@ const ExportDataScreen = (): ReactNode => {
         exportAllData,
         exportCourses,
         exportPreachings,
-        exportRevisits,
+        exportReturnVisits,
         isCoursesExporting,
         isDataExporting,
         isPreachingsExporting,
-        isRevisitsExporting
+        isReturnVisitsExporting
     } = useExportData();
 
     const { translate } = useTranslation();
@@ -49,7 +49,7 @@ const ExportDataScreen = (): ReactNode => {
 
             <View style={ styles.buttonsContainer }>
                 <Button
-                    disabled={ isDataExporting || isCoursesExporting || isPreachingsExporting || isRevisitsExporting }
+                    disabled={ isDataExporting || isCoursesExporting || isPreachingsExporting || isReturnVisitsExporting }
                     icon={ (isPreachingsExporting && !isDataExporting) && (
                         <UniActivityIndicator
                             uniProps={ (theme) => ({
@@ -63,8 +63,8 @@ const ExportDataScreen = (): ReactNode => {
                 />
 
                 <Button
-                    disabled={ isDataExporting || isCoursesExporting || isPreachingsExporting || isRevisitsExporting }
-                    icon={ (isRevisitsExporting && !isDataExporting) && (
+                    disabled={ isDataExporting || isCoursesExporting || isPreachingsExporting || isReturnVisitsExporting }
+                    icon={ (isReturnVisitsExporting && !isDataExporting) && (
                         <UniActivityIndicator
                             uniProps={ (theme) => ({
                                 color: theme.colors.contentHeader,
@@ -72,12 +72,12 @@ const ExportDataScreen = (): ReactNode => {
                             }) }
                         />
                     ) }
-                    onPress={ exportRevisits }
-                    text={ translate('screens.revisits.actions.exportRevisits') }
+                    onPress={ exportReturnVisits }
+                    text={ translate('screens.returnVisits.actions.exportReturnVisits') }
                 />
 
                 <Button
-                    disabled={ isDataExporting || isCoursesExporting || isPreachingsExporting || isRevisitsExporting }
+                    disabled={ isDataExporting || isCoursesExporting || isPreachingsExporting || isReturnVisitsExporting }
                     icon={ (isCoursesExporting && !isDataExporting) && (
                         <UniActivityIndicator
                             uniProps={ (theme) => ({
@@ -91,7 +91,7 @@ const ExportDataScreen = (): ReactNode => {
                 />
 
                 <Button
-                    disabled={ isDataExporting || isCoursesExporting || isPreachingsExporting || isRevisitsExporting }
+                    disabled={ isDataExporting || isCoursesExporting || isPreachingsExporting || isReturnVisitsExporting }
                     icon={ (isDataExporting) && (
                         <UniActivityIndicator
                             uniProps={ (theme) => ({

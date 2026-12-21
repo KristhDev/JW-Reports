@@ -10,9 +10,9 @@
             "lessons": "Lessons",
             "lessonWith": "Lesson with {{name}}",
             "preaching": "{{action}} preaching",
-            "revisit": "{{action}} revisit",
-            "revisits": "Revisits",
-            "revisitTo": "Revisit {{name}}",
+            "returnVisit": "{{action}} return visit",
+            "returnVisits": "Return visits",
+            "returnVisitTo": "Return visit {{name}}",
             "profile": "Profile",
             "credentials": "Credentials",
             "exportInfo": "Export Information",
@@ -22,7 +22,7 @@
     },
 
     "filters": {
-        "revisits": {
+        "returnVisits": {
             "all": "All",
             "visited": "Visited",
             "unvisited": "Unvisited"
@@ -37,8 +37,8 @@
     },
 
     "entities": {
-        "revisit": "revisit",
-        "revisits": "revisits",
+        "returnVisit": "return visit",
+        "returnVisits": "return visits",
         "lesson": "lesson",
         "lessons": "lessons",
         "course": "course",
@@ -98,7 +98,7 @@
         },
 
         "courses": {
-            "completed": "You have marked your revisit as complete.",
+            "completed": "You have marked your return visit as complete.",
             "coursesExported": "You have successfully exported your courses. The file is located in the folder you have selected.",
             "unSuspendedFinishOrStart": "You can't not finish or restart a suspended course.",
             "finishedSuspendOrRestart": "You can't suspended or restart a completed course.",
@@ -133,12 +133,12 @@
             "unsupported": "We are sorry but your device does not support this functionality."
         },
 
-        "revisits": {
-            "revisitsExported": "You have successfully exported your revisits. The file is located in the folder you have selected.",
-            "notAdded": "You have not added any revisits.",
-            "noMade": "No revisits have been made.",
-            "noVisit": "You do not have any revisits to visit",
-            "visitAgian": "You have successfully added {{person}} to revisit."
+        "returnVisits": {
+            "returnVisitsExported": "You have successfully exported your return visits. The file is located in the folder you have selected.",
+            "notAdded": "You have not added any return visits.",
+            "noMade": "No return visits have been made.",
+            "noVisit": "You do not have any return visits to visit",
+            "visitAgian": "You have successfully added {{person}} to return visit."
         }
     },
 
@@ -208,7 +208,7 @@
             }
         },
 
-        "revisits": {
+        "returnVisits": {
             "titles": {
                 "visitAgain": "Do you want to visit {{person}} again?"
             },
@@ -254,13 +254,13 @@
             }
         },
 
-        "revisits": {
+        "returnVisits": {
             "status": {
                 "done": "Visit done"
             },
 
             "actions": {
-                "returnToVisit": "Return to revisit",
+                "returnToVisit": "Return to visit",
                 "markAsVisited": "Mark as visited",
                 "proceedToBibleCourse": "Proceed to Bible course"
             }
@@ -365,7 +365,7 @@
 
             "messages": {
                 "emptyLastLesson": "You have not added any lessons for a Bible course.",
-                "emptyLastRevisit": "You have not added any revisits.",
+                "emptyLastReturnVisit": "You have not added any return visits.",
                 "reportEmpty": "You have not added any preaching days for this month's report."
             },
 
@@ -374,12 +374,12 @@
             }
         },
 
-        "revisits": {
+        "returnVisits": {
             "titles": {
-                "allMyRevisits": "ALL MY REVISITS",
-                "madeRevisits": "REVISITS MADE",
-                "toBeMadeRevisits": "REVISITS TO BE MADE",
-                "revisit":"{{action}} REVISIT"
+                "allMyReturnVisits": "ALL MY RETURN VISITS",
+                "madeReturnVisits": "RETURN VISITS MADE",
+                "toBeMadeReturnVisits": "RETURN VISITS TO BE MADE",
+                "returnVisit":"{{action}} RETURN VISIT"
             },
 
             "labels": {
@@ -387,7 +387,7 @@
                 "about": "{{person}} information",
                 "address": "Address",
                 "photo": "Photo",
-                "revisitDone": "Revisit done"
+                "returnVisitDone": "Return visit done"
             },
 
             "questions": {
@@ -402,7 +402,7 @@
             "photoPlaceholder": "The photo is to help you remember {{person}}'s place of residence.",
 
             "actions": {
-                "exportRevisits": "Export revisits"
+                "exportReturnVisits": "Export return visits"
             }
         },
 
@@ -493,7 +493,7 @@
             },
 
             "descriptions": {
-                "exportData": "Here you can export your information from the application in pdf, both preaching reports, revisits and Bible courses."
+                "exportData": "Here you can export your information from the application in pdf, both preaching reports, return visits and Bible courses."
             },
 
             "actions": {
@@ -599,7 +599,7 @@
             "preachingDay": "preaching day",
             "profile": "profile",
             "publication": "publication",
-            "revisit": "revisit",
+            "returnVisit": "return visit",
             "surname": "surname",
             "lastVisitDate": "last visit date"
         },
@@ -707,13 +707,13 @@
         "fileNames": {
             "preaching": "Preaching_Reports_of_{{name}}",
             "courses": "Courses_of_{{name}}",
-            "revisits": "Revisits_of_{{name}}"
+            "returnVisits": "Return_visits_of_{{name}}"
         },
 
         "titles": {
             "preachings": "Preaching Reports of {{name}}",
             "courses": "Courses of {{name}}",
-            "revisits": "Revisits of {{name}}"
+            "returnVisits": "Return visits of {{name}}"
         },
 
         "headers": {
@@ -736,7 +736,7 @@
                 "lesson": "Lesson:"
             },
 
-            "revisits": {
+            "returnVisits": {
                 "visitMade": "Visit made:",
                 "information": "Information:",
                 "address": "Address:",

@@ -10,9 +10,9 @@
             "lessons": "Clases",
             "lessonWith": "Clase con {{name}}",
             "preaching": "{{action}} predicación",
-            "revisit": "{{action}} revisita",
-            "revisits": "Revisitas",
-            "revisitTo": "Revisita {{name}}",
+            "returnVisit": "{{action}} revisita",
+            "returnVisits": "Revisitas",
+            "returnVisitTo": "Revisita {{name}}",
             "profile": "Perfil",
             "credentials": "Credenciales",
             "exportInfo": "Exportar Información",
@@ -22,7 +22,7 @@
     },
 
     "filters": {
-        "revisits": {
+        "returnVisits": {
             "all": "Todas",
             "visited": "Visitadas",
             "unvisited": "Por Visitar"
@@ -37,8 +37,8 @@
     },
 
     "entities": {
-        "revisit": "revisita",
-        "revisits": "revisitas",
+        "returnVisit": "revisita",
+        "returnVisits": "revisitas",
         "lesson": "clase",
         "lessons": "clases",
         "course": "curso",
@@ -132,8 +132,8 @@
             "unsupported": "Lo sentimos pero su dispositivo no soporta esta funcionalidad."
         },
 
-        "revisits": {
-            "revisitsExported": "Ha exportado sus revisitas correctamente. El archivo se encuentra en la carpeta que ha seleccionado.",
+        "returnVisits": {
+            "returnVisitsExported": "Ha exportado sus revisitas correctamente. El archivo se encuentra en la carpeta que ha seleccionado.",
             "notAdded": "No ha agregado ninguna revisita.",
             "noMade": "No ha realizado ninguna revisita.",
             "noVisit": "No tiene ninguna revisita por visitar.",
@@ -207,7 +207,7 @@
             }
         },
 
-        "revisits": {
+        "returnVisits": {
             "titles": {
                 "visitAgain": "¿Quieres volver a visitar a {{person}}?"
             },
@@ -253,7 +253,7 @@
             }
         },
 
-        "revisits": {
+        "returnVisits": {
             "status": {
                 "done": "Visita hecha"
             },
@@ -364,7 +364,7 @@
 
             "messages": {
                 "emptyLastLesson": "No has agregado ninguna lección para un curso biblíco.",
-                "emptyLastRevisit": "No has agregado ninguna revisita.",
+                "emptyLastReturnVisit": "No has agregado ninguna revisita.",
                 "reportEmpty": "No has agregado ningún día de predicación para el informe de este mes."
             },
 
@@ -373,12 +373,12 @@
             }
         },
 
-        "revisits": {
+        "returnVisits": {
             "titles": {
-                "allMyRevisits": "TODAS MIS REVISITAS",
-                "madeRevisits": "REVISITAS REALIZADAS",
-                "toBeMadeRevisits": "REVISITAS POR HACER",
-                "revisit":"{{action}} REVISITA"
+                "allMyReturnVisits": "TODAS MIS REVISITAS",
+                "madeReturnVisits": "REVISITAS REALIZADAS",
+                "toBeMadeReturnVisits": "REVISITAS POR HACER",
+                "returnVisit":"{{action}} REVISITA"
             },
 
             "labels": {
@@ -386,7 +386,7 @@
                 "about": "Información de {{person}}",
                 "address": "Dirección",
                 "photo": "Foto",
-                "revisitDone": "Revisita realizada"
+                "returnVisitDone": "Revisita realizada"
             },
 
             "questions": {
@@ -401,7 +401,7 @@
             "photoPlaceholder": "La foto es para ayudarle a recordar el lugar de residencia de {{person}}.",
 
             "actions": {
-                "exportRevisits": "Exportar revisitas"
+                "exportReturnVisits": "Exportar revisitas"
             }
         },
 
@@ -598,7 +598,7 @@
             "preachingDay": "día de predicación",
             "profile": "perfil",
             "publication": "publicación",
-            "revisit": "revisita",
+            "returnVisit": "revisita",
             "surname": "apellidos",
             "lastVisitDate": "fecha de la última visita"
         },
@@ -706,13 +706,13 @@
         "fileNames": {
             "preaching": "Informes_de_Predicación_de_{{name}}",
             "courses": "Cursos_de_{{name}}",
-            "revisits": "Revisitas_de_{{name}}"
+            "returnVisits": "Revisitas_de_{{name}}"
         },
 
         "titles": {
             "preachings": "Informes de Predicación de {{name}}",
             "courses": "Cursos de {{name}}",
-            "revisits": "Revisitas de {{name}}"
+            "returnVisits": "Revisitas de {{name}}"
         },
 
         "headers": {
@@ -735,7 +735,7 @@
                 "lesson": "Clase:"
             },
 
-            "revisits": {
+            "returnVisits": {
                 "visitMade": "Visita realizada:",
                 "information": "Información:",
                 "address": "Dirección:",

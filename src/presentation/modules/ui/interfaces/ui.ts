@@ -21,12 +21,12 @@ export type NavigationParamsList = {
  * that is a function that takes undefined and returns undefined.
  *
  * @property PreachingStackNavigation - undefined;
- * @property RevisitsStackNavigation - undefined;
+ * @property ReturnVisitsStackNavigation - undefined;
  * @property CoursesStackNavigation - undefined;
  */
 export type MainTabsBottomParamsList = {
     PreachingStackNavigation: undefined;
-    RevisitsStackNavigation: undefined;
+    ReturnVisitsStackNavigation: undefined;
     CoursesStackNavigation: undefined;
 }
 

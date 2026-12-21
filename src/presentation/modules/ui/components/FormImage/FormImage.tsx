@@ -64,7 +64,7 @@ export const FormImageComponent: ForwardRefRenderFunction<FormImageRef, FormImag
 
     /**
      * Effect to set imageHeight and imageUri when the component is
-     * mounted taking the default image or the revisit photo
+     * mounted taking the default image or the return visit photo
      */
     useEffect(() => {
         if (!imageUrl) {
@@ -119,7 +119,7 @@ export const FormImageComponent: ForwardRefRenderFunction<FormImageRef, FormImag
                 { label }
             </Text>
 
-            {/* Default image or revisit photo */}
+            {/* Default image or returnVisit photo */}
             <Image
                 resizeMode="contain"
                 source={{ uri: imageUri }}

@@ -5,17 +5,17 @@ import { withUnistyles } from 'react-native-unistyles';
 import Ionicons from '@react-native-vector-icons/ionicons';
 
 /* Entities */
-import { LessonEntity, RevisitEntity } from '@domain/entities';
+import { LessonEntity, ReturnVisitEntity } from '@domain/entities';
 
 /* Components */
 import { LessonCard } from '@lessons/components';
-import { RevisitCard } from '@revisits/components';
+import { ReturnVisitCard } from '@return-visits/components';
 import { Fab, InfoText, Title } from '@ui/components';
 
 /* Hooks */
 import { useCourses } from '@courses/hooks';
 import { useLessons } from '@lessons/hooks';
-import { useRevisits } from '@revisits/hooks';
+import { useReturnVisits } from '@return-visits/hooks';
 
 /* Theme */
 import { themeStyles } from '@theme/styles';
@@ -40,7 +40,7 @@ const PublisherHome = (): ReactNode => {
 
     const { setSelectedCourse } = useCourses();
     const { isLastLessonLoading, lastLesson, loadLastLesson, setSelectedLesson } = useLessons();
-    const { isLastRevisitLoading, lastRevisit, setSelectedRevisit, loadLastRevisit } = useRevisits();
+    const { isLastReturnVisitLoading, lastReturnVisit, setSelectedReturnVisit, loadLastReturnVisit } = useReturnVisits();
 
     const { translate } = useTranslation();
 
@@ -48,19 +48,19 @@ const PublisherHome = (): ReactNode => {
         attribute: translate('entities.lesson') 
     }).toUpperCase();
 
-    const lastRevisitTitle = translate('screens.ui.titles.last', { 
-        attribute: translate('entities.revisit') 
+    const lastReturnVisitTitle = translate('screens.ui.titles.last', { 
+        attribute: translate('entities.returnVisit') 
     }).toUpperCase();
 
     /**
-     * Refreshes the state by loading the most recent lesson and revisit data.
+     * Refreshes the state by loading the most recent lesson and return visit data.
      * Sets the refreshing state to false before and after the load operations.
      *
      * @return {Promise<void>} A promise that resolves when the refresh is complete.
      */
     const handleRefreshing = async (): Promise<void> => {
         setIsRefreshing(false);
-        await Promise.all([ loadLastLesson(), loadLastRevisit() ]);
+        await Promise.all([ loadLastLesson(), loadLastReturnVisit() ]);
         setIsRefreshing(false);
     }
 
@@ -69,8 +69,8 @@ const PublisherHome = (): ReactNode => {
         router.navigate(href);
     }
 
-    const handleShowRevisitModal = (revisit: RevisitEntity, href: Href): void => {
-        setSelectedRevisit(revisit);
+    const handleShowReturnVisitModal = (returnVisit: ReturnVisitEntity, href: Href): void => {
+        setSelectedReturnVisit(returnVisit);
         router.navigate(href);
     }
 
@@ -125,16 +125,16 @@ const PublisherHome = (): ReactNode => {
                 ) }
 
                 <Title
-                    containerStyle={[ themeStyles.titleContainer, styles.revisitTitleContainer ]}
-                    text={ lastRevisitTitle }
+                    containerStyle={[ themeStyles.titleContainer, styles.returnVisitTitleContainer ]}
+                    text={ lastReturnVisitTitle }
                     textStyle={ themeStyles.screenTitleMd }
                 />
 
-                {/* If the last revisit loading, show a loading indicator */}
-                { (isLastRevisitLoading) && (
+                {/* If the last returnVisit loading, show a loading indicator */}
+                { (isLastReturnVisitLoading) && (
                     <UniActivityIndicator
                         style={ styles.centeredPlaceholder }
-                        testID="last-revisit-loading"
+                        testID="last-return-visit-loading"
                         uniProps={ (theme) => ({
                             color: theme.colors.button,
                             size: theme.fontSizes.xxl
@@ -142,22 +142,22 @@ const PublisherHome = (): ReactNode => {
                     />
                 ) }
 
-                {/* If the last revisit not loading and last revisit not found, show a message */}
-                { (!isLastRevisitLoading && !lastRevisit?.id) && (
+                {/* If the last returnVisit not loading and last returnVisit not found, show a message */}
+                { (!isLastReturnVisitLoading && !lastReturnVisit?.id) && (
                     <InfoText
                         containerStyle={ styles.centeredPlaceholder }
-                        text={ translate('screens.preaching.messages.emptyLastRevisit') }
+                        text={ translate('screens.preaching.messages.emptyLastReturnVisit') }
                     />
                 ) }
 
-                { (!isLastRevisitLoading && lastRevisit?.id) && (
-                    <RevisitCard
-                        onDelete={ () => handleShowRevisitModal(lastRevisit, '/(app)/(tabs)/preaching/publisher/delete-revisit-modal') }
-                        onNavigateDetail={ () => router.navigate('/(app)/(tabs)/preaching/publisher/revisit-detail') }
-                        onNavigateEdit={ () => router.navigate('/(app)/(tabs)/preaching/publisher/add-or-edit-revisit') }
-                        onPass={ () => handleShowRevisitModal(lastRevisit, '/(app)/(tabs)/preaching/publisher/pass-to-course-modal') }
-                        onRevisit={ () => handleShowRevisitModal(lastRevisit, '/(app)/(tabs)/preaching/publisher/revisit-modal') }
-                        revisit={ lastRevisit }
+                { (!isLastReturnVisitLoading && lastReturnVisit?.id) && (
+                    <ReturnVisitCard
+                        onDelete={ () => handleShowReturnVisitModal(lastReturnVisit, '/(app)/(tabs)/preaching/publisher/delete-return-visit-modal') }
+                        onNavigateDetail={ () => router.navigate('/(app)/(tabs)/preaching/publisher/return-visit-detail') }
+                        onNavigateEdit={ () => router.navigate('/(app)/(tabs)/preaching/publisher/add-or-edit-return-visit') }
+                        onPass={ () => handleShowReturnVisitModal(lastReturnVisit, '/(app)/(tabs)/preaching/publisher/pass-to-course-modal') }
+                        onReturnVisit={ () => handleShowReturnVisitModal(lastReturnVisit, '/(app)/(tabs)/preaching/publisher/return-visit-modal') }
+                        returnVisit={ lastReturnVisit }
                     />
                 ) }
             </ScrollView>

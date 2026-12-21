@@ -41,7 +41,7 @@ const useAuth = () => {
     const clearCourses = useStore((state) => state.clearCourses);
     const clearLessons = useStore((state) => state.clearLessons);
     const clearPreaching = useStore((state) => state.clearPreaching);
-    const clearRevisits = useStore((state) => state.clearRevisits);
+    const clearReturnVisits = useStore((state) => state.clearReturnVisits);
 
     const setToken = useStore((state) => state.setToken);
     const setUserAction = useStore((state) => state.setUser);
@@ -51,7 +51,7 @@ const useAuth = () => {
     };
 
     /**
-     * Function to handle authentication failure by clearing courses, lessons, preaching, revisits,
+     * Function to handle authentication failure by clearing courses, lessons, preaching, return visits,
      * and authentication state, and closing notifications.
      *
      * @return {void} This function does not return anything.
@@ -62,7 +62,7 @@ const useAuth = () => {
         clearCourses();
         clearLessons();
         clearPreaching();
-        clearRevisits();
+        clearReturnVisits();
     }
 
     /**
