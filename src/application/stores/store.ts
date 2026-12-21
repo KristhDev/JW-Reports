@@ -14,7 +14,7 @@ import { createCoursesSlice, CoursesSlice } from './courses';
 import { createLessonsSlice, LessonsSlice } from './lessons';
 import { createPermissionsSlice, PermissionsSlice } from './permissions';
 import { createPreachingSlice, PreachingSlice } from './preaching';
-import { createRevisitsSlice, RevisitsSlice } from './revisits';
+import { createReturnVisitsSlice, ReturnVisitsSlice } from './return-visits';
 import { createStatusSlice, StatusSlice } from './status';
 import { createUISlice, UISlice } from './ui';
 
@@ -23,7 +23,7 @@ export type AppStore = AuthSlice
     & LessonsSlice
     & PermissionsSlice
     & PreachingSlice
-    & RevisitsSlice
+    & ReturnVisitsSlice
     & StatusSlice
     & UISlice;
 
@@ -39,8 +39,8 @@ type PersistedAppState = Pick<
     | 'lastLesson'
     | 'isPermissionsRequested'
     | 'preachings'
-    | 'revisits'
-    | 'lastRevisit'
+    | 'returnVisits'
+    | 'lastReturnVisit'
     | 'userInterface'
 >;
 
@@ -52,7 +52,7 @@ export const useStore = create<AppStore>()(
             ...createLessonsSlice(...args),
             ...createPermissionsSlice(...args),
             ...createPreachingSlice(...args),
-            ...createRevisitsSlice(...args),
+            ...createReturnVisitsSlice(...args),
             ...createStatusSlice(...args),
             ...createUISlice(...args)
         })),
@@ -70,8 +70,8 @@ export const useStore = create<AppStore>()(
                 lastLesson: state.lastLesson,
                 isPermissionsRequested: state.isPermissionsRequested,
                 preachings: state.preachings,
-                revisits: state.revisits,
-                lastRevisit: state.lastRevisit,
+                returnVisits: state.returnVisits,
+                lastReturnVisit: state.lastReturnVisit,
                 userInterface: state.userInterface
             }),
             merge: (persistedState, currentState) => ({

@@ -4,6 +4,6 @@ export * from './courses';
 export * from './lessons';
 export * from './permissions';
 export * from './preaching';
-export * from './revisits';
+export * from './return-visits';
 export * from './status';
 export * from './ui';

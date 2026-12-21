@@ -13,7 +13,7 @@ const LEGACY_SLICE_KEYS: Record<string, string> = {
     lessons: storageKeys.STORE_LESSONS,
     permissions: storageKeys.STORE_PERMISSIONS,
     preaching: storageKeys.STORE_PREACHING,
-    revisits: storageKeys.STORE_REVISITS,
+    revisits: storageKeys.STORE_RETURN_VISITS,
     ui: storageKeys.STORE_UI,
 }
 
@@ -98,6 +98,17 @@ export const storePersistor: PersistStorage<any> = {
                 Object.assign(state, flattenState(persistedSlice));
             }
         });
+
+        /* Rename of the revisits slice to return-visits: map the legacy
+         * persisted keys onto the new state fields. */
+        if (state.revisits !== undefined && state.returnVisits === undefined) {
+            state.returnVisits = state.revisits;
+        }
+        delete state.revisits;
+        if (state.lastRevisit !== undefined && state.lastReturnVisit === undefined) {
+            state.lastReturnVisit = state.lastRevisit;
+        }
+        delete state.lastRevisit;
 
         return Object.keys(state).length > 0 ? { state, version: 0 } : null;
     },
