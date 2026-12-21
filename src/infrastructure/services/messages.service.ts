@@ -13,7 +13,7 @@ import {
     PermissionsMessages,
     PreachingMessages,
     PionerMessages,
-    RevisitsMessages,
+    ReturnVisitsMessages,
     SupabaseMessages
 } from '@domain/types';
 
@@ -430,7 +430,7 @@ export class MessagesService implements MessagesServiceContract {
         }
     }
 
-    public get revisitsMessages(): RevisitsMessages {
+    public get returnVisitsMessages(): ReturnVisitsMessages {
         return {
             ABOUT_MIN_LENGTH: this.translationAdapter.translate('forms.validations.min', {
                 article: 'La',
@@ -445,7 +445,7 @@ export class MessagesService implements MessagesServiceContract {
             }),
 
             ADDED_SUCCESS: this.translationAdapter.translate('messages.success.added', {
-                attribute: this.translationAdapter.translate('forms.fields.revisit'),
+                attribute: this.translationAdapter.translate('forms.fields.returnVisit'),
                 article: 'la',
             }),
 
@@ -464,11 +464,11 @@ export class MessagesService implements MessagesServiceContract {
             COMPLETED_SUCCESS: this.translationAdapter.translate('messages.courses.completed'),
 
             DELETED_SUCCESS: this.translationAdapter.translate('messages.success.deleted', {
-                attribute: this.translationAdapter.translate('forms.fields.revisit'),
+                attribute: this.translationAdapter.translate('forms.fields.returnVisit'),
                 article: 'la',
             }),
 
-            EXPORTED_SUCCESS: this.translationAdapter.translate('messages.revisits.revisitsExported'),
+            EXPORTED_SUCCESS: this.translationAdapter.translate('messages.returnVisits.returnVisitsExported'),
 
             NEXT_VISIT_REQUIRED: this.translationAdapter.translate('forms.validations.empty', {
                 article: 'La',
@@ -489,25 +489,25 @@ export class MessagesService implements MessagesServiceContract {
             }),
 
             UNSELECTED_COMPLETE: this.translationAdapter.translate('messages.errors.unSelected.completed', {
-                attribute: this.translationAdapter.translate('forms.fields.revisit'),
+                attribute: this.translationAdapter.translate('forms.fields.returnVisit'),
                 article: 'una',
                 genderEnding: 'a'
             }),
 
             UNSELECTED_DELETE: this.translationAdapter.translate('messages.errors.unSelected.deleted', {
-                attribute: this.translationAdapter.translate('forms.fields.revisit'),
+                attribute: this.translationAdapter.translate('forms.fields.returnVisit'),
                 article: 'una',
                 genderEnding: 'a'
             }),
 
             UNSELECTED_UPDATE: this.translationAdapter.translate('messages.errors.unSelected.updated', {
-                attribute: this.translationAdapter.translate('forms.fields.revisit'),
+                attribute: this.translationAdapter.translate('forms.fields.returnVisit'),
                 article: 'una',
                 genderEnding: 'a'
             }),
 
             UPDATED_SUCCESS: this.translationAdapter.translate('messages.success.updated', {
-                attribute: this.translationAdapter.translate('forms.fields.revisit'),
+                attribute: this.translationAdapter.translate('forms.fields.returnVisit'),
                 article: 'la',
             }),
         }

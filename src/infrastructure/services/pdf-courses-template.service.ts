@@ -217,7 +217,7 @@ export class PdfCoursesTemplateService implements PdfCoursesTemplateServiceContr
             <body>
                 <main>
                     <h1 class="title">${ title }</h1>
-                    <div class="revisits-container">
+                    <div class="return-visits-container">
         `;
 
         courses.forEach(course => {

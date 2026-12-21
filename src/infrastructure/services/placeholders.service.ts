@@ -2,7 +2,7 @@ import { TranslationAdapterContract } from '@domain/contracts/adapters';
 
 import { PlaceholdersServiceContract } from '@domain/contracts/services';
 
-import { AuthPlaceholders, CoursesPlaceholders, LessonsPlaceholders, PreachingPlaceholders, RevisitsPlaceholders } from '@domain/types';
+import { AuthPlaceholders, CoursesPlaceholders, LessonsPlaceholders, PreachingPlaceholders, ReturnVisitsPlaceholders } from '@domain/types';
 
 export class PlaceholdersService implements PlaceholdersServiceContract {
     constructor(
@@ -89,7 +89,7 @@ export class PlaceholdersService implements PlaceholdersServiceContract {
         }
     }
 
-    public get revisitsPlaceholders(): RevisitsPlaceholders {
+    public get returnVisitsPlaceholders(): ReturnVisitsPlaceholders {
         return {
             ABOUT: this.translationAdapter.translate('forms.placeholders.personAbout'),
 

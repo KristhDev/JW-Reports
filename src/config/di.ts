@@ -1,4 +1,4 @@
-import { 
+import {
     DeviceInfoAdapterContract,
     ExternalStorageAdapterContract,
     InternalStorageAdapterContract,
@@ -11,7 +11,7 @@ import {
     VoiceRecorderAdapterContract
 } from '@domain/contracts/adapters';
 
-import { 
+import {
     AuthServiceContract,
     CloudServiceContract,
     CoursesServiceContract,
@@ -23,12 +23,12 @@ import {
     NotificationsServiceContract,
     PdfCoursesTemplateServiceContract,
     PdfPreachingsTemplateServiceContract,
-    PdfRevisitsTemplateServiceContract,
+    PdfReturnVisitsTemplateServiceContract,
     PlaceholdersServiceContract,
     PreachingReportServiceContract,
     PreachingServiceContract,
     PublisherServiceContract,
-    RevisitsServiceContract,
+    ReturnVisitsServiceContract,
     ThemeServiceContract
 } from '@domain/contracts/services';
 
@@ -45,7 +45,7 @@ import {
     VoiceRecorderAdapter
 } from '@infrastructure/adapters';
 
-import { 
+import {
     AuthService,
     CloudService,
     CoursesService,
@@ -56,12 +56,12 @@ import {
     MessagesService,
     PdfCoursesTemplateService,
     PdfPreachingsTemplateService,
-    PdfRevisitsTemplateService,
+    PdfReturnVisitsTemplateService,
     PlaceholdersService,
     PreachingReportService,
     PreachingService,
     PublisherService,
-    RevisitsService
+    ReturnVisitsService
 } from '@infrastructure/services';
 
 import { NotificationsService, ThemeService } from '@services';
@@ -84,13 +84,13 @@ export const loggerService: LoggerServiceContract = new LoggerService();
 export const notificationsService: NotificationsServiceContract = new NotificationsService();
 export const pdfCoursesTemplateService: PdfCoursesTemplateServiceContract = new PdfCoursesTemplateService(timeAdapter, translationAdapter);
 export const pdfPreachingsTemplateService: PdfPreachingsTemplateServiceContract = new PdfPreachingsTemplateService(translationAdapter);
-export const pdfRevisitsTemplateService: PdfRevisitsTemplateServiceContract = new PdfRevisitsTemplateService(deviceImageService, timeAdapter, translationAdapter);
+export const pdfReturnVisitsTemplateService: PdfReturnVisitsTemplateServiceContract = new PdfReturnVisitsTemplateService(deviceImageService, timeAdapter, translationAdapter);
 export const placeholdersService: PlaceholdersServiceContract = new PlaceholdersService(translationAdapter);
 export const preachingReportService: PreachingReportServiceContract = new PreachingReportService(timeAdapter, translationAdapter);
 export const preachingService: PreachingServiceContract = new PreachingService(timeAdapter);
 export const publisherService: PublisherServiceContract = new PublisherService(translationAdapter);
 export const messagesService: MessagesServiceContract = new MessagesService(translationAdapter, publisherService);
-export const revisitsService: RevisitsServiceContract = new RevisitsService(translationAdapter);
+export const returnVisitsService: ReturnVisitsServiceContract = new ReturnVisitsService(translationAdapter);
 export const themeService: ThemeServiceContract = new ThemeService(translationAdapter);
 
 export const externalStorageAdapter: ExternalStorageAdapterContract = new ExternalStorageAdapter(messagesService, internalStorageAdapter);
