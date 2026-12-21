@@ -1,3 +1,3 @@
-export * from './AddOrEditReturnVisit';
-export * from './ReturnVisitDetail';
-export * from './ReturnVisits';
+export * from './AddOrEditReturnVisitScreen';
+export * from './ReturnVisitDetailScreen';
+export * from './ReturnVisitsScreen';

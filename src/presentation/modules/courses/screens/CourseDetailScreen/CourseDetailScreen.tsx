@@ -1,0 +1,228 @@
+import type { ReactNode } from 'react';
+import { ScrollView, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+
+/* DI */
+import { timeAdapter } from '@config/di';
+
+/* Stores */
+import { INIT_LESSON } from '@application/stores';
+
+/* Constants */
+import { courseStates } from '@domain/constants';
+
+/* Components */
+import { InfoText, Link, Title } from '@ui/components';
+
+/* Hooks */
+import { useCourses } from '../../hooks';
+import { useLessons } from '@lessons/hooks';
+import { useTranslation } from '@ui/hooks';
+
+/* Styles */
+import { themeStyles } from '@theme/styles';
+import { styles } from './styles';
+
+/**
+ * This screen is responsible for grouping the components to
+ * show the detail of a course.
+ *
+ * @return {ReactNode} rendered component to show course
+ */
+const CourseDetailScreen = (): ReactNode => {
+    const router = useRouter();
+
+    const { selectedCourse } = useCourses();
+    const { setSelectedLesson } = useLessons();
+    const { translate } = useTranslation();
+
+    const statusCourseText = translate(`cards.courses.state.${ selectedCourse.state }`);
+
+    const courseState = translate('screens.courses.labels.stateOfCourse', {
+        state: statusCourseText
+    });
+
+    const aboutPersonText = translate('screens.returnVisits.labels.about', {
+        person: selectedCourse.personName
+    });
+
+    const continueOrSuspendCourseText = (selectedCourse.state === courseStates.SUSPENDED)
+        ? translate('screens.courses.questions.continue')
+        : translate('screens.courses.questions.suspend');
+
+    const lastLessonTitle = (selectedCourse.lastLesson?.done)
+        ? translate('screens.courses.lastLessonTitles.lessonTaught')
+        : translate('screens.courses.lastLessonTitles.nextLesson', {
+            date: timeAdapter.format(selectedCourse?.lastLesson?.nextLesson || new Date(), timeAdapter.formats.LOCALE_SHORT_DATE)
+        });
+
+    /**
+     * When the user clicks the button, navigate to the AddOrEditLessonScreen screen and pass the
+     * selectedLesson object as a prop.
+     *
+     * @return {void} This function does not return anything.
+     */
+    const handleAddLesson = (): void => {
+        setSelectedLesson({
+            ...INIT_LESSON,
+            nextLesson: new Date().toString()
+        });
+
+        router.navigate('/(app)/(tabs)/courses/lessons/add-or-edit');
+    }
+
+    /**
+     * The function handleLessonsList() is a function that navigates to the LessonsScreen.
+     *
+     * @return {void} This function does not return anything.
+     */
+    const handleLessonsList = (): void => {
+        router.navigate('/(app)/(tabs)/courses/lessons');
+    }
+
+    return (
+        <ScrollView
+            contentContainerStyle={ themeStyles.scrollView }
+            style={{ flex: 1 }}
+        >
+
+            {/* Title of detail */}
+            <Title
+                containerStyle={[ themeStyles.titleContainer, themeStyles.titleContainerCompact ]}
+                text={ selectedCourse.personName.toUpperCase() }
+                textStyle={ themeStyles.detailScreenTitle }
+            />
+
+            {/* Text publication */}
+            <InfoText
+                containerStyle={ themeStyles.publicationTextContainer }
+                text={ selectedCourse.publication.toUpperCase() }
+                textStyle={ themeStyles.publicationText }
+            />
+
+            {/* Course status */}
+            <View style={ themeStyles.detailSection }>
+                <Text
+                    style={[ themeStyles.detailSubTitle, themeStyles.detailSubTitleFlush ]}
+                    testID="course-detail-status"
+                >
+                    { courseState }
+                </Text>
+
+                { (selectedCourse.state !== courseStates.FINISHED) ? (
+                    <Link
+                        onPress={ () => router.navigate('/(app)/(tabs)/courses/suspend-or-continue-course-modal') }
+                        testID="course-detail-status-touchable"
+                        textStyle={ themeStyles.sectionTextSize }
+                    >
+                        { continueOrSuspendCourseText }
+                    </Link>
+                ) : (
+                    <Link
+                        onPress={ () => router.navigate('/(app)/(tabs)/courses/finish-or-restart-course-modal') }
+                        testID="course-detail-status-touchable"
+                        textStyle={ themeStyles.sectionTextSize }
+                    >
+                        { translate('screens.courses.questions.startAgain') }
+                    </Link>
+                ) }
+            </View>
+
+            {/* Text person about */}
+            <View style={ themeStyles.detailSection }>
+                <Text
+                    style={ themeStyles.detailSubTitle }
+                    testID="course-detail-about-subtitle"
+                >
+                    { aboutPersonText }
+                </Text>
+
+                <Text
+                    style={ themeStyles.detailText }
+                    testID="course-detail-about-text"
+                >
+                    { selectedCourse.personAbout }
+                </Text>
+            </View>
+
+            {/* Text person address */}
+            <View style={ themeStyles.detailSection }>
+                <Text style={[ themeStyles.detailSubTitle, styles.sectionTextColor ]}>
+                    { translate('screens.returnVisits.labels.address') }
+                </Text>
+
+                <Text
+                    style={ themeStyles.detailText }
+                    testID="course-detail-address-text"
+                >
+                    { selectedCourse.personAddress }
+                </Text>
+            </View>
+
+            {/* Course last lesson */}
+            <View style={ themeStyles.detailSection }>
+                <Text style={ themeStyles.detailSubTitle }>
+                    { translate('screens.courses.labels.lastLesson') }
+                </Text>
+
+                {/* Card of last lesson */}
+                { (selectedCourse?.lastLesson) ? (
+                    <View style={ styles.cardContainer }>
+                        <View style={ styles.cardHeader }>
+                            <Text
+                                style={[ styles.cardHeaderText, styles.cardHeaderTitle ]}
+                                testID="course-detail-last-lesson-status"
+                            >
+                                { lastLessonTitle }
+                            </Text>
+                        </View>
+
+                        <Text
+                            style={ styles.cardContentText }
+                            testID="course-detail-last-lesson-description"
+                        >
+                            { selectedCourse.lastLesson.description }
+                        </Text>
+                    </View>
+                ) : (
+                    <Text
+                        style={ themeStyles.detailText }
+                        testID="course-detail-last-lesson-text"
+                    >
+                        { translate('screens.courses.messages.hasntLastLesson') }
+                    </Text>
+                ) }
+
+                <Link
+                    onPress={ handleLessonsList }
+                    style={ themeStyles.spacingTopMd }
+                    testID="course-detail-lessons-touchable"
+                    textStyle={ themeStyles.sectionTextSize }
+                >
+                    { translate('screens.courses.links.lessons') }
+                </Link>
+
+                <Link
+                    onPress={ handleAddLesson }
+                    style={ themeStyles.spacingTopXs }
+                    testID="course-detail-add-lesson-touchable"
+                    textStyle={ themeStyles.sectionTextSize }
+                >
+                    { translate('screens.courses.links.addLesson') }
+                </Link>
+            </View>
+
+            {/* Date of create course */}
+            <View style={ themeStyles.createdAtContainer }>
+                <Text
+                    style={ themeStyles.createdAtText }
+                    testID="course-detail-text-date"
+                >
+                    { timeAdapter.format(selectedCourse.createdAt, timeAdapter.formats.LOCALE_SHORT_DATE) }
+                </Text>
+            </View>
+        </ScrollView>
+    );
+}
+
+export default CourseDetailScreen;

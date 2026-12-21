@@ -1,3 +1,3 @@
-export * from './AddOrEditCourse';
-export * from './CourseDetail';
-export * from './Courses';
+export * from './AddOrEditCourseScreen';
+export * from './CourseDetailScreen';
+export * from './CoursesScreen';
