@@ -5,17 +5,10 @@ import { courseStates } from '@domain/constants';
 
 import { CourseStateModal } from '@courses/modals';
 
-import { useCourses } from '@courses/hooks';
-
 export default function SuspendOrContinueCourseModalScreen(): ReactNode {
     const router = useRouter();
 
-    const { clearSelectedCourse } = useCourses();
-
-    const handleHideModal = () => {
-        router.dismiss();
-        clearSelectedCourse();
-    }
+    const handleHideModal = (): void => router.dismiss();
 
     return (
         <CourseStateModal
