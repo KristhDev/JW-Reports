@@ -6,7 +6,7 @@ import { useUnistyles } from 'react-native-unistyles';
 import { toasterAdapter } from '@config/di';
 
 /* Constants */
-import { pioners } from '@domain/constants';
+import { courseStates, pioners } from '@domain/constants';
 
 /* Components */
 import { Header, HeaderButtons } from '@ui/components';
@@ -139,7 +139,7 @@ export default function PublisherLayout(): ReactNode {
                                 deleteButton={ true }
                                 onPressDeleteButton={ () => handleGoTo('/(app)/(tabs)/preaching/publisher/delete-lesson-modal') }
 
-                                editButton={ !selectedCourse.finished || !selectedCourse.suspended }
+                                editButton={ selectedCourse.state === courseStates.ACTIVE }
                                 onPressEditButton={ () => handleGoTo('/(app)/(tabs)/preaching/publisher/add-or-edit-lesson') }
                             />
                         </Header>

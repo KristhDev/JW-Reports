@@ -1,11 +1,13 @@
 import { ReactNode } from 'react';
 import { useRouter } from 'expo-router';
 
-import { ActiveOrSuspendCourseModal } from '@courses/modals';
+import { courseStates } from '@domain/constants';
+
+import { CourseStateModal } from '@courses/modals';
 
 import { useCourses } from '@courses/hooks';
 
-export default function ActiveOrSuspendCourseModalScreen(): ReactNode {
+export default function SuspendOrContinueCourseModalScreen(): ReactNode {
     const router = useRouter();
 
     const { clearSelectedCourse } = useCourses();
@@ -16,9 +18,10 @@ export default function ActiveOrSuspendCourseModalScreen(): ReactNode {
     }
 
     return (
-        <ActiveOrSuspendCourseModal
+        <CourseStateModal
             isOpen
             onClose={ handleHideModal }
+            state={ courseStates.SUSPENDED }
         />
     );
 }

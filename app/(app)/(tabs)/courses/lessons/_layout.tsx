@@ -2,6 +2,8 @@ import { ReactNode } from 'react';
 import { Href, Stack, useRouter } from 'expo-router';
 import { useUnistyles } from 'react-native-unistyles';
 
+import { courseStates } from '@domain/constants';
+
 import { Header, HeaderButtons } from '@ui/components';
 
 import { useCourses } from '@courses/hooks';
@@ -10,7 +12,7 @@ import { useTranslation } from '@ui/hooks';
 
 export default function LessonsStackLayout(): ReactNode {
     const router = useRouter();
-    
+
     const { colors } = useUnistyles().theme;
 
     const { selectedCourse } = useCourses();
@@ -98,7 +100,7 @@ export default function LessonsStackLayout(): ReactNode {
                                 deleteButton={ true }
                                 onPressDeleteButton={ () => handleGoTo('/(app)/(tabs)/courses/lessons/delete-lesson-modal') }
 
-                                editButton={ !selectedCourse.finished || !selectedCourse.suspended }
+                                editButton={ selectedCourse.state === courseStates.ACTIVE }
                                 onPressEditButton={ () => handleGoTo('/(app)/(tabs)/courses/lessons/add-or-edit') }
                             />
                         </Header>
@@ -107,7 +109,7 @@ export default function LessonsStackLayout(): ReactNode {
                 }}
             />
 
-            <Stack.Screen 
+            <Stack.Screen
                 name="delete-lesson-modal"
                 options={{
                     animation: 'fade',
@@ -117,7 +119,7 @@ export default function LessonsStackLayout(): ReactNode {
                 }}
             />
 
-            <Stack.Screen 
+            <Stack.Screen
                 name="finish-or-start-lesson-modal"
                 options={{
                     animation: 'fade',

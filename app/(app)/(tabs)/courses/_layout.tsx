@@ -3,6 +3,9 @@ import type { ReactNode } from 'react';
 import { Href, Stack, useRouter } from 'expo-router';
 import { useUnistyles } from 'react-native-unistyles';
 
+/* Constants */
+import { courseStates } from '@domain/constants';
+
 /* Components */
 import { Header, HeaderButtons } from '@ui/components';
 
@@ -12,7 +15,7 @@ import { useTranslation } from '@ui/hooks';
 
 export default function CoursesLayout(): ReactNode {
     const router = useRouter();
-    
+
     const { colors } = useUnistyles().theme;
 
     const { selectedCourse } = useCourses();
@@ -69,7 +72,7 @@ export default function CoursesLayout(): ReactNode {
                                 deleteButton={ true }
                                 onPressDeleteButton={ () => handleGoTo('/(app)/(tabs)/courses/delete-course-modal') }
 
-                                editButton={ !selectedCourse.finished }
+                                editButton={ selectedCourse.state !== courseStates.FINISHED }
                                 onPressEditButton={ () => handleGoTo('/(app)/(tabs)/courses/add-or-edit') }
                             />
                         </Header>
@@ -103,8 +106,8 @@ export default function CoursesLayout(): ReactNode {
                 }}
             />
 
-            <Stack.Screen 
-                name="active-or-suspend-course-modal"
+            <Stack.Screen
+                name="suspend-or-continue-course-modal"
                 options={{
                     animation: 'fade',
                     contentStyle: { backgroundColor: 'transparent' },
@@ -113,7 +116,7 @@ export default function CoursesLayout(): ReactNode {
                 }}
             />
 
-            <Stack.Screen 
+            <Stack.Screen
                 name="delete-course-modal"
                 options={{
                     animation: 'fade',
@@ -123,8 +126,8 @@ export default function CoursesLayout(): ReactNode {
                 }}
             />
 
-            <Stack.Screen 
-                name="finish-or-start-course-modal"
+            <Stack.Screen
+                name="finish-or-restart-course-modal"
                 options={{
                     animation: 'fade',
                     contentStyle: { backgroundColor: 'transparent' },
