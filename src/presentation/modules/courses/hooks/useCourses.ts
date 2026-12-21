@@ -358,6 +358,7 @@ const useCourses = () => {
 
             updateCourseActionState(course);
 
+            if (course.id === selectedCourse.id) setSelectedCourse(course);
             if (instPioner && lastLesson.courseId === selectedCourse.id) setLastLesson({ ...lastLesson, course });
 
             toasterAdapter.showToast(message);
