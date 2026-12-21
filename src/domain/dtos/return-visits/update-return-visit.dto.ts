@@ -34,4 +34,20 @@ export class UpdateReturnVisitDto {
             toSqlDateTime(new Date()),
         );
     }
+
+    /**
+     * Returns the plain object payload to persist in the database.
+     *
+     * @return {object} The payload with the table column names.
+     */
+    public toPayload() {
+        return {
+            person_name: this.person_name,
+            about: this.about,
+            address: this.address,
+            next_visit: this.next_visit,
+            photo: this.photo,
+            updated_at: this.updated_at
+        };
+    }
 }

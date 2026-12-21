@@ -16,4 +16,16 @@ export class CompleteReturnVisitDto {
     public static create(done: boolean): CompleteReturnVisitDto {
         return new CompleteReturnVisitDto(done, toSqlDateTime(new Date()));
     }
+
+    /**
+     * Returns the plain object payload to persist in the database.
+     *
+     * @return {object} The payload with the table column names.
+     */
+    public toPayload() {
+        return {
+            done: this.done,
+            updated_at: this.updated_at
+        };
+    }
 }

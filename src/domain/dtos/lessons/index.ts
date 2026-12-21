@@ -1,3 +1,3 @@
-export * from './create.dto';
-export * from './finish-start.dto';
-export * from './update.dto';
+export * from './create-lesson.dto';
+export * from './finish-or-start-lesson.dto';
+export * from './update-lesson.dto';

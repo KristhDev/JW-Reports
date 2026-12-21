@@ -26,4 +26,17 @@ export class FinishOrStartLessonDto {
             toSqlDateTime(new Date())
         );
     }
+
+    /**
+     * Returns the plain object payload to persist in the database.
+     *
+     * @return {object} The payload with the table column names.
+     */
+    public toPayload() {
+        return {
+            done: this.done,
+            next_lesson: this.next_lesson,
+            updated_at: this.updated_at
+        };
+    }
 }

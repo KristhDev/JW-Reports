@@ -26,4 +26,19 @@ export class UpdateProfileDto {
             values.hoursLDC
         );
     }
+
+    /**
+     * Returns the plain object payload to send as user metadata.
+     *
+     * @return {object} The payload with the user metadata fields.
+     */
+    public toPayload() {
+        return {
+            name: this.name,
+            surname: this.surname,
+            pioner: this.pioner,
+            hours_requirement: this.hours_requirement,
+            hours_ldc: this.hours_ldc
+        };
+    }
 }

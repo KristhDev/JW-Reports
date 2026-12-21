@@ -30,4 +30,18 @@ export class CreatePreachingDto {
             toSqlDateTime(values.finalHour)
         );
     }
+
+    /**
+     * Returns the plain object payload to persist in the database.
+     *
+     * @return {object} The payload with the table column names.
+     */
+    public toPayload() {
+        return {
+            user_id: this.user_id,
+            day: this.day,
+            init_hour: this.init_hour,
+            final_hour: this.final_hour
+        };
+    }
 }

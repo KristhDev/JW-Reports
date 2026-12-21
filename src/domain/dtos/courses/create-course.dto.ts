@@ -29,4 +29,19 @@ export class CreateCourseDto {
             values.publication
         );
     }
+
+    /**
+     * Returns the plain object payload to persist in the database.
+     *
+     * @return {object} The payload with the table column names.
+     */
+    public toPayload() {
+        return {
+            user_id: this.user_id,
+            person_name: this.person_name,
+            person_about: this.person_about,
+            person_address: this.person_address,
+            publication: this.publication
+        };
+    }
 }

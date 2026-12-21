@@ -1,2 +1,2 @@
-export * from './create.dto';
-export * from './update.dto';
+export * from './create-preaching.dto';
+export * from './update-preaching.dto';

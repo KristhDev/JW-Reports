@@ -23,4 +23,16 @@ export class UpdateCourseStateDto {
             toSqlDateTime(new Date())
         );
     }
+
+    /**
+     * Returns the plain object payload to persist in the database.
+     *
+     * @return {object} The payload with the table column names.
+     */
+    public toPayload() {
+        return {
+            state: this.state,
+            updated_at: this.updated_at
+        };
+    }
 }

@@ -29,4 +29,20 @@ export class CreateReturnVisitDto {
             values?.photo || null
         );
     }
+
+    /**
+     * Returns the plain object payload to persist in the database.
+     *
+     * @return {object} The payload with the table column names.
+     */
+    public toPayload() {
+        return {
+            user_id: this.user_id,
+            person_name: this.person_name,
+            about: this.about,
+            address: this.address,
+            next_visit: this.next_visit,
+            photo: this.photo ?? null
+        };
+    }
 }
