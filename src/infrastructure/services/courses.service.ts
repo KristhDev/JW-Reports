@@ -8,7 +8,7 @@ import { TranslationAdapterContract } from '@domain/contracts/adapters';
 import { CoursesServiceContract } from '@domain/contracts/services';
 
 /* DTOs */
-import { ActiveOrSuspendCourseDto, CreateCourseDto, FinishOrStartCourseDto, UpdateCourseDto } from '@domain/dtos';
+import { CreateCourseDto, UpdateCourseDto, UpdateCourseStateDto } from '@domain/dtos';
 
 /* Entities */
 import { CourseEntity, CourseWithLessonsEntity } from '@domain/entities';
@@ -47,33 +47,6 @@ export class CoursesService implements CoursesServiceContract {
                 value: coursesFilters.FINISHED
             }
         ];
-    }
-
-    /**
-     * This function is responsible for activating or suspending a course.
-     *
-     * @param {string} id - The id of the course to be updated.
-     * @param {string} userId - The id of the user who is updating the course.
-     * @param {ActiveOrSuspendCourseDto} dto - The dto that contains the data for the update.
-     * @returns {Promise<CourseEntity>} - The updated course if the request was successful.
-     */
-    public async activeOrSuspend(id: string, userId: string, dto: ActiveOrSuspendCourseDto): Promise<CourseEntity> {
-        const result = await supabase.from('courses')
-            .update(dto)
-            .eq('id', id)
-            .eq('user_id', userId)
-            .select<'*', CourseEndpoint>()
-            .single();
-
-        if (result.error) {
-            throw new RequestError(
-                result.error.message,
-                result.status || 400,
-                result.error.code
-            );
-        }
-
-        return CourseMapper.toEntity(result.data);
     }
 
     /**
@@ -123,33 +96,6 @@ export class CoursesService implements CoursesServiceContract {
     }
 
     /**
-     * This function is responsible for finishing or starting a course.
-     *
-     * @param {string} id - The id of the course to be finished or started.
-     * @param {string} userId - The id of the user who is finishing or starting the course.
-     * @param {FinishOrStartCourseDto} dto - The dto that contains the data to update the course.
-     * @returns {Promise<CourseEntity>} - The updated course if the request was successful.
-     */
-    public async finishOrStart(id: string, userId: string, dto: FinishOrStartCourseDto): Promise<CourseEntity> {
-        const result = await supabase.from('courses')
-            .update(dto)
-            .eq('id', id)
-            .eq('user_id', userId)
-            .select<'*', CourseEndpoint>()
-            .single();
-
-        if (result.error) {
-            throw new RequestError(
-                result.error.message,
-                result.status || 400,
-                result.error.code
-            );
-        }
-
-        return CourseMapper.toEntity(result.data);
-    }
-
-    /**
      * Paginates courses by user ID and returns a list of courses.
      *
      * @param {string} userId - The ID of the user whose courses are to be paginated.
@@ -162,9 +108,7 @@ export class CoursesService implements CoursesServiceContract {
             .select('*, lessons (*)')
             .eq('user_id', userId)
 
-        if (options?.filter === 'active') coursesPromise.eq('suspended', false).eq('finished', false)
-        else if (options?.filter === 'suspended') coursesPromise.eq('suspended', true).eq('finished', false)
-        else if (options?.filter === 'finished') coursesPromise.eq('suspended', false).eq('finished', true);
+        if (options?.filter && options.filter !== 'all') coursesPromise.eq('state', options.filter);
 
         if (options.search.trim().length > 0) {
             let searchQuery = `person_name.ilike.%${ options.search }%,`;
@@ -249,6 +193,33 @@ export class CoursesService implements CoursesServiceContract {
      * @returns {Promise<CourseEntity>} - The course with the updated data if the request was successful.
      */
     public async update(id: string, userId: string, dto: UpdateCourseDto): Promise<CourseEntity> {
+        const result = await supabase.from('courses')
+            .update(dto)
+            .eq('id', id)
+            .eq('user_id', userId)
+            .select<'*', CourseEndpoint>()
+            .single();
+
+        if (result.error) {
+            throw new RequestError(
+                result.error.message,
+                result.status || 400,
+                result.error.code
+            );
+        }
+
+        return CourseMapper.toEntity(result.data);
+    }
+
+    /**
+     * This function is responsible for updating the state of a course.
+     *
+     * @param {string} id - The id of the course to be updated.
+     * @param {string} userId - The id of the user who is updating the course.
+     * @param {UpdateCourseStateDto} dto - The dto that contains the new state of the course.
+     * @returns {Promise<CourseEntity>} - The updated course if the request was successful.
+     */
+    public async updateState(id: string, userId: string, dto: UpdateCourseStateDto): Promise<CourseEntity> {
         const result = await supabase.from('courses')
             .update(dto)
             .eq('id', id)

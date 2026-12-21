@@ -133,7 +133,7 @@ export class PdfCoursesTemplateService implements PdfCoursesTemplateServiceContr
     private generateLessonCardString(lesson: LessonEntity): string {
         const lessonLabel = this.translationAdapter.translate('pdf.lables.lessons.lesson');
 
-        const lessonStatusText = (lesson.done) 
+        const lessonStatusText = (lesson.done)
             ? this.translationAdapter.translate('pdf.status.taught')
             : this.translationAdapter.translate('pdf.status.pending');
 
@@ -150,11 +150,7 @@ export class PdfCoursesTemplateService implements PdfCoursesTemplateServiceContr
     }
 
     private generateCourseCardString(course: CourseWithLessonsEntity): string {
-        const courseStatus = (course.finished)
-            ? this.translationAdapter.translate('cards.courses.status.finished')
-            : (course.suspended)
-                ? this.translationAdapter.translate('cards.courses.status.suspended')
-                : this.translationAdapter.translate('cards.courses.status.inCourse');
+        const courseStatus = this.translationAdapter.translate(`cards.courses.state.${ course.state }`);
 
         const statusLabel = this.translationAdapter.translate('pdf.lables.courses.status');
         const informationLabel = this.translationAdapter.translate('pdf.lables.courses.information');
