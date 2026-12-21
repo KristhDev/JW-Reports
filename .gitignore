@@ -2,7 +2,6 @@
 
 # dependencies
 node_modules/
-android/
 
 # Expo
 .expo/
@@ -11,6 +10,7 @@ web-build/
 expo-env.d.ts
 
 # Native
+.kotlin/
 *.orig.*
 *.jks
 *.p8
@@ -34,11 +34,15 @@ yarn-error.*
 .env*.local
 .env
 
-# testing
-coverage/
-__snapshots__/
-
 # typescript
 *.tsbuildinfo
 
-app-example
+example
+
+# generated native folders
+/ios
+/android
+
+# testing
+coverage/
+__snapshots__/

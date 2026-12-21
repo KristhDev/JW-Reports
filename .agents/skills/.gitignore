@@ -1,0 +1,6 @@
+# pnpm
+/expo-sqlite
+# pnpm end
+
+# local task config (private values)
+/tasks/config.local.json
