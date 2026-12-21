@@ -285,18 +285,11 @@ configuraciones de cada tabla:
             <td>No posee</td>
         </tr>
         <tr>
-            <td>suspended</td>
-            <td>BOOL</td>
+            <td>state</td>
+            <td>VARCHAR</td>
             <td>No</td>
             <td>No</td>
-            <td>false</td>
-        </tr>
-        <tr>
-            <td>finished</td>
-            <td>BOOL</td>
-            <td>No</td>
-            <td>No</td>
-            <td>false</td>
+            <td>active</td>
         </tr>
         <tr>
             <td>created_at</td>
